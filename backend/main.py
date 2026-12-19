@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from backend.schemas import HealthResponse
+from backend.schemas import EvaluateRequest, HealthResponse
 from backend.services import curriculum_service, db_service
 from models.pareso_engine import ParesoAIEngine
 
@@ -82,3 +82,33 @@ def read_dictionary(
     kategori: str = Query(default=""),
 ) -> dict[str, Any]:
     return curriculum_service.get_dictionary(q=q, kategori=kategori)
+
+
+@app.post("/api/evaluate")
+def evaluate_utterance(req: EvaluateRequest) -> dict[str, Any]:
+    eng = get_engine()
+    result = eng.evaluate(
+        input_text=req.input_text,
+        lawan_bicara=req.lawan_bicara,
+        fase=req.fase,
+        offline_mode=req.offline_mode,
+        use_cloud=req.use_cloud,
+        region=req.region,
+    )
+    row_id = db_service.log_evaluation(
+        sesi_id=req.sesi_id,
+        nama_siswa=req.nama_siswa,
+        eval_result=result,
+        mode_pengguna=req.mode_pengguna,
+        fase=req.fase,
+        region=req.region,
+    )
+    result["xray"]["db_backend"] = db_service.get_db_backend()
+    result["xray"]["db_logged"] = row_id is not None
+    return result
+
+
+@app.post("/api/session/reset")
+def reset_session() -> dict[str, Any]:
+    sesi_id = db_service.reset_demo_session()
+    return {"status": "ok", "sesi_id": sesi_id, "db_backend": db_service.get_db_backend()}

@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS `sesi_kelas` (
 CREATE TABLE IF NOT EXISTS `evaluasi_tutur` (
     `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `sesi_id` INT NOT NULL,
+    `mode_pengguna` ENUM('guru', 'siswa') NOT NULL DEFAULT 'guru',
+    `fase` ENUM('fase_a', 'fase_b', 'fase_c') NOT NULL DEFAULT 'fase_a',
     `nama_siswa` VARCHAR(120) NOT NULL DEFAULT 'Siswa Kelas',
     `lawan_bicara` VARCHAR(80) NOT NULL,
     `input_raw` TEXT NOT NULL,

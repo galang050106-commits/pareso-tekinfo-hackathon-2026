@@ -179,6 +179,8 @@ def seed_demo_session(conn: pymysql.connections.Connection) -> None:
         demo_rows = [
             (
                 sesi_id,
+                "guru",
+                "fase_a",
                 "Budi",
                 "Mamak",
                 "Assalamualaikum Mak, makan lah dulu Mak.",
@@ -192,10 +194,35 @@ def seed_demo_session(conn: pymysql.connections.Connection) -> None:
                 "Local ML + RAG (<50ms)",
                 5.4,
                 "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
-                json.dumps({"seeded": True}),
+                json.dumps(
+                    {
+                        "input_raw": "Assalamualaikum Mak, makan lah dulu Mak.",
+                        "input_normalized": "assalamualaikum mamak, makan lah dulu mamak.",
+                        "normalizer_changes": [{"from": "mak", "to": "mamak", "reason": "stt_correction_map"}],
+                        "lawan_bicara": "Mamak",
+                        "target_kato": "kato_mandaki",
+                        "guardrail_note": "ML Classifier + RAG",
+                        "ml_kesantunan_probs": {"kurang_santun": 0.03, "melanggar_adab": 0.02, "santun": 0.95},
+                        "ml_pelanggaran_probs": {"kata_ganti_kasar": 0.01, "nada_memerintah": 0.02, "sesuai_adab": 0.95},
+                        "rag_sources": [
+                            {
+                                "id": "kato_mandaki",
+                                "title": "Kato Mandaki",
+                                "citation": "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
+                                "summary": "Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.",
+                                "similarity": 0.56,
+                            }
+                        ],
+                        "inference_path": "Local ML + RAG (<50ms)",
+                        "latency_ms": 5.4,
+                    },
+                    ensure_ascii=False,
+                ),
             ),
             (
                 sesi_id,
+                "guru",
+                "fase_a",
                 "Andi",
                 "Mamak",
                 "Eh waang, makan lah dulu?",
@@ -205,14 +232,39 @@ def seed_demo_session(conn: pymysql.connections.Connection) -> None:
                 "kata_ganti_kasar",
                 30,
                 "BB",
-                "Eits, hati-hati nak! Kapado Mamak, kito wajib mamakai Kato Mandaki.",
+                "Eits, hati-hati nak! Kapado Mamak, kito wajib mamakai Kato Mandaki. Hindari kato ganti atau sapaan kasar seperti 'waang/kau/aden', ganti jo 'Ambo' atau 'Mamak'.",
                 "Local ML + RAG (<50ms)",
                 6.1,
                 "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
-                json.dumps({"seeded": True}),
+                json.dumps(
+                    {
+                        "input_raw": "Eh waang, makan lah dulu?",
+                        "input_normalized": "eh waang, makan lah dulu?",
+                        "normalizer_changes": [],
+                        "lawan_bicara": "Mamak",
+                        "target_kato": "kato_mandaki",
+                        "guardrail_note": "ML + Guardrail Kata Ganti/Kasar",
+                        "ml_kesantunan_probs": {"kurang_santun": 0.02, "melanggar_adab": 0.93, "santun": 0.05},
+                        "ml_pelanggaran_probs": {"kata_ganti_kasar": 0.93, "nada_memerintah": 0.02, "sesuai_adab": 0.03},
+                        "rag_sources": [
+                            {
+                                "id": "kato_mandaki",
+                                "title": "Kato Mandaki",
+                                "citation": "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
+                                "summary": "Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.",
+                                "similarity": 0.53,
+                            }
+                        ],
+                        "inference_path": "Local ML + RAG (<50ms)",
+                        "latency_ms": 6.1,
+                    },
+                    ensure_ascii=False,
+                ),
             ),
             (
                 sesi_id,
+                "guru",
+                "fase_b",
                 "Sari",
                 "Mamak",
                 "Mamak, ambiakkan buku ambo tu capek!",
@@ -222,20 +274,43 @@ def seed_demo_session(conn: pymysql.connections.Connection) -> None:
                 "nada_memerintah",
                 30,
                 "BB",
-                "Walaupun indak ado kato kasar, nada ucapanmu ka Mamak masih tadanga manyuruah.",
+                "Walaupun indak ado kato kasar, nada ucapanmu ka Mamak masih tadanga manyuruah. Manuruik Kato Mandaki, awali jo 'Maaf/Izin/Tolong' supayo labiah santun.",
                 "Local ML + RAG (<50ms)",
                 5.8,
                 "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
-                json.dumps({"seeded": True}),
+                json.dumps(
+                    {
+                        "input_raw": "Mamak, ambiakkan buku ambo tu capek!",
+                        "input_normalized": "mamak, ambiakkan buku ambo tu capek!",
+                        "normalizer_changes": [],
+                        "lawan_bicara": "Mamak",
+                        "target_kato": "kato_mandaki",
+                        "guardrail_note": "ML Semantic + Guardrail Nada Memerintah",
+                        "ml_kesantunan_probs": {"kurang_santun": 0.06, "melanggar_adab": 0.90, "santun": 0.04},
+                        "ml_pelanggaran_probs": {"kata_ganti_kasar": 0.02, "nada_memerintah": 0.92, "sesuai_adab": 0.03},
+                        "rag_sources": [
+                            {
+                                "id": "kato_mandaki",
+                                "title": "Kato Mandaki",
+                                "citation": "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)",
+                                "summary": "Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.",
+                                "similarity": 0.51,
+                            }
+                        ],
+                        "inference_path": "Local ML + RAG (<50ms)",
+                        "latency_ms": 5.8,
+                    },
+                    ensure_ascii=False,
+                ),
             ),
         ]
         cur.executemany(
             """
             INSERT INTO evaluasi_tutur (
-                sesi_id, nama_siswa, lawan_bicara, input_raw, input_normalized,
+                sesi_id, mode_pengguna, fase, nama_siswa, lawan_bicara, input_raw, input_normalized,
                 target_kato, kesantunan, jenis_pelanggaran, skor_kesantunan, predikat_kktp,
                 umpan_balik, inference_path, latency_ms, rag_citation, xray_json
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             demo_rows,
         )
@@ -282,7 +357,13 @@ def create_session(
             return int(cur.lastrowid)
 
 
-def log_evaluation(sesi_id: int, nama_siswa: str, eval_result: dict[str, Any]) -> int:
+def log_evaluation(
+    sesi_id: int,
+    nama_siswa: str,
+    eval_result: dict[str, Any],
+    mode_pengguna: str = "guru",
+    fase: str = "fase_a",
+) -> int:
     xray = eval_result.get("xray", {})
     rag_sources = xray.get("rag_sources", [])
     citation = rag_sources[0]["citation"] if rag_sources else ""
@@ -295,13 +376,15 @@ def log_evaluation(sesi_id: int, nama_siswa: str, eval_result: dict[str, Any]) -
             cur.execute(
                 """
                 INSERT INTO evaluasi_tutur (
-                    sesi_id, nama_siswa, lawan_bicara, input_raw, input_normalized,
+                    sesi_id, mode_pengguna, fase, nama_siswa, lawan_bicara, input_raw, input_normalized,
                     target_kato, kesantunan, jenis_pelanggaran, skor_kesantunan, predikat_kktp,
                     umpan_balik, inference_path, latency_ms, rag_citation, xray_json
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     sesi_id,
+                    mode_pengguna,
+                    fase,
                     nama_siswa,
                     xray.get("lawan_bicara", "Mamak"),
                     xray.get("input_raw", ""),
@@ -419,7 +502,11 @@ def save_parent_card(
 def reset_demo_session() -> int:
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.execute("DELETE FROM sesi_kelas")
+            cur.execute("SET FOREIGN_KEY_CHECKS = 0")
+            cur.execute("TRUNCATE TABLE evaluasi_tutur")
+            cur.execute("TRUNCATE TABLE kartu_obrolan_kampuang")
+            cur.execute("TRUNCATE TABLE sesi_kelas")
+            cur.execute("SET FOREIGN_KEY_CHECKS = 1")
         seed_demo_session(conn)
         with conn.cursor() as cur:
             cur.execute("SELECT id FROM sesi_kelas ORDER BY id DESC LIMIT 1")

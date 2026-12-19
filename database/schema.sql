@@ -51,6 +51,8 @@ CREATE TABLE IF NOT EXISTS sesi_kelas (
 CREATE TABLE IF NOT EXISTS evaluasi_tutur (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     sesi_id INTEGER NOT NULL,
+    mode_pengguna TEXT NOT NULL DEFAULT 'guru' CHECK (mode_pengguna IN ('guru', 'siswa')),
+    fase TEXT NOT NULL DEFAULT 'fase_a' CHECK (fase IN ('fase_a', 'fase_b', 'fase_c')),
     nama_siswa TEXT NOT NULL DEFAULT 'Siswa Kelas',
     lawan_bicara TEXT NOT NULL,
     input_raw TEXT NOT NULL,

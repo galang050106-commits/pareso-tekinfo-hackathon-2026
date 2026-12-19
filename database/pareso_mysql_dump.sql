@@ -87,6 +87,8 @@ DROP TABLE IF EXISTS `evaluasi_tutur`;
 CREATE TABLE `evaluasi_tutur` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `sesi_id` int(11) NOT NULL,
+  `mode_pengguna` enum('guru','siswa') NOT NULL DEFAULT 'guru',
+  `fase` enum('fase_a','fase_b','fase_c') NOT NULL DEFAULT 'fase_a',
   `nama_siswa` varchar(120) NOT NULL DEFAULT 'Siswa Kelas',
   `lawan_bicara` varchar(80) NOT NULL,
   `input_raw` text NOT NULL,
@@ -106,7 +108,7 @@ CREATE TABLE `evaluasi_tutur` (
   KEY `idx_evaluasi_sesi` (`sesi_id`),
   KEY `idx_evaluasi_kato` (`target_kato`,`jenis_pelanggaran`),
   CONSTRAINT `fk_evaluasi_sesi` FOREIGN KEY (`sesi_id`) REFERENCES `sesi_kelas` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -115,7 +117,7 @@ CREATE TABLE `evaluasi_tutur` (
 
 LOCK TABLES `evaluasi_tutur` WRITE;
 /*!40000 ALTER TABLE `evaluasi_tutur` DISABLE KEYS */;
-INSERT INTO `evaluasi_tutur` VALUES (5,3,'Budi','Mamak','Assalamualaikum Mak, makan lah dulu Mak.','assalamualaikum mamak, makan lah dulu mamak.','kato_mandaki','santun','sesuai_adab',96,'SB','Rancak bana! Ucapanmu ka Mamak lah santun dan sasuai Kato Mandaki.','Local ML + RAG (<50ms)',5.4,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"seeded\": true}','2026-12-19 15:00:40'),(6,3,'Andi','Mamak','Eh waang, makan lah dulu?','eh waang, makan lah dulu?','kato_mandaki','melanggar_adab','kata_ganti_kasar',30,'BB','Eits, hati-hati nak! Kapado Mamak, kito wajib mamakai Kato Mandaki.','Local ML + RAG (<50ms)',6.1,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"seeded\": true}','2026-12-19 15:00:40'),(7,3,'Sari','Mamak','Mamak, ambiakkan buku ambo tu capek!','mamak, ambiakkan buku ambo tu capek!','kato_mandaki','melanggar_adab','nada_memerintah',30,'BB','Walaupun indak ado kato kasar, nada ucapanmu ka Mamak masih tadanga manyuruah.','Local ML + RAG (<50ms)',5.8,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"seeded\": true}','2026-12-19 15:00:40');
+INSERT INTO `evaluasi_tutur` VALUES (1,1,'guru','fase_a','Budi','Mamak','Assalamualaikum Mak, makan lah dulu Mak.','assalamualaikum mamak, makan lah dulu mamak.','kato_mandaki','santun','sesuai_adab',96,'SB','Rancak bana! Ucapanmu ka Mamak lah santun dan sasuai Kato Mandaki.','Local ML + RAG (<50ms)',5.4,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"input_raw\": \"Assalamualaikum Mak, makan lah dulu Mak.\", \"input_normalized\": \"assalamualaikum mamak, makan lah dulu mamak.\", \"normalizer_changes\": [{\"from\": \"mak\", \"to\": \"mamak\", \"reason\": \"stt_correction_map\"}], \"lawan_bicara\": \"Mamak\", \"target_kato\": \"kato_mandaki\", \"guardrail_note\": \"ML Classifier + RAG\", \"ml_kesantunan_probs\": {\"kurang_santun\": 0.03, \"melanggar_adab\": 0.02, \"santun\": 0.95}, \"ml_pelanggaran_probs\": {\"kata_ganti_kasar\": 0.01, \"nada_memerintah\": 0.02, \"sesuai_adab\": 0.95}, \"rag_sources\": [{\"id\": \"kato_mandaki\", \"title\": \"Kato Mandaki\", \"citation\": \"Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)\", \"summary\": \"Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.\", \"similarity\": 0.56}], \"inference_path\": \"Local ML + RAG (<50ms)\", \"latency_ms\": 5.4}','2026-12-19 15:47:26'),(2,1,'guru','fase_a','Andi','Mamak','Eh waang, makan lah dulu?','eh waang, makan lah dulu?','kato_mandaki','melanggar_adab','kata_ganti_kasar',30,'BB','Eits, hati-hati nak! Kapado Mamak, kito wajib mamakai Kato Mandaki. Hindari kato ganti atau sapaan kasar seperti \'waang/kau/aden\', ganti jo \'Ambo\' atau \'Mamak\'.','Local ML + RAG (<50ms)',6.1,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"input_raw\": \"Eh waang, makan lah dulu?\", \"input_normalized\": \"eh waang, makan lah dulu?\", \"normalizer_changes\": [], \"lawan_bicara\": \"Mamak\", \"target_kato\": \"kato_mandaki\", \"guardrail_note\": \"ML + Guardrail Kata Ganti/Kasar\", \"ml_kesantunan_probs\": {\"kurang_santun\": 0.02, \"melanggar_adab\": 0.93, \"santun\": 0.05}, \"ml_pelanggaran_probs\": {\"kata_ganti_kasar\": 0.93, \"nada_memerintah\": 0.02, \"sesuai_adab\": 0.03}, \"rag_sources\": [{\"id\": \"kato_mandaki\", \"title\": \"Kato Mandaki\", \"citation\": \"Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)\", \"summary\": \"Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.\", \"similarity\": 0.53}], \"inference_path\": \"Local ML + RAG (<50ms)\", \"latency_ms\": 6.1}','2026-12-19 15:47:26'),(3,1,'guru','fase_b','Sari','Mamak','Mamak, ambiakkan buku ambo tu capek!','mamak, ambiakkan buku ambo tu capek!','kato_mandaki','melanggar_adab','nada_memerintah',30,'BB','Walaupun indak ado kato kasar, nada ucapanmu ka Mamak masih tadanga manyuruah. Manuruik Kato Mandaki, awali jo \'Maaf/Izin/Tolong\' supayo labiah santun.','Local ML + RAG (<50ms)',5.8,'Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)','{\"input_raw\": \"Mamak, ambiakkan buku ambo tu capek!\", \"input_normalized\": \"mamak, ambiakkan buku ambo tu capek!\", \"normalizer_changes\": [], \"lawan_bicara\": \"Mamak\", \"target_kato\": \"kato_mandaki\", \"guardrail_note\": \"ML Semantic + Guardrail Nada Memerintah\", \"ml_kesantunan_probs\": {\"kurang_santun\": 0.06, \"melanggar_adab\": 0.9, \"santun\": 0.04}, \"ml_pelanggaran_probs\": {\"kata_ganti_kasar\": 0.02, \"nada_memerintah\": 0.92, \"sesuai_adab\": 0.03}, \"rag_sources\": [{\"id\": \"kato_mandaki\", \"title\": \"Kato Mandaki\", \"citation\": \"Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)\", \"summary\": \"Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.\", \"similarity\": 0.51}], \"inference_path\": \"Local ML + RAG (<50ms)\", \"latency_ms\": 5.8}','2026-12-19 15:47:26');
 /*!40000 ALTER TABLE `evaluasi_tutur` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -167,7 +169,7 @@ CREATE TABLE `kartu_obrolan_kampuang` (
   PRIMARY KEY (`id`),
   KEY `fk_kartu_sesi` (`sesi_id`),
   CONSTRAINT `fk_kartu_sesi` FOREIGN KEY (`sesi_id`) REFERENCES `sesi_kelas` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -176,7 +178,7 @@ CREATE TABLE `kartu_obrolan_kampuang` (
 
 LOCK TABLES `kartu_obrolan_kampuang` WRITE;
 /*!40000 ALTER TABLE `kartu_obrolan_kampuang` DISABLE KEYS */;
-INSERT INTO `kartu_obrolan_kampuang` VALUES (3,3,'Obrolan Kampuang — Praktik Kato Mandaki','Hari ini di kelas, anak belajar menyapa Mamak dan orang yang lebih tua dengan hormat menggunakan Kato Mandaki.','[\"Mamak\", \"Ambo\", \"Tumpang Lalu\"]','[\"Nak, kalau ingin mengajak Mamak atau Apak makan, kata sapaan apa yang paling santun dipakai?\", \"Mengapa kita memakai kata \'Ambo\' dan menghindari \'waang\' saat berbicara dengan orang yang lebih tua?\"]','2026-12-19 15:00:40');
+INSERT INTO `kartu_obrolan_kampuang` VALUES (1,1,'Obrolan Kampuang — Praktik Kato Mandaki','Hari ini di kelas, anak belajar menyapa Mamak dan orang yang lebih tua dengan hormat menggunakan Kato Mandaki.','[\"Mamak\", \"Ambo\", \"Tumpang Lalu\"]','[\"Nak, kalau ingin mengajak Mamak atau Apak makan, kata sapaan apa yang paling santun dipakai?\", \"Mengapa kita memakai kata \'Ambo\' dan menghindari \'waang\' saat berbicara dengan orang yang lebih tua?\"]','2026-12-19 15:47:26');
 /*!40000 ALTER TABLE `kartu_obrolan_kampuang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -201,7 +203,7 @@ CREATE TABLE `sesi_kelas` (
   PRIMARY KEY (`id`),
   KEY `fk_sesi_daerah` (`daerah_id`),
   CONSTRAINT `fk_sesi_daerah` FOREIGN KEY (`daerah_id`) REFERENCES `daerah_kurikulum` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -210,7 +212,7 @@ CREATE TABLE `sesi_kelas` (
 
 LOCK TABLES `sesi_kelas` WRITE;
 /*!40000 ALTER TABLE `sesi_kelas` DISABLE KEYS */;
-INSERT INTO `sesi_kelas` VALUES (3,'SDN 01 Padang','Ibu Rina, S.Pd.','Kelas 2 (Fase A)','fase_a','padang','Praktik Kato Mandaki kepada Mamak & Guru','Sebagian siswa perlu dibiasakan mengganti kata \'waang\' dengan sapaan \'Mamak\' dan kata diri \'Ambo\'.',1,'2026-12-19 15:00:40');
+INSERT INTO `sesi_kelas` VALUES (1,'SDN 01 Padang','Ibu Rina, S.Pd.','Kelas 2 (Fase A)','fase_a','padang','Praktik Kato Mandaki kepada Mamak & Guru','Sebagian siswa perlu dibiasakan mengganti kata \'waang\' dengan sapaan \'Mamak\' dan kata diri \'Ambo\'.',1,'2026-12-19 15:47:26');
 /*!40000 ALTER TABLE `sesi_kelas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -231,4 +233,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-19 15:00:41
+-- Dump completed on 2026-12-19 15:47:28

@@ -8,13 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from backend.schemas import HealthResponse
-from backend.services import db_service
+from backend.services import curriculum_service, db_service
 from models.pareso_engine import ParesoAIEngine
 
 _engine: ParesoAIEngine | None = None
@@ -66,3 +66,19 @@ def health_check() -> dict[str, Any]:
         "db_backend": db_service.get_db_backend(),
         "sources": eng.get_model_sources(),
     }
+
+
+@app.get("/api/curriculum")
+def read_curriculum(
+    region: str = Query(default="padang"),
+    phase: str = Query(default="fase_a"),
+) -> dict[str, Any]:
+    return curriculum_service.get_curriculum(region=region, phase=phase)
+
+
+@app.get("/api/dictionary")
+def read_dictionary(
+    q: str = Query(default=""),
+    kategori: str = Query(default=""),
+) -> dict[str, Any]:
+    return curriculum_service.get_dictionary(q=q, kategori=kategori)

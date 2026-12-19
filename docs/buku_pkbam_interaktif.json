@@ -1,0 +1,353 @@
+{
+  "metadata": {
+    "dataset_name": "Buku Interaktif PKBAM & Tambo Minangkabau (PARESO v2.0)",
+    "version": "2.0.0",
+    "offline_ready": true,
+    "ui_features": {
+      "page_flip_animation": true,
+      "karaoke_reading_highlight": true,
+      "narrator_character": "angku_pareso",
+      "supports_phases": ["fase_a", "fase_b", "fase_c"]
+    },
+    "sources": [
+      "Buku Pendidikan Karakter Budaya Alam Minangkabau (PKBAM) Kelas 2 SD Revisi 2023 — Dinas Pendidikan dan Kebudayaan Kota Bukittinggi",
+      "Materi Sejarah & Tambo Asal Usul Minangkabau (Luhak Nan Tigo, Rantau Nan Duo, & Legenda Manang Kabau)",
+      "A.A. Navis — Alam Takambang Jadi Guru & Pedoman Kato Nan Ampek / Sumbang Duo Baleh"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "bab_1",
+      "nomor": 1,
+      "judul": "Asal Usul Minangkabau",
+      "subjudul": "Cerita Sejarah & Tambo Tanah Minang",
+      "warna_pita": "#7A1C1C",
+      "ekspresi_awal": "sapa",
+      "pages": [
+        {
+          "halaman": 1,
+          "judul_halaman": "Luhak Nan Tigo & Rantau Nan Duo",
+          "ekspresi_angku": "bicara",
+          "teks_minang": "Dahulu niniak muyang urang Minang tibo manyusuri sungai gadang lalu manatap di daerah tinggi nan disabuik Darek. Dari situ tabantuaklah Luhak Nan Tigo, iyolah Tanah Datar, Agam, jo Limo Puluah Koto, sarato daerah Rantau.",
+          "teks_indonesia": "Dahulu nenek moyang orang Minangkabau berlayar menyusuri sungai besar lalu menetap di dataran tinggi yang disebut Darek. Dari sana terbentuk Luhak Nan Tigo (Tanah Datar, Agam, Lima Puluh Kota) dan wilayah Rantau untuk berdagang serta merantau.",
+          "adaptasi_fase": {
+            "fase_a": "Nenek moyang Minang dahulu tinggal di Luhak Nan Tigo: Tanah Datar, Agam, dan Lima Puluh Kota.",
+            "fase_b": "Dari dataran tinggi Darek (Luhak Nan Tigo), masyarakat Minangkabau juga menyebar ke Rantau Nan Duo di pesisir timur dan barat.",
+            "fase_c": "Peninggalan batu megalitik di Nagari Mahat (Lima Puluh Kota) serta catatan Prasasti Kedukan Bukit (682 M) dan Nagarakretagama (1365 M) menunjukkan peradaban tua Minanga telah berkembang sejak berabad-abad lalu."
+          },
+          "nilai_karakter": ["Cinta Tanah Air", "Rasa Ingin Tahu", "Menghargai Sejarah"],
+          "kosakata_kunci": [
+            { "istilah": "Nagari", "audio_key": "nagari.mp3" },
+            { "istilah": "Rumah Gadang", "audio_key": "rumah_gadang.mp3" },
+            { "istilah": "Alam Takambang Jadi Guru", "audio_key": "alam_takambang.mp3" }
+          ]
+        },
+        {
+          "halaman": 2,
+          "judul_halaman": "Kisah Manang Kabau",
+          "ekspresi_angku": "senang",
+          "teks_minang": "Manuruik carito Tambo, namo Minangkabau barasa dari kato 'Manang Kabau'. Wakatu ado ancaman parang, urang kampuang mamakai cadiak akal jo anak kabau nan lincah sahinggo damai dapek tajago.",
+          "teks_indonesia": "Menurut cerita Tambo, nama Minangkabau berasal dari ucapan 'Manang Kabau' (menang kerbau). Untuk mencegah peperangan, masyarakat menggunakan kecerdikan dengan anak kerbau sehingga kedamaian terjaga tanpa pertumpahan darah.",
+          "adaptasi_fase": {
+            "fase_a": "Nama Minangkabau berasal dari kisah 'Manang Kabau'. Masalah diselesaikan dengan akal cerdas dan damai.",
+            "fase_b": "Kisah adu kerbau di Tambo mengajarkan kecerdikan dan musyawarah untuk menghindari perkelahian, dan kini dikenal pula Nagari Minangkabau di Tanah Datar.",
+            "fase_c": "Selain cerita Tambo, para ahli juga mengkaji asal kata Minangkabau dari Prasasti Kedukan Bukit ('Minānga') serta perkembangan sistem adat matrilineal dan falsafah ABS-SBK di Pagaruyung."
+          },
+          "pepatah_petitih": {
+            "minang": "Alam takambang jadi guru.",
+            "makna": "Belajar kebijaksanaan dari alam, sejarah, dan pengalaman hidup sekitar."
+          },
+          "nilai_karakter": ["Cerdik & Bijaksana", "Cinta Damai", "Musyawarah"],
+          "kosakata_kunci": [
+            { "istilah": "ABS-SBK", "audio_key": "abs_sbk.mp3" },
+            { "istilah": "Raso jo Pareso", "audio_key": "raso_jo_pareso.mp3" }
+          ]
+        }
+      ],
+      "latihan_ai": {
+        "judul": "Praktikkan Semangat Damai Bersama Angku Pareso",
+        "skenario": "Kamu ingin mengajak teman sebangkumu belajar bersama tentang kisah Luhak Nan Tigo tanpa memaksa.",
+        "lawan_bicara": "Kawan Sabayo",
+        "target_kato": "kato_mandata",
+        "contoh_salah": "Woi, capek baco carito ko, bodo bana ang!",
+        "contoh_santun": "Sanak, awak baco carito Luhak Nan Tigo basamo-samo yuk!"
+      }
+    },
+    {
+      "id": "bab_2",
+      "nomor": 2,
+      "judul": "Adab Diri",
+      "subjudul": "Batanyo jo Manjawek, Bapakaian, dan Bajalan",
+      "warna_pita": "#C59B27",
+      "ekspresi_awal": "petunjuk",
+      "pages": [
+        {
+          "halaman": 1,
+          "materi_pkbam": "Materi 1 — Adab Batanyo jo Manjawek",
+          "judul_halaman": "Bertanya dan Menjawab dengan Santun",
+          "ekspresi_angku": "bicara",
+          "teks_minang": "Kok batanyo ka urang tuo atau guru, gunoan suaro nan lambuik jo kato 'Ambo' atau 'Maaf'. Jan batanyo untuak manguji atau manyingguang parasaan urang lain.",
+          "teks_indonesia": "Saat bertanya atau menjawab, gunakan suara yang lembut dan sopan. Jangan bertanya untuk menguji, menyinggung perasaan orang lain, atau membicarakan hal yang tidak perlu.",
+          "aturan_inti": [
+            "Bertanya dengan bahasa sopan dan tidak bermaksud menguji orang lain.",
+            "Menghindari pertanyaan yang dapat menyinggung perasaan.",
+            "Menjawab pertanyaan dengan santun, tepat, dan seperlunya."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Saat bertanya kepada Ibu Guru atau Mamak, ucapkan permisi dulu dan berbicara dengan suara lembut.",
+            "fase_b": "Jawablah pertanyaan orang tua dengan sopan dan jelas, misalnya 'Ibu sedang di dapur, Tante'.",
+            "fase_c": "Sesuaikan kata ganti dan nada saat bertanya: gunakan Kato Mandaki kepada guru/Mamak dan hindari pertanyaan yang menyudutkan."
+          },
+          "pepatah_petitih": {
+            "minang": "Adat biaso kito pakai, lumbago nan samo dituang; Nan elok samo dipakai, nan buruak samo dibuang.",
+            "makna": "Yang baik sama-sama diamalkan, sedangkan kebiasaan buruk ditinggalkan."
+          },
+          "nilai_karakter": ["Sopan Santun", "Empati", "Jujur"],
+          "kosakata_kunci": [
+            { "istilah": "Kato Mandaki", "audio_key": "kato_mandaki.mp3" },
+            { "istilah": "Ambo", "audio_key": "ambo.mp3" }
+          ]
+        },
+        {
+          "halaman": 2,
+          "materi_pkbam": "Materi 2 — Adab Bapakaian",
+          "judul_halaman": "Berpakaian Bersih, Rapi, dan Menutup Aurat",
+          "ekspresi_angku": "senang",
+          "teks_minang": "Pakaian manunjuakan budi jo kasopanan anak Minang. Bapakaianlah nan barasiah, rapi, indak ketat, sasuai tampek ka sakolah atau ka surau, sarato indak sombong.",
+          "teks_indonesia": "Berpakaian bersih, rapi, tidak ketat, dan menutup aurat menjaga kehormatan diri serta kesopanan. Gunakan pakaian yang sesuai tempatnya—saat ke sekolah, ke surau, maupun di rumah—tanpa sifat sombong.",
+          "aturan_inti": [
+            "Menutup aurat dan tidak menampakkan lekuk tubuh (tidak ketat).",
+            "Bersih, rapi, sesuai umur, dan tidak menimbulkan sifat sombong.",
+            "Pakaian anak laki-laki dan perempuan sesuai kodrat dan adabnya (selaras Sumbang Pakai)."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Pakailah baju yang bersih, rapi, sopan, dan cocok saat pergi ke sekolah atau mengaji di surau.",
+            "fase_b": "Pakaian berfungsi melindungi tubuh, menutup aurat, dan menjaga kesopanan tanpa berlebih-lebihan.",
+            "fase_c": "Adab bapakaian di PKBAM berkaitan erat dengan Sumbang Pakai dalam Sumbang Duo Baleh agar anak menjaga kehormatan diri."
+          },
+          "pepatah_petitih": {
+            "minang": "Adaik dipakai baru, jikok kain dipakai usang.",
+            "makna": "Pakaian lama-lama akan usang, tetapi adat dan sopan santun yang selalu diamalkan akan tetap bernilai sepanjang zaman."
+          },
+          "nilai_karakter": ["Religius", "Kesopanan", "Kebersihan & Kesehatan"],
+          "kosakata_kunci": [
+            { "istilah": "Surau", "audio_key": "surau.mp3" },
+            { "istilah": "Sumbang Duo Baleh", "audio_key": "sumbang_duo_baleh.mp3" }
+          ]
+        },
+        {
+          "halaman": 3,
+          "materi_pkbam": "Materi 4 — Adab Bajalan",
+          "judul_halaman": "Berjalan Tenang dan Meminta Izin",
+          "ekspresi_angku": "petunjuk",
+          "teks_minang": "Kalau bajalan di sabalah kida jo langkah nan tanang. Kok nio malampaui urang nan labiah tuo, ucapkanlah 'Tumpang lalu, Mak' sambia agak manunduak.",
+          "teks_indonesia": "Saat berjalan, biasakan di sebelah kiri dengan langkah tenang menuju tempat yang baik. Jangan makan atau menutupi jalan, dan ucapkan 'Tumpang lalu' jika melewati atau mendahului orang yang lebih tua.",
+          "aturan_inti": [
+            "Berjalan di sebelah kiri dengan langkah tenang dan badan tegak namun santun.",
+            "Meminta izin ('Tumpang lalu') bila melewati atau mendahului orang yang lebih tua.",
+            "Tidak berjalan sambil bergurau berlebihan, makan/minum, atau menutupi jalan."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Saat lewat di depan orang tua atau guru, bungkukkan badan sedikit dan ucapkan 'Tumpang lalu'.",
+            "fase_b": "Berjalanlah di sebelah kiri dengan tenang, tidak sambil makan minum atau menutup jalan orang lain.",
+            "fase_c": "Adab bajalan selaras dengan Sumbang Jalan dan Kato Mandaki—menjaga langkah kaki dan lisan di ruang publik."
+          },
+          "pepatah_petitih": {
+            "minang": "Bajalan paliharo kaki, bakato paliharo lidah.",
+            "makna": "Berhati-hati saat melangkah di jalan, dan menjaga ucapan agar tidak menyakiti hati orang lain."
+          },
+          "nilai_karakter": ["Kesopanan", "Hati-hati", "Rendah Hati"],
+          "kosakata_kunci": [
+            { "istilah": "Tumpang Lalu", "audio_key": "tumpang_lalu.mp3" },
+            { "istilah": "Mamak", "audio_key": "mamak.mp3" }
+          ]
+        }
+      ],
+      "latihan_ai": {
+        "judul": "Praktikkan Adab Bajalan & Batanyo ke Mamak",
+        "skenario": "Mamak sedang duduk di teras rumah, lalu kamu ingin lewat sambil meminta izin untuk pergi ke surau.",
+        "lawan_bicara": "Mamak",
+        "target_kato": "kato_mandaki",
+        "contoh_salah": "Eh waang, minggir lah, ambo nio lalu!",
+        "contoh_santun": "Tumpang lalu Mak, ambo izin pai mangaji ka surau sabanta."
+      }
+    },
+    {
+      "id": "bab_3",
+      "nomor": 3,
+      "judul": "Adab Sosial",
+      "subjudul": "Adab Kurenah dan Adab Bagaua dalam Pergaulan",
+      "warna_pita": "#1D7B51",
+      "ekspresi_awal": "happy",
+      "pages": [
+        {
+          "halaman": 1,
+          "materi_pkbam": "Materi 3 — Adab Kurenah",
+          "judul_halaman": "Tingkah Laku Terpuji Sehari-hari",
+          "ekspresi_angku": "senang",
+          "teks_minang": "Kurenah artinyo parangai atau tingkah laku kito sahari-hari. Anak nan elok laku bapamitan ka urang tuo sabalum sakolah, suko manolong, jo capek minta maaf kok salah.",
+          "teks_indonesia": "Kurenah berarti perilaku sehari-hari. Anak berbudi baik berpamitan kepada orang tua sebelum berangkat sekolah, suka berbagi, segera meminta maaf bila bersalah, serta tidak menyontek atau mengganggu adik.",
+          "aturan_inti": [
+            "Berpamitan kepada orang tua sebelum berangkat ke sekolah.",
+            "Suka berbagi/bersedekah dan segera meminta maaf jika melakukan kesalahan.",
+            "Menghindari perbuatan buruk seperti menyontek saat ujian, mengganggu adik, atau saling mengejek."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Pamitlah kepada Amak dan Apak sebelum berangkat sekolah, dan jangan mengganggu adik di rumah.",
+            "fase_b": "Jika berbuat salah kepada adik atau teman, segera ucapkan maaf dengan tulus dan tidak menyontek.",
+            "fase_c": "Adab kurenah mencerminkan penerapan Raso jo Pareso dan empat sikap sosial: hormat pada yang tua, sayang pada yang kecil, berkawan baik dengan sebaya, dan mengutamakan orang tua."
+          },
+          "pepatah_petitih": {
+            "minang": "Nan tuo dihormati, nan ketek disayangi; Samo gadang baok bakawan, ibu jo bapak diutamoan.",
+            "makna": "Menghormati yang tua, menyayangi yang kecil, berteman baik dengan sebaya, dan selalu mengutamakan orang tua."
+          },
+          "nilai_karakter": ["Bertanggung Jawab", "Menghargai Orang Lain", "Jujur"],
+          "kosakata_kunci": [
+            { "istilah": "Elok Laku", "audio_key": "elok_laku.mp3" },
+            { "istilah": "Kato Manurun", "audio_key": "kato_manurun.mp3" },
+            { "istilah": "Adiak", "audio_key": "adiak.mp3" }
+          ]
+        },
+        {
+          "halaman": 2,
+          "materi_pkbam": "Materi 5 — Adab Bagaua",
+          "judul_halaman": "Menjaga Batasan dan Tutur Kata Saat Berteman",
+          "ekspresi_angku": "bicara",
+          "teks_minang": "Dalam bagaua jo kawan, kito musti saling maingekan dalam kabaikan, saling manolong, jo mangecek nan elok. Jan mamakai kato kasa walau ka kawan sabayo.",
+          "teks_indonesia": "Dalam bergaul (bagaua), anak-anak diajarkan menjaga batasan pergaulan, saling mengingatkan dalam kebaikan, saling menolong, dan tetap bertutur kata sopan tanpa mengejek teman.",
+          "aturan_inti": [
+            "Menjaga batasan pergaulan antara anak laki-laki dan anak perempuan sesuai nilai adat dan agama.",
+            "Saling menghargai, menolong, dan mengingatkan dengan kata-kata santun.",
+            "Berkata lembut kepada teman sebaya (Kato Mandata) tanpa ejekan atau kata kasar."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Saat bermain bersama teman, kita berbicara sopan, saling berbagi, dan tidak mengejek.",
+            "fase_b": "Bertemanlah dengan saling menolong, menjaga batasan pergaulan, dan mengingatkan teman jika lupa adab.",
+            "fase_c": "Adab bagaua menerapkan Kato Mandata kepada teman sebaya dan Sumbang Bagaua agar kehormatan diri serta keharmonisan kelas terjaga."
+          },
+          "pepatah_petitih": {
+            "minang": "Nan kuriak inyolah kundi, nan merah inyolah sago; Nan baiak inyolah budi, nan indah inyolah baso.",
+            "makna": "Yang paling berharga dari seseorang adalah budi pekerti yang baik dan tutur kata yang halus."
+          },
+          "nilai_karakter": ["Kesopanan", "Saling Menghargai", "Tolong-menolong"],
+          "kosakata_kunci": [
+            { "istilah": "Kato Mandata", "audio_key": "kato_mandata.mp3" },
+            { "istilah": "Sanak", "audio_key": "sanak.mp3" },
+            { "istilah": "Awak", "audio_key": "awak.mp3" }
+          ]
+        }
+      ],
+      "latihan_ai": {
+        "judul": "Praktikkan Adab Kurenah & Kato Manurun",
+        "skenario": "Adikmu tidak sengaja menumpahkan air minum di meja belajar. Bagaimana caramu menegurnya dengan lembut?",
+        "lawan_bicara": "Adiak",
+        "target_kato": "kato_manurun",
+        "contoh_salah": "Woi adiak, bodo bana ang! Capek lap itu!",
+        "contoh_santun": "Ndak baa do Diak, hati-hati yo, mari kito lap basamo-samo."
+      }
+    },
+    {
+      "id": "bab_4",
+      "nomor": 4,
+      "judul": "Seni & Tradisi Minangkabau",
+      "subjudul": "Lagu Daerah, Permainan Anak Nagari, dan Tari Indang",
+      "warna_pita": "#242323",
+      "ekspresi_awal": "celebrating",
+      "pages": [
+        {
+          "halaman": 1,
+          "materi_pkbam": "Materi 6 — Kampuang Nan Jauah di Mato",
+          "judul_halaman": "Lagu Kerinduan Perantau & Gotong Royong",
+          "ekspresi_angku": "bicara",
+          "teks_minang": "Lagu 'Kampuang Nan Jauah di Mato' ciptaan Oslan Husein mancaritokan rindu parantau ka kampuang halaman sarato kawan lamo nan suko bagotong-royong.",
+          "teks_indonesia": "Lagu 'Kampuang Nan Jauah di Mato' (cipt. Oslan Husein) menggambarkan rasa rindu perantau terhadap kampung halaman, indahnya alam Minang, keluarga, serta masyarakatnya yang rukun dan suka bergotong royong.",
+          "lirik_ringkas": [
+            "Kampuang nan jauh di mato, gunuang sansai bakuliliang",
+            "Den takana jo kawan-kawan nan lamo, sangkek den basuliang-suliang",
+            "Panduduaknyo nan elok, nan suko bagotong-royong",
+            "Sakik sanang samo-samo diraso, den takana jo kampuang"
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Lagu Kampuang Nan Jauah di Mato bercerita tentang rindu kepada ayah, ibu, adik, dan kampung halaman.",
+            "fase_b": "Lagu ini mengajarkan persaudaraan, hidup rukun, dan saling membantu saat senang maupun susah.",
+            "fase_c": "Merantau dalam budaya Minang bukan melupakan asal, melainkan mencari ilmu dan pengalaman untuk membangun kampung halaman kembali."
+          },
+          "pepatah_petitih": {
+            "minang": "Satinggi-tinggi tabang bangau, baliak nyo ka kubangan juo.",
+            "makna": "Sejauh-jauhnya seseorang pergi merantau, pada akhirnya akan kembali dan mengingat kampung halamannya."
+          },
+          "nilai_karakter": ["Kebersamaan", "Gotong Royong", "Cinta Kampung Halaman"],
+          "kosakata_kunci": [
+            { "istilah": "Nagari", "audio_key": "nagari.mp3" },
+            { "istilah": "Makan Bajamba", "audio_key": "makan_bajamba.mp3" }
+          ]
+        },
+        {
+          "halaman": 2,
+          "materi_pkbam": "Materi 7 — Permainan Mancik-mancik",
+          "judul_halaman": "Permainan Anak Nagari yang Jujur & Kompak",
+          "ekspresi_angku": "senang",
+          "teks_minang": "Mancik-mancik adolah permainan tradisional anak nagari nan dimainkan minimal 3 urang. Pamain baraja taliti, jujur, sabar, jo kompak basamo kawan.",
+          "teks_indonesia": "Mancik-mancik adalah permainan tradisional anak nagari (minimal 3 pemain). Satu anak menjadi penjaga sementara yang lain bersembunyi; ketika ditemukan, keduanya berlomba menyentuh pohon atau tembok patokan sambil menyebut nama dan kata 'mancik-mancik'.",
+          "langkah_ringkas": [
+            "Tentukan 1 penjaga dan minimal 2 pemain lain yang bersembunyi.",
+            "Penjaga mencari teman yang bersembunyi dengan teliti.",
+            "Saat terlihat, penjaga dan pemain berlomba menyentuh patokan sambil berseru 'mancik-mancik'.",
+            "Jika pemain menyentuh patokan lebih dulu, posisinya aman."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Mancik-mancik dimainkan bersama teman dengan jujur, sabar menunggu giliran, dan tidak curang.",
+            "fase_b": "Permainan anak nagari melatih ketelitian, kerja sama, dan semangat sportif di halaman tanpa bergantung pada gawai.",
+            "fase_c": "Permainan tradisional menanamkan nilai sportivitas dan aturan bersama (musyawarah) sebagaimana kehidupan di nagari."
+          },
+          "pepatah_petitih": {
+            "minang": "Baraja ka nan manang, mancontoh ka nan sudah.",
+            "makna": "Belajar dari pengalaman yang berhasil dan mengambil pelajaran dari kegagalan sebelumnya."
+          },
+          "nilai_karakter": ["Kejujuran", "Kerja Sama", "Sportivitas & Disiplin"],
+          "kosakata_kunci": [
+            { "istilah": "Kato Mandata", "audio_key": "kato_mandata.mp3" },
+            { "istilah": "Tarimo Kasih", "audio_key": "tarimo_kasih.mp3" }
+          ]
+        },
+        {
+          "halaman": 3,
+          "materi_pkbam": "Materi 8 — Tari Indang",
+          "judul_halaman": "Tari Dindin Badindin dari Surau ke Panggung",
+          "ekspresi_angku": "rayakan",
+          "teks_minang": "Tari Indang atau Tari Dindin Badindin bamulo dari surau di Minangkabau. Kito duduk basamo-samo, garak kompak sarato sanang hati manjago persatuan.",
+          "teks_indonesia": "Kata 'indang' berarti rebana kecil. Tari Indang (dikenal juga sebagai Tari Dindin Badindin) bermula dari surau dan berperan menyebarkan nilai agama serta kebersamaan. Kini ditarikan berkelompok secara kompak, lincah, dan penuh persatuan.",
+          "gerakan_ringkas_offline": [
+            "Duduk bersila berbaris rapi bersama teman-teman.",
+            "Tepuk tangan dan ketuk lantai secara serentak mengikuti irama Dindin Badindin.",
+            "Ayunkan tangan ke kiri dan kanan secara kompak tanpa mendahului teman."
+          ],
+          "adaptasi_fase": {
+            "fase_a": "Tari Indang dilakukan duduk berbaris bersama sambil bertepuk kompak mengikuti irama.",
+            "fase_b": "Tari Indang berasal dari surau dengan busana adat Minang dan mengajarkan kekompakan kelompok.",
+            "fase_c": "Tari Indang memadukan nilai religius, persatuan, dan gotong royong—sejalan dengan falsafah ABS-SBK dan pepatah berat sama dipikul, ringan sama dijinjing."
+          },
+          "pepatah_petitih": {
+            "minang": "Barek samo dipikua, ringan samo dijinjiang; Bukik samo didaki, lurah samo dituruni.",
+            "makna": "Pekerjaan yang dikerjakan bersama dengan kompak akan terasa ringan dan mempererat persaudaraan."
+          },
+          "nilai_karakter": ["Religius", "Persatuan", "Kekeluargaan"],
+          "kosakata_kunci": [
+            { "istilah": "Surau", "audio_key": "surau.mp3" },
+            { "istilah": "Urang Sumando", "audio_key": "urang_sumando.mp3" },
+            { "istilah": "Kato Malereng", "audio_key": "kato_malereng.mp3" }
+          ]
+        }
+      ],
+      "latihan_ai": {
+        "judul": "Praktikkan Gotong Royong & Kato Malereng",
+        "skenario": "Di rumah gadang sedang ada persiapan acara adat (makan bajamba). Kamu ingin mengajak Urang Sumando untuk ikut membantu menyiapkan tempat.",
+        "lawan_bicara": "Urang Sumando",
+        "target_kato": "kato_malereng",
+        "contoh_salah": "Uda Sumando, kok duduak sajo di situ? Karajoan lah itu!",
+        "contoh_santun": "Maaf Uda Sumando, kok ado wakatu lapang, elok kito basamo-samo manyusun tampek untuak acara sabanta lai."
+      }
+    }
+  ]
+}
+

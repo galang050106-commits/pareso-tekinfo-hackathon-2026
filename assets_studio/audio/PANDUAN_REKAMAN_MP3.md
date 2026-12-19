@@ -3,10 +3,10 @@
 Panduan ini dibuat berdasarkan sumber kontrak data [`datasets/kamus_mini_30_istilah.json`](../../datasets/kamus_mini_30_istilah.json) agar seluruh file audio kosakata inti Minangkabau langsung sinkron dengan Mode Siswa (Kamus Mini & *Speech Output* Afdhal) tanpa mengubah nama `audio_key`.
 
 ## 1. Spesifikasi Teknis Rekaman
-- **Folder simpan sementara (zona Salwa):** `assets_studio/audio/mp3/`
+- **Folder simpan sementara (zona Salwa):** `assets_studio/audio/` *(lalu salin ke `frontend/public/audio/` setelah PR #1 Ihqfal di-merge ke `develop`)*
 - **Format & Ekstensi:** `.mp3` (huruf kecil semua, persis sama dengan kolom `audio_key`)
 - **Sample Rate / Bitrate:** `44.1 kHz`, Mono, `128 kbps` (ringan untuk *bundle* aplikasi & mode *offline*)
-- **Durasi & Kebersihan:** 1–3 detik per istilah; potong jeda hening di awal/akhir menggunakan **Audacity**, lalu jalankan *Normalize* (`-1 dB`) agar volume seragam dengan Web Speech API (`id-ID`)
+- **Durasi & Kebersihan:** 1–3 detik per istilah, ramah anak, bebas noise AC/ruangan; potong jeda hening di awal/akhir menggunakan **Audacity**, lalu jalankan *Normalize* (`-1 dB`) agar volume seragam dengan Web Speech API (`id-ID`)
 - **Jaring Pengaman (Fallback):** Apabila file `.mp3` belum tersedia, frontend otomatis memakai Web Speech `speechSynthesis` (`id-ID`) sebagai cadangan.
 
 ---
@@ -48,23 +48,27 @@ Panduan ini dibuat berdasarkan sumber kontrak data [`datasets/kamus_mini_30_isti
 
 ---
 
-## 3. Prioritas Rekaman (Jika Waktu Terbatas)
-Jika mengejar *code freeze* dan tidak sempat merekam semua 30 sekaligus, prioritaskan **10 istilah inti yang paling sering muncul saat Demo 5 Menit** terlebih dahulu:
-1. `kato_mandaki.mp3`
-2. `kato_malereng.mp3`
-3. `kato_nan_ampek.mp3`
-4. `sumbang_duo_baleh.mp3`
-5. `mamak.mp3`
-6. `urang_sumando.mp3`
-7. `ambo.mp3`
-8. `waang.mp3`
-9. `tumpang_lalu.mp3`
-10. `tarimo_kasih.mp3`
+## 3. Minimal 12 MP3 Inti Wajib + Bonus (Sesuai Panduan Salwa)
+Minimal **12 MP3 inti wajib** yang paling sering dipakai saat Demo 5 Menit:
+1. `kato_nan_ampek.mp3`
+2. `kato_mandaki.mp3`
+3. `kato_malereng.mp3`
+4. `kato_manurun.mp3`
+5. `kato_mandata.mp3`
+6. `sumbang_duo_baleh.mp3`
+7. `raso_jo_pareso.mp3`
+8. `mamak.mp3`
+9. `urang_sumando.mp3`
+10. `ambo.mp3`
+11. `tumpang_lalu.mp3`
+12. `tarimo_kasih.mp3`
+
+*(Bonus jika sempat: `amak.mp3`, `apak.mp3`, `uda.mp3`, `uni.mp3`, `adiak.mp3`, `bundo_kanduang.mp3`, `waang.mp3`, `surau.mp3`, `rumah_gadang.mp3` — dan idealnya seluruh 30 istilah pada tabel di atas.)*
 
 ---
 
 ## 4. Cara Validasi Otomatis
-Jalankan script validator dari root repositori setelah menyimpan file `.mp3` ke `assets_studio/audio/mp3/`:
+Jalankan script validator dari root repositori setelah menyimpan file `.mp3` ke `assets_studio/audio/`:
 
 ```powershell
 py assets_studio/audio/validate_audio_assets.py

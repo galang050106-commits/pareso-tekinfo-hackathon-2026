@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "dataset_name": "Kato Nan Ampek — Basis Pengetahuan Adab Tutur Minangkabau (SD)",
+    "version": "1.0.0",
+    "sources": [
+      "Literatur Adat Minangkabau: Alam Takambang Jadi Guru (A.A. Navis)",
+      "Muatan Lokal Keminangkabauan Pendidikan Dasar Kota Padang (Perwali No. 6 Tahun 2024)",
+      "Muatan Lokal ABS-SBK Kabupaten Tanah Datar (Perbup No. 13 Tahun 2026)"
+    ],
+    "notes": "Digunakan sebagai referensi RAG terkurasi (grounded knowledge base) agar AI tidak berhalusinasi aturan adat."
+  },
+  "rules": [
+    {
+      "id": "kato_mandaki",
+      "nama": "Kato Mandaki",
+      "makna": "Tutur kata dari yang lebih muda kepada yang lebih tua atau yang dihormati secara adat/keluarga.",
+      "lawan_bicara": [
+        "Mamak",
+        "Amak / Bundo",
+        "Apak / Ayah",
+        "Datuak / Panghulu",
+        "Guru / Ibu Guru / Bapak Guru",
+        "Uda / Uni",
+        "Angku / Niniak / Inyiak"
+      ],
+      "prinsip_tutur": [
+        "Menggunakan kata sapaan hormat dan kata ganti diri yang merendah (ambo / denai / awak / sayo, bukan aden / wak).",
+        "Dilarang memakai kata ganti orang kedua kasar seperti 'waang', 'ang', 'kau', atau 'ekau' kepada orang yang lebih tua.",
+        "Nada kalimat berupa permohonan/ajakan sopan (tolong, mohon, mintak izin, silahkan), bukan kalimat perintah langsung atau membentak.",
+        "Menjaga pilihan kata tetap halus, tenang, dan jelas."
+      ],
+      "kata_ganti_dianjurkan": {
+        "orang_pertama": ["ambo", "awak", "denai", "saya"],
+        "orang_kedua": ["Mamak", "Amak", "Apak", "Ibu/Bapak Guru", "Uda", "Uni", "Angku"]
+      },
+      "kata_dilarang": ["waang", "ang", "kau", "ekau", "aden", "den", "woi", "eh"],
+      "indikator_nada_melanggar": [
+        "kalimat perintah langsung tanpa kata tolong/izin",
+        "panggilan seruan kasar (eh, woi, hei)",
+        "menyuruh orang tua atau mamak mengambil/melakukan sesuatu dengan nada tinggi"
+      ],
+      "contoh_salah": [
+        {
+          "kalimat": "Eh waang, makan lah dulu?",
+          "jenis_pelanggaran": "kata_ganti_kasar",
+          "penjelasan": "Memakai sapaan 'eh' dan kata ganti 'waang' kepada Mamak melanggar Kato Mandaki."
+        },
+        {
+          "kalimat": "Mamak, ambiak an buku ambo tu capek!",
+          "jenis_pelanggaran": "nada_memerintah",
+          "penjelasan": "Meskipun menyebut 'Mamak', kalimat bernada memerintah langsung ('ambiak an... capek!') tetap tidak santun menurut Kato Mandaki."
+        }
+      ],
+      "contoh_santun": [
+        "Assalamualaikum Mak, lah makan Mamak? Makan lah dulu, Mak.",
+        "Maaf Mak, buliah ambo mintak tolong maambiakkan buku di ateh meja tu?",
+        "Permisi Buk Guru, ambo nio batanyo soal pelajaran hari ko."
+      ],
+      "rujukan_rag": "Kato Mandaki (Pola Tutur kepada yang Lebih Tua — Mulok Keminangkabauan SD)"
+    },
+    {
+      "id": "kato_malereng",
+      "nama": "Kato Malereng",
+      "makna": "Tutur kata berkias, halus, dan penuh tenggang rasa kepada kerabat karena perkawinan, tokoh adat, atau orang yang disegani.",
+      "lawan_bicara": [
+        "Urang Sumando",
+        "Mintuo / Mertua",
+        "Ipa / Bisan",
+        "Niniak Mamak",
+        "Alim Ulama",
+        "Cadiak Pandai",
+        "Bundo Kanduang",
+        "Tamu Kehormatan"
+      ],
+      "prinsip_tutur": [
+        "Menggunakan bahasa berkias, tidak langsung menyinggung atau menyudutkan, dan menjaga marwah lawan bicara.",
+        "Menyampaikan maksud dengan pengantar permohonan maaf atau perumpamaan halus.",
+        "Menghindari kata-kata ceplas-ceplos, ejekan, atau perintah langsung."
+      ],
+      "kata_ganti_dianjurkan": {
+        "orang_pertama": ["ambo", "kami"],
+        "orang_kedua": ["Urang Sumando", "Uda Sumando", "Bapak/Ibu", "Angku", "Niniak Mamak"]
+      },
+      "kata_dilarang": ["waang", "ang", "kau", "aden", "woi", "bodo", "maleh"],
+      "indikator_nada_melanggar": [
+        "menegur atau menyalahkan secara blak-blakan di depan umum",
+        "memerintah tanpa ungkapan halus atau kiasan",
+        "menyampaikan permintaan secara terlalu terus terang tanpa basa-basi santun"
+      ],
+      "contoh_salah": [
+        {
+          "kalimat": "Uda Sumando, kok duduak sajo di situ? Karajoan lah itu!",
+          "jenis_pelanggaran": "nada_memerintah",
+          "penjelasan": "Menegur dan menyuruh Urang Sumando secara langsung tanpa kiasan melanggar kehalusan Kato Malereng."
+        },
+        {
+          "kalimat": "Pak Datuak, salah tu kato Bapak tadi.",
+          "jenis_pelanggaran": "kurang_kiasan",
+          "penjelasan": "Menyalahkan langsung tanpa ungkapan permisi/kias tidak sesuai dengan Kato Malereng kepada tokoh adat."
+        }
+      ],
+      "contoh_santun": [
+        "Maaf Uda Sumando, kok ado wakatu lapang, elok kito basamo-samo manyalasaian karajo di halaman.",
+        "Minta maaf sabalunnyo Pak Datuak, izin ambo manyampaian pandapek ketek tantang parkaro tadi."
+      ],
+      "rujukan_rag": "Kato Malereng (Pola Tutur kepada yang Disegani & Urang Sumando — Adat Basandi Syarak, Syarak Basandi Kitabullah)"
+    },
+    {
+      "id": "kato_manurun",
+      "nama": "Kato Manurun",
+      "makna": "Tutur kata yang lembut, membimbing, dan penuh kasih sayang dari yang lebih tua kepada yang lebih muda.",
+      "lawan_bicara": [
+        "Adiak / Adik",
+        "Kamanakan",
+        "Anak",
+        "Murid / Siswa"
+      ],
+      "prinsip_tutur": [
+        "Menggunakan bahasa yang sederhana, jelas, penuh kasih sayang, dan mendidik.",
+        "Tidak membentak, merendahkan, atau memakai kata makian meski berbicara dengan yang lebih muda.",
+        "Memberi teladan tutur kata yang baik agar ditiru oleh anak/adik."
+      ],
+      "kata_ganti_dianjurkan": {
+        "orang_pertama": ["Uda", "Uni", "Ambo", "Mamak", "Ibu/Bapak"],
+        "orang_kedua": ["Adiak", "Nak", "Kamanakan", "Nama panggilan baik"]
+      },
+      "kata_dilarang": ["bangang", "bodo", "gilo", "woi", "diam kau"],
+      "indikator_nada_melanggar": [
+        "membentak atau menghardik adik/anak",
+        "menggunakan kata merendahkan atau ancaman kasar"
+      ],
+      "contoh_salah": [
+        {
+          "kalimat": "Woi adiak, diam lah! Bodo bana ang ko!",
+          "jenis_pelanggaran": "kata_ganti_kasar",
+          "penjelasan": "Membentak dan mengejek adik melanggar sifat membimbing dan kasih sayang pada Kato Manurun."
+        }
+      ],
+      "contoh_santun": [
+        "Adiak, tolong palankan suaronyo yo, awak sadang baraja basamo.",
+        "Nak, mari kito susun buku ko elok-elok supayo rapi."
+      ],
+      "rujukan_rag": "Kato Manurun (Pola Tutur Membimbing kepada yang Lebih Muda — Mulok Minangkabauan SD)"
+    },
+    {
+      "id": "kato_mandata",
+      "nama": "Kato Mandata",
+      "makna": "Tutur kata antar teman sebaya atau sesama rekan yang akrab namun tetap saling menghargai.",
+      "lawan_bicara": [
+        "Kawan Sabayo / Teman Sebaya",
+        "Sakelas",
+        "Sahabat"
+      ],
+      "prinsip_tutur": [
+        "Boleh santai dan akrab, menggunakan sapaan seperti 'awak', 'kawan', atau nama teman.",
+        "Tetap menjaga perasaan teman: tidak mengejek, memfitnah, atau mengeluarkan kata-kata kasar.",
+        "Di lingkungan sekolah/kelas, penggunaan 'waang'/'kau' tetap dihindari agar terbiasa bertutur santun."
+      ],
+      "kata_ganti_dianjurkan": {
+        "orang_pertama": ["awak", "ambo", "aku"],
+        "orang_kedua": ["kawan", "sanak", "nama teman"]
+      },
+      "kata_dilarang": ["bodo", "bangang", "anjing", "gilo", "kanciang"],
+      "indikator_nada_melanggar": [
+        "mengejek fisik atau nama orang tua teman",
+        "memaki atau mengancam teman sebaya"
+      ],
+      "contoh_salah": [
+        {
+          "kalimat": "Lambek bana waang balari, bangang!",
+          "jenis_pelanggaran": "kata_ganti_kasar",
+          "penjelasan": "Meski sesama teman, mengejek dan memaki melanggar etika Kato Mandata yang tetap saling menghormati."
+        }
+      ],
+      "contoh_santun": [
+        "Kawan, awak pinjam penghapus sabanta yo, makasih banyak!",
+        "Sanak, baa kalau kito karajoan tugas kelompok ko basamo-samo?"
+      ],
+      "rujukan_rag": "Kato Mandata (Pola Tutur Teman Sebaya yang Saling Menghormati — Mulok Minangkabauan SD)"
+    }
+  ]
+}
+

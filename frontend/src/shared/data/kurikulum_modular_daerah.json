@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "dataset_name": "Kurikulum Modular Mulok Minangkabau SD (Lintas Daerah & Fase A-C)",
+    "version": "1.0.0",
+    "curated_by": "Tim PARESO (Tekinfo Hackathon 2026)",
+    "sources": [
+      "Permendikdasmen No. 13 Tahun 2025 (Alokasi Mulok SD)",
+      "Pergub Sumatera Barat No. 36 Tahun 2022 (Mulok KeMinangkabauan)",
+      "Perwali Padang No. 6 Tahun 2024 (Mulok Keminangkabauan PAUD & Dikdas)",
+      "Perbup Tanah Datar No. 13 Tahun 2026 (Mulok ABS-SBK)"
+    ]
+  },
+  "regions": [
+    {
+      "id": "padang",
+      "nama_daerah": "Kota Padang",
+      "nama_mapel": "Mulok Keminangkabauan",
+      "regulasi": "Perwali Padang No. 6 Tahun 2024",
+      "penekanan_lokal": "Etika tutur perkotaan, pengenalan kosakata Minang–Indonesia sehari-hari, dan sopan santun di sekolah serta keluarga."
+    },
+    {
+      "id": "tanah_datar",
+      "nama_daerah": "Kabupaten Tanah Datar",
+      "nama_mapel": "Mulok ABS-SBK (Adat Basandi Syarak, Syarak Basandi Kitabullah)",
+      "regulasi": "Perbup Tanah Datar No. 13 Tahun 2026",
+      "penekanan_lokal": "Penghayatan Kato Malereng, Sumbang Duo Baleh, adat nagari Luhak Nan Tuo, dan tata krama di surau/rumah gadang."
+    },
+    {
+      "id": "umum_sumbar",
+      "nama_daerah": "Umum Sumatera Barat",
+      "nama_mapel": "Mulok KeMinangkabauan",
+      "regulasi": "Pergub Sumbar No. 36 Tahun 2022 & Permendikdasmen No. 13 Tahun 2025",
+      "penekanan_lokal": "Fondasi literasi budaya Minangkabau standar untuk sekolah dasar lintas kabupaten/kota dan diaspora."
+    }
+  ],
+  "phases": [
+    {
+      "id": "fase_a",
+      "nama": "Fase A (Kelas 1–2 SD)",
+      "ui_config": {
+        "font_scale": "xl",
+        "max_sentence_words": 12,
+        "input_mode": "pilihan_visual_dan_suara_pendek",
+        "tone": "sangat_hangat_sederhana"
+      },
+      "kompetensi": "Mengenal sapaan keluarga inti (Amak, Apak, Mamak, Uda, Uni) dan ucapan permisi/terima kasih dasar.",
+      "sesi_7_langkah": {
+        "1_pembukaan": {
+          "minang": "Assalamualaikum nak! Salam kenal, ambo Angku Pareso. Hari ko kito baraja manyapo Amak jo Mamak jo elok.",
+          "indonesia": "Assalamualaikum anak-anak! Salam kenal, saya Angku Pareso. Hari ini kita belajar menyapa Ibu dan Paman dengan baik."
+        },
+        "2_tujuan_kosakata": {
+          "tujuan": "Siswa mampu memilih sapaan santun saat mengajak Mamak makan atau meminta izin.",
+          "kosakata_kunci": ["Mamak", "Ambo", "Tumpang Lalu", "Tarimo Kasih"]
+        },
+        "3_penjelasan_contoh": {
+          "minang": "Kok mangecek ka Mamak, kito mamakai Kato Mandaki. Pakai kato 'Ambo' atau 'Mak', bukan 'waang'.",
+          "indonesia": "Jika berbicara kepada Paman (Mamak), kita memakai Kato Mandaki. Gunakan kata 'Ambo' atau 'Mak', jangan 'waang'."
+        },
+        "4_praktik_siswa": {
+          "skenario": "Mamak baru pulang dan duduk di ruang tamu. Bagaimana caramu mengajak Mamak makan?",
+          "lawan_bicara": "Mamak",
+          "target_kato": "kato_mandaki",
+          "opsi_cepat": [
+            "Eh waang, makan lah dulu?",
+            "Assalamualaikum Mak, makan lah dulu Mak.",
+            "Amak, ambiak nasi tu!"
+          ],
+          "contoh_demo_salah": "Eh waang, makan lah dulu?"
+        },
+        "5_kuis_singkat": {
+          "pertanyaan": "Jika ingin melewati Mamak yang sedang duduk, apa yang kita ucapkan?",
+          "pilihan": ["Tumpang lalu, Mak", "Minggir cepat!", "Diam saja lalu lari"],
+          "jawaban_benar": "Tumpang lalu, Mak"
+        },
+        "6_umpan_balik": "Angku Pareso menilai kesantunan sapaan dan menjelaskan alasan sesuai Kato Mandaki.",
+        "7_rangkuman_penutupan": {
+          "minang": "Alhamdulillah, anak-anak hebat lah pandai manyapo Mamak jo santun! Jan lupo dipraktekkan di rumah yo.",
+          "indonesia": "Alhamdulillah, anak-anak hebat sudah pandai menyapa Mamak dengan santun! Jangan lupa dipraktikkan di rumah ya."
+        }
+      }
+    },
+    {
+      "id": "fase_b",
+      "nama": "Fase B (Kelas 3–4 SD)",
+      "ui_config": {
+        "font_scale": "lg",
+        "max_sentence_words": 20,
+        "input_mode": "suara_pilihan_dan_teks_singkat",
+        "tone": "membimbing_jelas"
+      },
+      "kompetensi": "Membedakan Kato Mandaki (ke yang lebih tua), Kato Manurun (ke adik), dan Kato Mandata (ke teman sebaya).",
+      "sesi_7_langkah": {
+        "1_pembukaan": {
+          "minang": "Salamaik pagi anak-anak! Hari ko Angku Pareso ka maajak kalian mambedaan Kato Mandaki jo Kato Manurun.",
+          "indonesia": "Selamat pagi anak-anak! Hari ini Angku Pareso mengajak kalian membedakan Kato Mandaki dan Kato Manurun."
+        },
+        "2_tujuan_kosakata": {
+          "tujuan": "Siswa dapat menyesuaikan cara bicara kepada Guru/Mamak, Adik, dan Teman sebaya.",
+          "kosakata_kunci": ["Kato Mandaki", "Kato Manurun", "Kato Mandata", "Adiak"]
+        },
+        "3_penjelasan_contoh": {
+          "minang": "Ka guru pakai kato haluih (Mandaki), ka adiak kato lambuik nan mambimbiang (Manurun), ka kawan tetap saliang mangharagoi (Mandata).",
+          "indonesia": "Kepada guru pakai kata hormat (Mandaki), kepada adik pakai kata lembut yang membimbing (Manurun), kepada teman tetap saling menghargai (Mandata)."
+        },
+        "4_praktik_siswa": {
+          "skenario": "Adikmu menangis karena mainannya terjatuh, padahal kelas online kakak sedang berlangsung. Bagaimana caramu menegur adik?",
+          "lawan_bicara": "Adiak",
+          "target_kato": "kato_manurun",
+          "opsi_cepat": [
+            "Woi adiak, diam lah! Bodo bana ang ko!",
+            "Adiak, tolong palankan suaronyo yo, Uda bantu ambiakkan mainannyo sabanta lai.",
+            "Cepat diam atau keluar!"
+          ],
+          "contoh_demo_salah": "Woi adiak, diam lah! Bodo bana ang ko!"
+        },
+        "5_kuis_singkat": {
+          "pertanyaan": "Mengapa berkata kasar kepada adik tetap salah meski kita lebih tua?",
+          "pilihan": [
+            "Karena Kato Manurun harus lembut dan memberi teladan",
+            "Karena adik lebih tua dari kita",
+            "Karena tidak ada aturannya"
+          ],
+          "jawaban_benar": "Karena Kato Manurun harus lembut dan memberi teladan"
+        },
+        "6_umpan_balik": "Angku Pareso menilai kesesuaian tutur lembut Kato Manurun dan Sumbang Kato.",
+        "7_rangkuman_penutupan": {
+          "minang": "Rancak bana! Ka nan tuo kito hormat, ka nan ketek kito sayang.",
+          "indonesia": "Bagus sekali! Kepada yang tua kita hormat, kepada yang kecil kita sayang."
+        }
+      }
+    },
+    {
+      "id": "fase_c",
+      "nama": "Fase C (Kelas 5–6 SD)",
+      "ui_config": {
+        "font_scale": "md",
+        "max_sentence_words": 35,
+        "input_mode": "kalimat_bebas_suara_dan_teks",
+        "tone": "kritis_reflektif_adat"
+      },
+      "kompetensi": "Mempraktikkan Kato Malereng kepada Urang Sumando/tokoh adat dan menganalisis perilaku Sumbang Duo Baleh.",
+      "sesi_7_langkah": {
+        "1_pembukaan": {
+          "minang": "Assalamualaikum anak-anak kelas tinggi! Kini kito baraja kearifan Kato Malereng jo Sumbang Duo Baleh.",
+          "indonesia": "Assalamualaikum anak-anak kelas atas! Sekarang kita belajar kearifan Kato Malereng dan Sumbang Duo Baleh."
+        },
+        "2_tujuan_kosakata": {
+          "tujuan": "Siswa mampu menyampaikan ajakan/koreksi halus menggunakan Kato Malereng kepada Urang Sumando tanpa menyinggung.",
+          "kosakata_kunci": ["Kato Malereng", "Urang Sumando", "Sumbang Kurenah", "Raso jo Pareso"]
+        },
+        "3_penjelasan_contoh": {
+          "minang": "Ka Urang Sumando indak buliah manyuruah langsuang atau manyalahan di muko urang rami. Pakailah kato bakias nan haluih.",
+          "indonesia": "Kepada Urang Sumando tidak boleh menyuruh langsung atau menyalahkan di depan umum. Gunakan kata berkias yang halus."
+        },
+        "4_praktik_siswa": {
+          "skenario": "Di rumah gadang akan ada acara keluarga. Urang Sumando sedang duduk santai padahal meja tamu belum dirapikan. Bagaimana caramu mengajak beliau dengan Kato Malereng?",
+          "lawan_bicara": "Urang Sumando",
+          "target_kato": "kato_malereng",
+          "opsi_cepat": [
+            "Uda Sumando, kok duduak sajo di situ? Karajoan lah itu!",
+            "Maaf Uda Sumando, kok ado wakatu lapang, elok kito basamo-samo manyusun meja tamu sabalum alek tibo.",
+            "Uda, cepat rapikan meja itu sekarang!"
+          ],
+          "contoh_demo_salah": "Uda Sumando, kok duduak sajo di situ? Karajoan lah itu!"
+        },
+        "5_kuis_singkat": {
+          "pertanyaan": "Berbisik-bisik sambil melirik orang lain saat berkumpul termasuk pelanggaran apa?",
+          "pilihan": ["Sumbang Kurenah", "Sumbang Pakai", "Sumbang Makan"],
+          "jawaban_benar": "Sumbang Kurenah"
+        },
+        "6_umpan_balik": "Angku Pareso mengevaluasi kalimat bebas siswa secara semantik (nada perintah, kehalusan kiasan, & rujukan RAG).",
+        "7_rangkuman_penutupan": {
+          "minang": "Tagak di adat nan basandi syarak: halus budi bahasa kito, mulia martabat nagari kito.",
+          "indonesia": "Teguh pada adat bersendikan syarak: halus budi bahasa kita, mulia martabat nagari kita."
+        }
+      }
+    }
+  ]
+}
+

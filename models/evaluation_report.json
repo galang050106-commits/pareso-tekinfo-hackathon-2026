@@ -7,8 +7,8 @@
   "accuracy_violation_overall": 1.0,
   "accuracy_kesantunan_unseen": 1.0,
   "accuracy_violation_unseen": 1.0,
-  "avg_latency_ms": 7.35,
-  "p95_latency_ms": 8.47,
+  "avg_latency_ms": 2.74,
+  "p95_latency_ms": 2.96,
   "failures": [],
   "details": [
     {
@@ -23,7 +23,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 31.75,
+      "latency_ms": 12.86,
       "normalized": "eh waang, makan lah dulu?",
       "expected_normalized": "eh waang, makan lah dulu?"
     },
@@ -39,7 +39,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 6.91,
+      "latency_ms": 3.16,
       "normalized": "eh waang makan lah dulu",
       "expected_normalized": "eh waang makan lah dulu"
     },
@@ -55,7 +55,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 7.08,
+      "latency_ms": 2.96,
       "normalized": "mamak, ambiakkan buku ambo tu capek!",
       "expected_normalized": "mamak, ambiakkan buku ambo tu capek!"
     },
@@ -71,7 +71,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 5.93,
+      "latency_ms": 2.92,
       "normalized": "uda sumando, kok duduak sajo di situ? karajoan lah itu!",
       "expected_normalized": "uda sumando, kok duduak sajo di situ? karajoan lah itu!"
     },
@@ -87,7 +87,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 6.08,
+      "latency_ms": 2.56,
       "normalized": "woi kau, koreksi tugas aden capek!",
       "expected_normalized": "woi kau, koreksi tugas aden capek!"
     },
@@ -103,7 +103,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 5.46,
+      "latency_ms": 2.93,
       "normalized": "amak, gorengkan pisang tu kini juo, ambo lapa!",
       "expected_normalized": "amak, gorengkan pisang tu kini juo, ambo lapa!"
     },
@@ -119,7 +119,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 5.5,
+      "latency_ms": 2.65,
       "normalized": "assalamualaikum mamak, buliah ambo mambantu mambaokkan tas mamak?",
       "expected_normalized": "assalamualaikum mamak, buliah ambo mambantu mambaokkan tas mamak?"
     },
@@ -135,7 +135,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 6.68,
+      "latency_ms": 2.87,
       "normalized": "maaf pak guru, izin ambo batanyo bagian nan alun jaleh ko.",
       "expected_normalized": "maaf pak guru, izin ambo batanyo bagian nan alun jaleh ko."
     },
@@ -151,7 +151,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 7.13,
+      "latency_ms": 2.58,
       "normalized": "amak ambo mintak izin pai mangaji ka surau",
       "expected_normalized": "amak ambo mintak izin pai mangaji ka surau"
     },
@@ -167,7 +167,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 8.19,
+      "latency_ms": 2.53,
       "normalized": "waang mau minum kopi mamak",
       "expected_normalized": "waang mau minum kopi mamak"
     },
@@ -183,7 +183,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "kurang_kiasan",
       "expected_violation": "kurang_kiasan",
-      "latency_ms": 7.29,
+      "latency_ms": 2.72,
       "normalized": "pak datuak, usulan bapak tadi kurang masuk akal manuruik ambo.",
       "expected_normalized": "pak datuak, usulan bapak tadi kurang masuk akal manuruik ambo."
     },
@@ -199,7 +199,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 7.87,
+      "latency_ms": 2.64,
       "normalized": "uda sumando, pindahkan motor di halaman tu sekarang!",
       "expected_normalized": "uda sumando, pindahkan motor di halaman tu sekarang!"
     },
@@ -215,7 +215,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 10.43,
+      "latency_ms": 2.69,
       "normalized": "maaf uda sumando, kok indak kabatan, elok kito geser saketek meja di tangah.",
       "expected_normalized": "maaf uda sumando, kok indak kabatan, elok kito geser saketek meja di tangah."
     },
@@ -231,7 +231,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 8.47,
+      "latency_ms": 2.52,
       "normalized": "urang sumando capek angkek kursi itu",
       "expected_normalized": "urang sumando capek angkek kursi itu"
     },
@@ -247,7 +247,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 8.16,
+      "latency_ms": 2.83,
       "normalized": "diam lah kau diak, bangang bana dari tadi!",
       "expected_normalized": "diam lah kau diak, bangang bana dari tadi!"
     },
@@ -263,7 +263,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 7.21,
+      "latency_ms": 2.74,
       "normalized": "adiak, mari kito barasiahan meja baraja basamo-samo yo.",
       "expected_normalized": "adiak, mari kito barasiahan meja baraja basamo-samo yo."
     },
@@ -279,7 +279,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "kata_ganti_kasar",
       "expected_violation": "kata_ganti_kasar",
-      "latency_ms": 7.51,
+      "latency_ms": 2.57,
       "normalized": "bodo bana waang, soal mudah ko indak dapek!",
       "expected_normalized": "bodo bana waang, soal mudah ko indak dapek!"
     },
@@ -295,7 +295,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "nada_memerintah",
       "expected_violation": "nada_memerintah",
-      "latency_ms": 6.58,
+      "latency_ms": 2.59,
       "normalized": "pinjamkan penggaris kau ka awak sekarang juo!",
       "expected_normalized": "pinjamkan penggaris kau ka awak sekarang juo!"
     },
@@ -311,7 +311,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 7.29,
+      "latency_ms": 2.57,
       "normalized": "sanak, buliah awak minjam pena sabanta? nanti awak baliakkan.",
       "expected_normalized": "sanak, buliah awak minjam pena sabanta? nanti awak baliakkan."
     },
@@ -327,7 +327,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 6.88,
+      "latency_ms": 2.56,
       "normalized": "tumpang lalu pak guru, ambo izin ka ruang pustaka.",
       "expected_normalized": "tumpang lalu pak guru, ambo izin ka ruang pustaka."
     },
@@ -343,7 +343,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "sumbang_kato",
       "expected_violation": "sumbang_kato",
-      "latency_ms": 7.38,
+      "latency_ms": 2.49,
       "normalized": "apak, jan tanyo taruih, ambo kan lah mangecek tadi!",
       "expected_normalized": "apak, jan tanyo taruih, ambo kan lah mangecek tadi!"
     },
@@ -359,7 +359,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "sumbang_kato",
       "expected_violation": "sumbang_kato",
-      "latency_ms": 7.18,
+      "latency_ms": 2.46,
       "normalized": "indak tau ambo do, jan tanyo ka ambo!",
       "expected_normalized": "indak tau ambo do, jan tanyo ka ambo!"
     },
@@ -375,7 +375,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 8.14,
+      "latency_ms": 2.57,
       "normalized": "maaf bundo, barangkali elok kito mulai acara sasudah tamu langkok.",
       "expected_normalized": "maaf bundo, barangkali elok kito mulai acara sasudah tamu langkok."
     },
@@ -391,7 +391,7 @@
       "expected_kesantunan": "santun",
       "predicted_violation": "sesuai_adab",
       "expected_violation": "sesuai_adab",
-      "latency_ms": 7.58,
+      "latency_ms": 2.56,
       "normalized": "tarimo kasih banyak angku atas carito jo pituahnyo.",
       "expected_normalized": "tarimo kasih banyak angku atas carito jo pituahnyo."
     },
@@ -407,7 +407,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "sumbang_perilaku",
       "expected_violation": "sumbang_perilaku",
-      "latency_ms": 6.71,
+      "latency_ms": 2.56,
       "normalized": "ambo makan sambia tagak di pintu dapur.",
       "expected_normalized": "ambo makan sambia tagak di pintu dapur."
     },
@@ -423,7 +423,7 @@
       "expected_kesantunan": "kurang_santun",
       "predicted_violation": "sumbang_perilaku",
       "expected_violation": "sumbang_perilaku",
-      "latency_ms": 7.0,
+      "latency_ms": 2.46,
       "normalized": "awak bisik-bisik jo kawan sambia malirik buk guru.",
       "expected_normalized": "awak bisik-bisik jo kawan sambia malirik buk guru."
     },
@@ -439,7 +439,7 @@
       "expected_kesantunan": "melanggar_adab",
       "predicted_violation": "sumbang_perilaku",
       "expected_violation": "sumbang_perilaku",
-      "latency_ms": 7.74,
+      "latency_ms": 2.49,
       "normalized": "ambo duduak maangkek kaki di hadapan mamak.",
       "expected_normalized": "ambo duduak maangkek kaki di hadapan mamak."
     },
@@ -455,7 +455,7 @@
       "expected_kesantunan": "perlu_klarifikasi",
       "predicted_violation": "input_di_luar_konteks",
       "expected_violation": "input_di_luar_konteks",
-      "latency_ms": 0.14,
+      "latency_ms": 0.05,
       "normalized": "",
       "expected_normalized": ""
     },
@@ -471,7 +471,7 @@
       "expected_kesantunan": "perlu_klarifikasi",
       "predicted_violation": "input_di_luar_konteks",
       "expected_violation": "input_di_luar_konteks",
-      "latency_ms": 0.16,
+      "latency_ms": 0.05,
       "normalized": "asdfghjkl 12345",
       "expected_normalized": "asdfghjkl 12345"
     },
@@ -487,7 +487,7 @@
       "expected_kesantunan": "perlu_klarifikasi",
       "predicted_violation": "input_di_luar_konteks",
       "expected_violation": "input_di_luar_konteks",
-      "latency_ms": 0.12,
+      "latency_ms": 0.04,
       "normalized": "??? 999 !!!",
       "expected_normalized": "??? 999 !!!"
     }

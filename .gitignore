@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Database runtime SQLite (dibuat otomatis oleh database/db.py)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dokumen referensi lomba, panduan internal, & berkas pribadi (tidak di-push ke repo kode)
+panduan_tim/
+panduan_tim.zip
+*.zip
+Handbook Peserta*.pdf
+Peraturan dan Ketentuan*.pdf
+Surat Pernyataan Keaslian Karya.pdf
+Ringkasan Konsep PARESO*.pdf
+Konsep Final PARESO*.pdf
+WhatsApp Image*.jpeg
+

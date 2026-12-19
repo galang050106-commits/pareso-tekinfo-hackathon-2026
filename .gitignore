@@ -32,9 +32,14 @@ Thumbs.db
 # Dokumen referensi lomba, panduan internal, & berkas pribadi (tidak di-push ke repo kode)
 panduan_tim/
 panduan_tim.zip
+panduan_tim_v2/
+panduan_tim_v2.zip
+06_ATURAN_*.md
+PRD_FINAL_*.md
 *.zip
 Handbook Peserta*.pdf
 Peraturan dan Ketentuan*.pdf
+Peraturan Teknis*.pdf
 Surat Pernyataan Keaslian Karya.pdf
 Ringkasan Konsep PARESO*.pdf
 Konsep Final PARESO*.pdf

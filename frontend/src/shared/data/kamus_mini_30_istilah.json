@@ -1,0 +1,285 @@
+{
+  "metadata": {
+    "dataset_name": "Kamus Mini 30 Istilah Adat & Tutur Minangkabau (PARESO SD)",
+    "version": "1.0.0",
+    "total_terms": 30,
+    "curated_by": "Tim PARESO (Tekinfo Hackathon 2026)",
+    "sources": [
+      "Literatur Adat Minangkabau: Alam Takambang Jadi Guru (A.A. Navis)",
+      "Materi Muatan Lokal Keminangkabauan Sekolah Dasar Sumatera Barat"
+    ]
+  },
+  "terms": [
+    {
+      "id": 1,
+      "istilah_minang": "Kato Nan Ampek",
+      "arti_indonesia": "Empat aturan bertutur kata dalam adat Minangkabau (Mandaki, Malereng, Manurun, Mandata).",
+      "pelafalan": "ka-to nan am-pek",
+      "kategori": "Adab Tutur",
+      "contoh_kalimat": "Kito paralu baraja Kato Nan Ampek supayo pandai basopan santun.",
+      "audio_key": "kato_nan_ampek.mp3"
+    },
+    {
+      "id": 2,
+      "istilah_minang": "Kato Mandaki",
+      "arti_indonesia": "Bahasa yang sopan dan hormat dari yang lebih muda kepada yang lebih tua atau guru.",
+      "pelafalan": "ka-to man-da-ki",
+      "kategori": "Adab Tutur",
+      "contoh_kalimat": "Kapado Mamak jo Ibu Guru, kito mamakai Kato Mandaki.",
+      "audio_key": "kato_mandaki.mp3"
+    },
+    {
+      "id": 3,
+      "istilah_minang": "Kato Malereng",
+      "arti_indonesia": "Bahasa berkias dan penuh tenggang rasa kepada orang yang disegani atau Urang Sumando.",
+      "pelafalan": "ka-to ma-le-reng",
+      "kategori": "Adab Tutur",
+      "contoh_kalimat": "Kato Malereng dipakai supayo indak maningguang parasaan Urang Sumando.",
+      "audio_key": "kato_malereng.mp3"
+    },
+    {
+      "id": 4,
+      "istilah_minang": "Kato Manurun",
+      "arti_indonesia": "Bahasa yang lembut dan membimbing dari yang lebih tua kepada anak atau adik.",
+      "pelafalan": "ka-to ma-nu-run",
+      "kategori": "Adab Tutur",
+      "contoh_kalimat": "Uda manasihati adiak jo Kato Manurun nan lambuik.",
+      "audio_key": "kato_manurun.mp3"
+    },
+    {
+      "id": 5,
+      "istilah_minang": "Kato Mandata",
+      "arti_indonesia": "Bahasa akrab namun tetap saling menghormati antar teman sebaya.",
+      "pelafalan": "ka-to man-da-ta",
+      "kategori": "Adab Tutur",
+      "contoh_kalimat": "Jo kawan sakelas, kito mamakai Kato Mandata nan elok.",
+      "audio_key": "kato_mandata.mp3"
+    },
+    {
+      "id": 6,
+      "istilah_minang": "Sumbang Duo Baleh",
+      "arti_indonesia": "Dua belas larangan tata krama (duduk, berdiri, jalan, berkata, makan, dll.) untuk menjaga kehormatan.",
+      "pelafalan": "sum-bang du-o ba-leh",
+      "kategori": "Tata Krama",
+      "contoh_kalimat": "Anak nan babudi mangarati jo aturan Sumbang Duo Baleh.",
+      "audio_key": "sumbang_duo_baleh.mp3"
+    },
+    {
+      "id": 7,
+      "istilah_minang": "Raso jo Pareso",
+      "arti_indonesia": "Perasaan empati (raso) dan pertimbangan akal/etika (pareso) sebelum bertindak atau berkata.",
+      "pelafalan": "ra-so jo pa-re-so",
+      "kategori": "Nilai Budaya",
+      "contoh_kalimat": "Sabalum mangecek, pakailah raso jo pareso supayo indak manyakiti urang.",
+      "audio_key": "raso_jo_pareso.mp3"
+    },
+    {
+      "id": 8,
+      "istilah_minang": "Mamak",
+      "arti_indonesia": "Saudara laki-laki dari ibu (paman) yang berperan membimbing kemenakan.",
+      "pelafalan": "ma-mak",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Ambo maminta izin ka Mamak sabalum pai baraja kelompok.",
+      "audio_key": "mamak.mp3"
+    },
+    {
+      "id": 9,
+      "istilah_minang": "Kamanakan",
+      "arti_indonesia": "Keponakan (anak dari saudara perempuan) yang dibimbing oleh Mamak.",
+      "pelafalan": "ka-ma-na-kan",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Kamanakan nan elok taruih mandanga nasihat Mamaknyo.",
+      "audio_key": "kamanakan.mp3"
+    },
+    {
+      "id": 10,
+      "istilah_minang": "Urang Sumando",
+      "arti_indonesia": "Laki-laki yang masuk ke dalam keluarga istri melalui pernikahan (ipar/menantu).",
+      "pelafalan": "u-rang su-man-do",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Urang Sumando dihormati jo Kato Malereng di rumah gadang.",
+      "audio_key": "urang_sumando.mp3"
+    },
+    {
+      "id": 11,
+      "istilah_minang": "Bundo Kanduang",
+      "arti_indonesia": "Ibu/perempuan dewasa yang menjadi panutan kebijaksanaan dan penjaga adat keluarga.",
+      "pelafalan": "bun-do kan-duang",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Bundo Kanduang mangajaan sopan santun sajak ketek.",
+      "audio_key": "bundo_kanduang.mp3"
+    },
+    {
+      "id": 12,
+      "istilah_minang": "Amak / Mandeh",
+      "arti_indonesia": "Ibu kandung.",
+      "pelafalan": "a-mak / man-deh",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Amak, buliah ambo mambantu manyapu halaman?",
+      "audio_key": "amak.mp3"
+    },
+    {
+      "id": 13,
+      "istilah_minang": "Apak / Abak",
+      "arti_indonesia": "Ayah kandung.",
+      "pelafalan": "a-pak / a-bak",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Assalamualaikum Pak, ambo lah pulang sakolah.",
+      "audio_key": "apak.mp3"
+    },
+    {
+      "id": 14,
+      "istilah_minang": "Uda",
+      "arti_indonesia": "Panggilan hormat untuk kakak laki-laki atau laki-laki yang sedikit lebih tua.",
+      "pelafalan": "u-da",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Uda, tolong ajari ambo soal matematika ko.",
+      "audio_key": "uda.mp3"
+    },
+    {
+      "id": 15,
+      "istilah_minang": "Uni",
+      "arti_indonesia": "Panggilan hormat untuk kakak perempuan atau perempuan yang sedikit lebih tua.",
+      "pelafalan": "u-ni",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Makasih banyak Uni, lah manolong ambo mambaco.",
+      "audio_key": "uni.mp3"
+    },
+    {
+      "id": 16,
+      "istilah_minang": "Adiak",
+      "arti_indonesia": "Adik (saudara atau teman yang lebih muda).",
+      "pelafalan": "a-diak",
+      "kategori": "Kekerabatan",
+      "contoh_kalimat": "Adiak, mari kito simpan mainan ko ka tampeknyo.",
+      "audio_key": "adiak.mp3"
+    },
+    {
+      "id": 17,
+      "istilah_minang": "Ambo",
+      "arti_indonesia": "Saya (kata ganti diri yang halus dan sopan untuk semua situasi, terutama ke yang lebih tua).",
+      "pelafalan": "am-bo",
+      "kategori": "Kata Ganti",
+      "contoh_kalimat": "Namo ambo Budi, murid kelas ampek SD.",
+      "audio_key": "ambo.mp3"
+    },
+    {
+      "id": 18,
+      "istilah_minang": "Awak",
+      "arti_indonesia": "Kita atau saya (netral/akrab antar teman sebaya atau keluarga dekat).",
+      "pelafalan": "a-wak",
+      "kategori": "Kata Ganti",
+      "contoh_kalimat": "Kawan, awak sakalompok jo sanak yo.",
+      "audio_key": "awak.mp3"
+    },
+    {
+      "id": 19,
+      "istilah_minang": "Waang",
+      "arti_indonesia": "Kamu (khusus laki-laki, bersifat kasar jika dipakai ke orang lebih tua; dilarang untuk Kato Mandaki).",
+      "pelafalan": "wa-ang",
+      "kategori": "Kata Ganti (Waspada)",
+      "contoh_kalimat": "Jan mamakai kato 'waang' kapado Mamak, guru, atau urang nan labiah tuo.",
+      "audio_key": "waang.mp3"
+    },
+    {
+      "id": 20,
+      "istilah_minang": "Sanak",
+      "arti_indonesia": "Saudara, kerabat, atau sapaan akrab yang sopan kepada teman/orang lain.",
+      "pelafalan": "sa-nak",
+      "kategori": "Kata Sapaan",
+      "contoh_kalimat": "Sanak, baa kaba hari ko? Sehat-sehat sajo kan?",
+      "audio_key": "sanak.mp3"
+    },
+    {
+      "id": 21,
+      "istilah_minang": "Angku",
+      "arti_indonesia": "Panggilan hormat untuk kakek, guru agama, atau tokoh yang dituakan.",
+      "pelafalan": "ang-ku",
+      "kategori": "Kata Sapaan",
+      "contoh_kalimat": "Tarimo kasih Angku untuak carito jo nasihatnyo hari ko.",
+      "audio_key": "angku.mp3"
+    },
+    {
+      "id": 22,
+      "istilah_minang": "Surau",
+      "arti_indonesia": "Tempat ibadah sekaligus pusat belajar agama, mengaji, dan adat bagi anak-anak Minangkabau.",
+      "pelafalan": "su-rau",
+      "kategori": "Budaya & Tempat",
+      "contoh_kalimat": "Sore hari anak-anak pai mangaji jo baraja silek di surau.",
+      "audio_key": "surau.mp3"
+    },
+    {
+      "id": 23,
+      "istilah_minang": "Rumah Gadang",
+      "arti_indonesia": "Rumah adat tradisional Minangkabau beratap gonjong yang menjadi pusat musyawarah keluarga besar.",
+      "pelafalan": "ru-mah ga-dang",
+      "kategori": "Budaya & Tempat",
+      "contoh_kalimat": "Atok Rumah Gadang babantuak tanduak kabau nan disabuik gonjong.",
+      "audio_key": "rumah_gadang.mp3"
+    },
+    {
+      "id": 24,
+      "istilah_minang": "Nagari",
+      "arti_indonesia": "Kesatuan wilayah adat dan pemerintahan terendah di Sumatera Barat setingkat desa/kelurahan adat.",
+      "pelafalan": "na-ga-ri",
+      "kategori": "Budaya & Tempat",
+      "contoh_kalimat": "Masiang-masiang nagari punyo tradisi makan bajamba nan elok.",
+      "audio_key": "nagari.mp3"
+    },
+    {
+      "id": 25,
+      "istilah_minang": "Makan Bajamba",
+      "arti_indonesia": "Tradisi makan bersama dalam satu wadah besar dengan tata krama saling mendahulukan dan kebersamaan.",
+      "pelafalan": "ma-kan ba-jam-ba",
+      "kategori": "Tradisi",
+      "contoh_kalimat": "Wakatu makan bajamba, kito indak buliah mandahului urang tuo maambiak lauak.",
+      "audio_key": "makan_bajamba.mp3"
+    },
+    {
+      "id": 26,
+      "istilah_minang": "ABS-SBK",
+      "arti_indonesia": "Adat Basandi Syarak, Syarak Basandi Kitabullah — falsafah hidup masyarakat Minangkabau.",
+      "pelafalan": "a-be-es es-be-ka",
+      "kategori": "Nilai Budaya",
+      "contoh_kalimat": "Falsafah ABS-SBK mangajaan adat taruih sajalan jo ajaran agamo.",
+      "audio_key": "abs_sbk.mp3"
+    },
+    {
+      "id": 27,
+      "istilah_minang": "Alam Takambang Jadi Guru",
+      "arti_indonesia": "Falsafah belajar dari fenomena alam dan kehidupan sekitar sebagai sumber ilmu dan kebijaksanaan.",
+      "pelafalan": "a-lam ta-kam-bang ja-di gu-ru",
+      "kategori": "Nilai Budaya",
+      "contoh_kalimat": "Pituah Alam Takambang Jadi Guru maajak kito taruih baraja dari alam.",
+      "audio_key": "alam_takambang.mp3"
+    },
+    {
+      "id": 28,
+      "istilah_minang": "Tumpang Lalu",
+      "arti_indonesia": "Ungkapan permisi yang santun saat berjalan melewati orang yang lebih tua atau sedang duduk.",
+      "pelafalan": "tum-pang la-lu",
+      "kategori": "Ungkapan Santun",
+      "contoh_kalimat": "Tumpang lalu Mak, ambo lalu ka balakang sabanta.",
+      "audio_key": "tumpang_lalu.mp3"
+    },
+    {
+      "id": 29,
+      "istilah_minang": "Tarimo Kasih / Makasih",
+      "arti_indonesia": "Ungkapan terima kasih atas bantuan atau kebaikan orang lain.",
+      "pelafalan": "ta-ri-mo ka-sih",
+      "kategori": "Ungkapan Santun",
+      "contoh_kalimat": "Tarimo kasih banyak Buk Guru untuak bimbingannyo hari ko.",
+      "audio_key": "tarimo_kasih.mp3"
+    },
+    {
+      "id": 30,
+      "istilah_minang": "Elok Laku",
+      "arti_indonesia": "Berperilaku baik, berbudi pekerti luhur, dan menjaga sopan santun di mana saja.",
+      "pelafalan": "e-lok la-ku",
+      "kategori": "Nilai Budaya",
+      "contoh_kalimat": "Anak nan elok laku disayangi guru, urang tuo, jo kawan-kawan.",
+      "audio_key": "elok_laku.mp3"
+    }
+  ]
+}
+

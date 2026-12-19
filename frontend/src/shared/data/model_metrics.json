@@ -1,0 +1,42 @@
+{
+  "model_file": "pareso_model.joblib",
+  "training_samples": 136,
+  "rag_documents": 16,
+  "train_time_ms": 1546.61,
+  "cv_5fold_kesantunan_accuracy": 0.8378,
+  "cv_5fold_pelanggaran_accuracy": 0.8243,
+  "classes_kesantunan": [
+    "kurang_santun",
+    "melanggar_adab",
+    "santun"
+  ],
+  "classes_pelanggaran": [
+    "kata_ganti_kasar",
+    "kurang_kiasan",
+    "nada_memerintah",
+    "sesuai_adab",
+    "sumbang_kato",
+    "sumbang_perilaku"
+  ],
+  "sources": {
+    "local_custom_model": {
+      "name": "PARESO Local Hybrid Adab Classifier & RAG Index",
+      "trained_by": "Tim PARESO (Tekinfo Hackathon 2026)",
+      "framework": "scikit-learn (BSD-3-Clause): TfidfVectorizer (word 1-2 & char_wb 3-5) + LogisticRegression + cosine_similarity",
+      "training_data": "datasets/training_corpus_adab.json (136 sampel terkurasi tim)"
+    },
+    "cloud_optional_model": {
+      "name": "Google Gemini API (gemini-2.5-flash)",
+      "provider": "Google LLC (via official google-genai SDK)",
+      "usage": "Opsional saat online untuk pengayaan umpan balik pedagogis yang dikunci oleh hasil RAG lokal."
+    },
+    "cultural_and_regulatory_references": [
+      "A.A. Navis — Alam Takambang Jadi Guru (Literatur Adat Minangkabau)",
+      "Pedoman Adat Kato Nan Ampek & Sumbang Duo Baleh (LKAAM / Bundo Kanduang)",
+      "Permendikdasmen No. 13 Tahun 2025 (Alokasi Muatan Lokal SD)",
+      "Pergub Sumatera Barat No. 36 Tahun 2022 (Mulok KeMinangkabauan)",
+      "Perwali Padang No. 6 Tahun 2024 (Mulok Keminangkabauan PAUD & Dikdas)",
+      "Perbup Tanah Datar No. 13 Tahun 2026 (Mulok ABS-SBK)"
+    ]
+  }
+}

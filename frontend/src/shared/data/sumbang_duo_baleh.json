@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "dataset_name": "Sumbang Duo Baleh — Etika Perilaku & Tutur Anak Minangkabau (SD)",
+    "version": "1.0.0",
+    "sources": [
+      "Pedoman Adat Sumbang Duo Baleh Minangkabau (LKAAM / Bundo Kanduang)",
+      "Materi Mulok Keminangkabauan SD Fase B & C"
+    ]
+  },
+  "items": [
+    {
+      "id": "sumbang_duduak",
+      "nomor": 1,
+      "nama": "Sumbang Duduak",
+      "arti": "Tata krama dan kesopanan saat duduk.",
+      "penjelasan_sd": "Duduk dengan rapi dan sopan, tidak mengangkat kaki ke atas meja/kursi, serta memberi tempat duduk kepada orang tua atau guru.",
+      "contoh_pelanggaran_sd": "Duduk selonjoran menghadap guru atau mengangkat kaki ke kursi saat belajar.",
+      "nasihat_santun": "Duduklah dengan tegak dan sopan; anak Minang menjaga sikap duduk di hadapan guru dan orang tua."
+    },
+    {
+      "id": "sumbang_tagak",
+      "nomor": 2,
+      "nama": "Sumbang Tagak",
+      "arti": "Tata krama saat berdiri.",
+      "penjelasan_sd": "Tidak berdiri bertolak pinggang di depan orang tua atau guru, dan tidak berdiri menghalangi pintu atau jalan orang.",
+      "contoh_pelanggaran_sd": "Berdiri bertolak pinggang saat ditegur guru atau berdiri di tengah pintu kelas.",
+      "nasihat_santun": "Saat berbicara dengan yang lebih tua sambil berdiri, rapatkan tangan dengan tenang dan tidak menghalangi jalan."
+    },
+    {
+      "id": "sumbang_jalan",
+      "nomor": 3,
+      "nama": "Sumbang Jalan",
+      "arti": "Tata krama saat berjalan.",
+      "penjelasan_sd": "Berjalan tenang, tidak berlari di lorong kelas saat ada guru, dan membungkukkan badan sedikit sambil mengucap permisi ketika melewati orang yang lebih tua.",
+      "contoh_pelanggaran_sd": "Berlari kencang melewati Mamak atau guru tanpa mengucap permisi.",
+      "nasihat_santun": "Ucapkan 'permisi' atau 'tumpang lalu' sambil menunduk sedikit saat melewati orang yang lebih tua."
+    },
+    {
+      "id": "sumbang_kato",
+      "nomor": 4,
+      "nama": "Sumbang Kato",
+      "arti": "Tata krama dalam bertutur kata.",
+      "penjelasan_sd": "Berbicara sesuai Kato Nan Ampek, tidak berteriak, tidak memotong pembicaraan orang tua, dan tidak memakai kata kasar.",
+      "contoh_pelanggaran_sd": "Memanggil Mamak dengan 'eh waang' atau memotong pembicaraan guru dengan suara keras.",
+      "nasihat_santun": "Gunakan sapaan hormat dan tunggu giliran berbicara agar ucapan terasa sejuk didengar."
+    },
+    {
+      "id": "sumbang_caliak",
+      "nomor": 5,
+      "nama": "Sumbang Caliak",
+      "arti": "Tata krama dalam memandang atau melihat.",
+      "penjelasan_sd": "Tidak melotot atau menatap tajam dengan marah kepada orang tua/guru, serta menjaga pandangan dengan sopan.",
+      "contoh_pelanggaran_sd": "Melotot saat dinasihati orang tua atau mengintip catatan teman saat ujian.",
+      "nasihat_santun": "Jaga pandangan dengan teduh dan rendah hati, terutama saat mendengar nasihat."
+    },
+    {
+      "id": "sumbang_makan",
+      "nomor": 6,
+      "nama": "Sumbang Makan",
+      "arti": "Tata krama saat makan dan minum.",
+      "penjelasan_sd": "Berdoa sebelum makan, memakai tangan kanan, tidak mengecap keras, tidak berbicara saat mulut penuh, dan mendahulukan orang tua.",
+      "contoh_pelanggaran_sd": "Makan sambil berjalan, berbicara saat mulut penuh, atau mendahului orang tua mengambil lauk.",
+      "nasihat_santun": "Duduklah saat makan, gunakan tangan kanan, dan persilakan orang tua atau tamu makan lebih dulu."
+    },
+    {
+      "id": "sumbang_pakai",
+      "nomor": 7,
+      "nama": "Sumbang Pakai",
+      "arti": "Tata krama dalam berpakaian.",
+      "penjelasan_sd": "Berpakaian bersih, rapi, sopan, dan sesuai tempat (misalnya seragam sekolah lengkap dan rapi saat di kelas).",
+      "contoh_pelanggaran_sd": "Baju seragam dikeluarkan atau berpakaian kurang pantas saat acara adat/sekolah.",
+      "nasihat_santun": "Pakaian rapi mencerminkan kehormatan diri dan penghargaan kepada tempat kita berada."
+    },
+    {
+      "id": "sumbang_karajo",
+      "nomor": 8,
+      "nama": "Sumbang Karajo",
+      "arti": "Tata krama dalam bekerja dan bergotong royong.",
+      "penjelasan_sd": "Rajin membantu pekerjaan sesuai kemampuan, tidak bermalas-malasan saat piket kelas atau gotong royong bersama.",
+      "contoh_pelanggaran_sd": "Hanya bermain saat teman-teman bergotong royong membersihkan kelas.",
+      "nasihat_santun": "Bareng-bareng piket dengan ikhlas membuat pekerjaan berat terasa ringan."
+    },
+    {
+      "id": "sumbang_tanyo",
+      "nomor": 9,
+      "nama": "Sumbang Tanyo",
+      "arti": "Tata krama saat bertanya.",
+      "penjelasan_sd": "Bertanya dengan suara lembut, mengacungkan tangan di kelas, tidak menyela, dan tidak bertanya hal yang mempermalukan orang lain.",
+      "contoh_pelanggaran_sd": "Bertanya dengan nada menantang kepada guru atau memotong kalimat teman yang sedang bertanya.",
+      "nasihat_santun": "Angkat tangan, ucapkan maaf atau izin, lalu sampaikan pertanyaan dengan jelas dan santun."
+    },
+    {
+      "id": "sumbang_jawek",
+      "nomor": 10,
+      "nama": "Sumbang Jawek",
+      "arti": "Tata krama saat menjawab.",
+      "penjelasan_sd": "Menjawab pertanyaan orang tua atau guru dengan jujur, lengkap, tidak ketus, dan tidak asal 'ndak tau' sambil melengos.",
+      "contoh_pelanggaran_sd": "Menjawab panggilan ibu dengan 'apo sih?!' atau membuang muka saat ditanya guru.",
+      "nasihat_santun": "Menjawab dengan wajah ramah dan kata yang jelas menunjukkan kita menghargai orang yang bertanya."
+    },
+    {
+      "id": "sumbang_gaua",
+      "nomor": 11,
+      "nama": "Sumbang Gaua",
+      "arti": "Tata krama dalam bergaul.",
+      "penjelasan_sd": "Memilih pergaulan yang baik, tidak membully teman, serta menjaga batas sopan santun antara teman laki-laki dan perempuan.",
+      "contoh_pelanggaran_sd": "Mengolok-olok teman sekelas atau memisahkan diri secara tidak sopan dalam kelompok belajar.",
+      "nasihat_santun": "Jadilah sahabat yang saling menjaga kehormatan dan saling mengajak pada kebaikan."
+    },
+    {
+      "id": "sumbang_kurenah",
+      "nomor": 12,
+      "nama": "Sumbang Kurenah",
+      "arti": "Tata krama dalam gerak-gerik, ekspresi, dan perilaku halus.",
+      "penjelasan_sd": "Tidak berbisik-bisik di depan orang lain, tidak mencibir, tidak menutup pintu dengan keras, dan tidak tertawa terbahak-bahak di tempat serius.",
+      "contoh_pelanggaran_sd": "Berbisik-bisik sambil melirik teman atau membanting pintu kelas saat kesal.",
+      "nasihat_santun": "Jaga gerak-gerik dan ekspresi wajah agar tidak membuat orang lain salah paham atau tersinggung."
+    }
+  ]
+}
+

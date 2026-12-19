@@ -224,6 +224,7 @@ class ParesoAIEngine:
         self,
         normalized_text: str,
         fase: str,
+        region: str,
         lawan_bicara: str,
         target_kato: str,
         kesantunan: str,
@@ -231,16 +232,18 @@ class ParesoAIEngine:
         rag_sources: list[dict[str, Any]],
     ) -> str | None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
-        if not api_key:
+        if not api_key or api_key.startswith("isi_"):
             return None
         try:
             from google import genai  # type: ignore
 
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(api_key=api_key, http_options={"timeout": 4000})
             rag_context = "\n".join(f"- {s['citation']}: {s['summary']}" for s in rag_sources)
+            regional_info = self.normalizer_cfg.get("regional_dialect_variants", {}).get(region, {})
+            regional_label = regional_info.get("label", region)
             prompt = (
                 "Kamu adalah Angku Pareso, tutor AI ramah anak SD untuk Muatan Lokal Minangkabau.\n"
-                f"Jenjang: {fase}\nLawan bicara: {lawan_bicara}\nAturan aktif: {target_kato}\n"
+                f"Jenjang: {fase}\nProfil Daerah: {regional_label}\nLawan bicara: {lawan_bicara}\nAturan aktif: {target_kato}\n"
                 f"Hasil evaluasi sistem: kesantunan={kesantunan}, pelanggaran={jenis_pelanggaran}\n"
                 f"Rujukan RAG:\n{rag_context}\n"
                 f"Kalimat siswa: \"{normalized_text}\"\n"
@@ -260,8 +263,15 @@ class ParesoAIEngine:
         fase: str = "fase_a",
         offline_mode: bool = False,
         use_cloud: bool = False,
+        region: str = "padang",
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
+
+        region_key = (region or "padang").strip().lower()
+        regional_variants = self.normalizer_cfg.get("regional_dialect_variants", {})
+        if region_key not in regional_variants:
+            region_key = "padang"
+        regional_profile = regional_variants.get(region_key, {})
 
         normalized_text, norm_changes = normalize_minang_text(input_text, self.normalizer_cfg)
         target_kato = self.resolve_kato(lawan_bicara)
@@ -284,10 +294,13 @@ class ParesoAIEngine:
                     "normalizer_changes": norm_changes,
                     "lawan_bicara": lawan_bicara,
                     "target_kato": target_kato,
+                    "region": region_key,
+                    "regional_profile": regional_profile.get("label", region_key),
                     "guardrail_note": f"Out-of-Domain Guard: {ood_reason}",
                     "ml_kesantunan_probs": {},
                     "ml_pelanggaran_probs": {},
                     "rag_sources": [],
+                    "model_sources": self.get_model_sources(),
                     "inference_path": "Input Guard (<1ms)",
                     "latency_ms": latency_ms,
                 },
@@ -319,7 +332,7 @@ class ParesoAIEngine:
         inference_path = "Offline Fallback (Local ML + RAG)" if offline_mode else "Local ML + RAG (<50ms)"
         if use_cloud and not offline_mode:
             cloud_text = self._try_gemini_enrichment(
-                normalized_text, fase, lawan_bicara, target_kato, kesantunan, jenis_pelanggaran, rag_sources
+                normalized_text, fase, region_key, lawan_bicara, target_kato, kesantunan, jenis_pelanggaran, rag_sources
             )
             if cloud_text:
                 feedback = cloud_text
@@ -349,6 +362,8 @@ class ParesoAIEngine:
                 "normalizer_changes": norm_changes,
                 "lawan_bicara": lawan_bicara,
                 "target_kato": target_kato,
+                "region": region_key,
+                "regional_profile": regional_profile.get("label", region_key),
                 "guardrail_note": guardrail_note,
                 "ml_kesantunan_probs": k_probs,
                 "ml_pelanggaran_probs": p_probs,

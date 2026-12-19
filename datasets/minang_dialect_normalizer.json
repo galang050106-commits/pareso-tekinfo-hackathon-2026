@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "dataset_name": "Minang Dialect & Web Speech STT Normalizer",
+    "version": "2.0.0",
+    "curated_by": "Tim PARESO (Tekinfo Hackathon 2026)",
+    "sources": [
+      "Kurasi fonetik internal Tim PARESO terhadap kesalahan transkripsi Web Speech API (id-ID)",
+      "Referensi variasi kosakata dialek Padang, Luhak Nan Tuo (Tanah Datar), dan Minangkabau Baku Pendidikan"
+    ],
+    "purpose": "Memperbaiki kesalahan transkripsi Speech-to-Text (id-ID) untuk kata/logat Minangkabau serta memetakan varian dialek antarwilayah."
+  },
+  "stt_correction_map": {
+    "uang": "waang",
+    "wa ang": "waang",
+    "wa-ang": "waang",
+    "wang": "waang",
+    "mama": "mamak",
+    "ma ma": "mamak",
+    "mak": "mamak",
+    "ama": "amak",
+    "emak": "amak",
+    "apa": "apak",
+    "abak": "apak",
+    "den": "aden",
+    "denai": "denai",
+    "de nai": "denai",
+    "ambo": "ambo",
+    "am bo": "ambo",
+    "hamba": "ambo",
+    "saya": "ambo",
+    "minta": "mintak",
+    "pergi": "pai",
+    "mengaji": "mangaji",
+    "ke": "ka",
+    "orang sumando": "urang sumando",
+    "orang sumanda": "urang sumando",
+    "kato mandaki": "kato mandaki",
+    "kata mendaki": "kato mandaki",
+    "kato malereng": "kato malereng",
+    "kata melereng": "kato malereng",
+    "kato manurun": "kato manurun",
+    "kata menurun": "kato manurun",
+    "kato mandata": "kato mandata",
+    "kata mendatar": "kato mandata",
+    "sumbang duo baleh": "sumbang duo baleh",
+    "sumbang dua belas": "sumbang duo baleh",
+    "tumpang lalu": "tumpang lalu",
+    "sudah makan": "lah makan",
+    "makan lah dulu": "makan lah dulu",
+    "ambilkan": "ambiakkan",
+    "angkat": "angkek",
+    "cepat": "capek",
+    "sebentar": "sabanta",
+    "boleh": "buliah",
+    "tidak": "indak",
+    "nggak": "indak"
+  },
+  "phrase_normalization_rules": [
+    {
+      "pattern_variants": ["eh uang", "eh wa ang", "eh wang", "hei uang", "woi uang"],
+      "canonical": "eh waang",
+      "reason": "STT id-ID sering menangkap 'eh waang' menjadi 'eh uang' atau 'eh wang'."
+    },
+    {
+      "pattern_variants": ["wa ang", "wa-ang"],
+      "canonical": "waang",
+      "reason": "Pemisahan suku kata STT untuk 'waang'."
+    },
+    {
+      "pattern_variants": ["uda sumanda", "orang sumanda", "orang sumando"],
+      "canonical": "urang sumando",
+      "reason": "Varian transkripsi kata 'Urang Sumando'."
+    },
+    {
+      "pattern_variants": ["kata mendaki", "kato mendaki"],
+      "canonical": "kato mandaki",
+      "reason": "Normalisasi istilah Kato Mandaki."
+    },
+    {
+      "pattern_variants": ["kata melereng", "kato melereng"],
+      "canonical": "kato malereng",
+      "reason": "Normalisasi istilah Kato Malereng."
+    }
+  ],
+  "regional_dialect_variants": {
+    "padang": {
+      "label": "Dialek Kota Padang",
+      "ciri": "Penggunaan vokal 'o' di akhir kata (apo, baa, ambo, kito) serta istilah perkotaan yang dekat dengan bahasa Indonesia.",
+      "lexical_map": {
+        "dimana": "dima",
+        "bagaimana": "baa",
+        "apa": "apo",
+        "pergi": "pai",
+        "cepat": "capek",
+        "sebentar": "sabanta"
+      }
+    },
+    "tanah_datar": {
+      "label": "Dialek Luhak Nan Tuo (Tanah Datar)",
+      "ciri": "Kental pada struktur adat ABS-SBK, ungkapan kiasan Kato Malereng, dan variasi akhir '-a'/'-o' tergantung nagari.",
+      "lexical_map": {
+        "dimana": "dima",
+        "bagaimana": "baapo / baa",
+        "apa": "apo / a",
+        "pergi": "pai",
+        "pulang": "pulang / babaliak",
+        "silahkan": "silahkan / eloklah"
+      }
+    },
+    "umum_sumbar": {
+      "label": "Minangkabau Standar Pendidikan (Umum Sumbar)",
+      "ciri": "Ejaan baku pembelajaran Mulok Minangkabau untuk sekolah dasar lintas kabupaten/kota.",
+      "lexical_map": {
+        "dimana": "dima",
+        "bagaimana": "baa",
+        "apa": "apo",
+        "pergi": "pai",
+        "terima kasih": "tarimo kasih"
+      }
+    }
+  }
+}

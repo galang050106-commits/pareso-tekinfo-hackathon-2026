@@ -8,13 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from backend.schemas import EvaluateRequest, HealthResponse
-from backend.services import curriculum_service, db_service
+from backend.schemas import EvaluateRequest, HealthResponse, KktpPdfRequest, ParentCardRequest
+from backend.services import curriculum_service, db_service, pdf_service
 from models.pareso_engine import ParesoAIEngine
 
 _engine: ParesoAIEngine | None = None
@@ -112,3 +112,18 @@ def evaluate_utterance(req: EvaluateRequest) -> dict[str, Any]:
 def reset_session() -> dict[str, Any]:
     sesi_id = db_service.reset_demo_session()
     return {"status": "ok", "sesi_id": sesi_id, "db_backend": db_service.get_db_backend()}
+
+
+@app.post("/api/kktp/pdf")
+def export_kktp_pdf(req: KktpPdfRequest) -> Response:
+    pdf_bytes = pdf_service.generate_kktp_pdf(req)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="Laporan_KKTP_PARESO.pdf"'},
+    )
+
+
+@app.post("/api/parent-card")
+def create_parent_card(req: ParentCardRequest) -> dict[str, Any]:
+    return pdf_service.build_parent_card(req)

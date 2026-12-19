@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -13,9 +14,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from backend.schemas import EvaluateRequest, HealthResponse, KktpPdfRequest, ParentCardRequest
+from backend.schemas import (
+    AnalyticsSummaryRequest,
+    EvaluateRequest,
+    HealthResponse,
+    KktpPdfRequest,
+    ParentCardRequest,
+)
 from backend.services import curriculum_service, db_service, pdf_service
 from models.pareso_engine import ParesoAIEngine
+
+MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 
 _engine: ParesoAIEngine | None = None
 
@@ -127,3 +136,67 @@ def export_kktp_pdf(req: KktpPdfRequest) -> Response:
 @app.post("/api/parent-card")
 def create_parent_card(req: ParentCardRequest) -> dict[str, Any]:
     return pdf_service.build_parent_card(req)
+
+
+@app.get("/api/metrics")
+def read_metrics() -> dict[str, Any]:
+    with (MODELS_DIR / "model_metrics.json").open("r", encoding="utf-8") as f:
+        training_metrics = json.load(f)
+    with (MODELS_DIR / "evaluation_report.json").open("r", encoding="utf-8") as f:
+        evaluation_report = json.load(f)
+    return {
+        "training_metrics": training_metrics,
+        "evaluation_report": evaluation_report,
+    }
+
+
+@app.post("/api/analytics/summary")
+def analytics_summary(req: AnalyticsSummaryRequest) -> dict[str, Any]:
+    if req.siswa:
+        rows = [
+            {
+                "skor": s.skor,
+                "predikat": s.predikat.upper(),
+                "jenis_pelanggaran": s.jenis_pelanggaran,
+                "target_kato": s.target_kato,
+            }
+            for s in req.siswa
+        ]
+    else:
+        report = db_service.get_session_kktp_report(req.sesi_id)
+        evals = report.get("evaluasi", []) if report else []
+        rows = [
+            {
+                "skor": int(e.get("skor_kesantunan", 0)),
+                "predikat": str(e.get("predikat_kktp", "BSH")).upper(),
+                "jenis_pelanggaran": str(e.get("jenis_pelanggaran", "sesuai_adab")),
+                "target_kato": str(e.get("target_kato", "kato_mandaki")),
+            }
+            for e in evals
+        ]
+
+    dist = {"SB": 0, "BSH": 0, "MB": 0, "BB": 0}
+    violations: dict[str, int] = {}
+    valid_scores: list[int] = []
+    for r in rows:
+        p = r["predikat"]
+        if p in dist:
+            dist[p] += 1
+        if p != "N/A":
+            valid_scores.append(r["skor"])
+        v = r["jenis_pelanggaran"]
+        if v not in {"sesuai_adab", "input_di_luar_konteks", ""}:
+            violations[v] = violations.get(v, 0) + 1
+
+    total = len(rows)
+    total_vio = sum(violations.values())
+    violation_percentages = {
+        k: round((v / total_vio) * 100, 1) if total_vio else 0.0 for k, v in violations.items()
+    }
+    return {
+        "total_siswa": total,
+        "rata_rata_skor": round(sum(valid_scores) / len(valid_scores), 1) if valid_scores else 0.0,
+        "distribusi_kktp": dist,
+        "jumlah_pelanggaran": violations,
+        "persentase_pelanggaran": violation_percentages,
+    }

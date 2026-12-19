@@ -79,7 +79,7 @@ class TestSubmissionReadiness(unittest.TestCase):
 
         # Jika frontend/public sudah ada (setelah PR #1 Ihqfal), pastikan 7 PNG juga sudah disalin
         fe_angku = BASE_DIR / "frontend" / "public" / "assets" / "angku"
-        if (BASE_DIR / "frontend" / "public").is_dir() and os.getenv("PARESO_STRICT_MEDIA") == "1":
+        if (BASE_DIR / "frontend" / "public").is_dir():
             for fname in REQUIRED_ANGKU_EXPR:
                 fpath = fe_angku / fname
                 self.assertTrue(fpath.is_file(), f"PNG belum disalin ke frontend/public: {fpath}")

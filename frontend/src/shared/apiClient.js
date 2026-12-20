@@ -7,7 +7,7 @@ import {
   getMockMetrics,
 } from "./mockData";
 
-const REQUEST_TIMEOUT_MS = 6000;
+const REQUEST_TIMEOUT_MS = 12000;
 
 async function request(path, options = {}) {
   const controller = new AbortController();
@@ -140,6 +140,65 @@ export const apiClient = {
         is_mock: true,
         fallback_reason: error.message,
       };
+    }
+  },
+
+  async companionChat(payload) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 14000);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/companion/chat`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return withLiveSource(await response.json());
+    } catch (error) {
+      return {
+        source: "local_fallback",
+        use_local_router: true,
+        reply: "",
+        avatar_state: "idle",
+        fallback_reason: error.message,
+      };
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  },
+
+  buildTtsStreamUrl({ text, persona = "angku", offline_mode = false }) {
+    if (offline_mode || !String(text || "").trim()) return "";
+    const params = new URLSearchParams({
+      text: String(text).trim().slice(0, 600),
+      persona,
+      offline_mode: "false",
+    });
+    return `${API_BASE_URL}/api/tts/stream?${params.toString()}`;
+  },
+
+  async synthesizeSpeech({ text, persona = "angku", offline_mode = false }) {
+    if (offline_mode || !String(text || "").trim()) return null;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 16000);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/tts`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, persona, offline_mode }),
+      });
+      if (response.status !== 200) return null;
+      const blob = await response.blob();
+      if (!blob || blob.size < 256) return null;
+      return blob;
+    } catch {
+      return null;
+    } finally {
+      window.clearTimeout(timeout);
     }
   },
 };

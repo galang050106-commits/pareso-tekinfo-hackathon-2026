@@ -2,7 +2,7 @@
   "chapter_greetings": {
     "cover": {
       "avatarState": "idle",
-      "text": "Warisan adat, tutur, jo budi Minangkabau tersimpan di buku ko. Elok disimak dengan hati nan tanang.",
+      "text": "Pusako adat, tutua, jo budi Minangkabau tasimpan di buku ko. Elok disimak jo ati nan tanang.",
       "quickActions": [
         { "label": "Buka Daftar Isi", "action": "NAVIGATE", "target": "toc" },
         { "label": "Langsung ke Peta Sumbar", "action": "NAVIGATE", "target": "bab_1" }
@@ -10,7 +10,7 @@
     },
     "toc": {
       "avatarState": "idle",
-      "text": "Di siko tersusun ampek bab adat Minangkabau: sejarah nagari, tutur sopan, adab pergaulan, jo seni tradisi.",
+      "text": "Di siko tasusun ampek bab adat Minangkabau: sajarah nagari, tutua santun, adab bagaua, jo sani tradisi.",
       "quickActions": [
         { "label": "Mulai Bab 1 · Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1" },
         { "label": "Coba Lab AI (Bab 2)", "action": "NAVIGATE", "target": "bab_2" },
@@ -19,7 +19,7 @@
     },
     "images": {
       "avatarState": "speaking",
-      "text": "Kumpulan ilustrasi jo peta dalam buku ko marakam jejak nagari serta budi pekerti urang Minang.",
+      "text": "Kumpulan gamba jo peta dalam buku ko marakam jajak nagari sarato budi urang Minang.",
       "quickActions": [
         { "label": "Buka Peta Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
         { "label": "Lihat Daftar Tabel", "action": "NAVIGATE", "target": "tables" }
@@ -27,7 +27,7 @@
     },
     "tables": {
       "avatarState": "speaking",
-      "text": "Ringkasan Kato Nan Ampek jo wilayah adat tersusun rapi di halaman ko sebagai pegangan tutur.",
+      "text": "Ringkasan Kato Nan Ampek jo wilayah adat tasusun rapi di siko sabagai pagangan tutua.",
       "quickActions": [
         { "label": "Latihan Tutur (Bab 2)", "action": "NAVIGATE", "target": "bab_2" },
         { "label": "Mainkan Kuis (Bab 3)", "action": "NAVIGATE", "target": "bab_3" }
@@ -35,7 +35,7 @@
     },
     "bab_1:1": {
       "avatarState": "speaking",
-      "text": "Kisah asal usul Minangkabau bermula dari Tambo, perjalanan leluhur, jo kearifan Rumah Gadang.",
+      "text": "Carito asa usua Minangkabau bamulo dari Tambo, parjalanan niniak muyang, jo kearifan Rumah Gadang.",
       "quickActions": [
         { "label": "Buka Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1", "subPage": 2 },
         { "label": "Main Susun Ranji", "action": "NAVIGATE", "target": "bab_1", "subPage": 3 }
@@ -43,7 +43,7 @@
     },
     "bab_1:2": {
       "avatarState": "speaking",
-      "text": "Ampek wilayah—Padang, Pariaman, Bukittinggi, jo Payakumbuh—mambao warna adat nan babeda.",
+      "text": "Ampek nagari—Padang, Pariaman, Bukittinggi, jo Payakumbuh—mambao corak adat nan babeda.",
       "quickActions": [
         { "label": "Jelajahi Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
         { "label": "Main Susun Ranji", "action": "NAVIGATE", "target": "bab_1", "subPage": 3 }
@@ -51,7 +51,7 @@
     },
     "bab_1:3": {
       "avatarState": "speaking",
-      "text": "Pohon ranji ko manunjuakkan garis keturunan matrilineal, tampek suku diwariskan dari ibu.",
+      "text": "Pohon ranji ko manunjuakkan garih katurunan matrilineal, tampek suku diwarihkan dari amak.",
       "quickActions": [
         { "label": "Kembali ke Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1", "subPage": 2 },
         { "label": "Lanjut ke Bab 2", "action": "NAVIGATE", "target": "bab_2", "subPage": 1 }
@@ -59,7 +59,7 @@
     },
     "bab_1": {
       "avatarState": "speaking",
-      "text": "Bab partamo ko mambuka sejarah nagari, asal nama Minangkabau, jo karakter wilayah adatnyo.",
+      "text": "Bab partamo ko mambukak sajarah nagari, asa namo Minangkabau, jo corak wilayah adatnyo.",
       "quickActions": [
         { "label": "Jelajahi Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
         { "label": "Lanjut ke Bab 2", "action": "NAVIGATE", "target": "bab_2" }
@@ -67,7 +67,7 @@
     },
     "bab_2:1": {
       "avatarState": "speaking",
-      "text": "Kato Nan Ampek maatur tinggi randahnyo tutur, sasuai sia nan sadang diajak mangecek.",
+      "text": "Kato Nan Ampek maatua tinggi randahnyo tutua, sasuai sia nan sadang diajak mangecek.",
       "quickActions": [
         { "label": "Masuk Lab Tutur AI", "action": "NAVIGATE", "target": "bab_2", "subPage": 2 },
         { "label": "Buka Kamus 30 Istilah", "action": "OPEN_KAMUS" }
@@ -75,7 +75,7 @@
     },
     "bab_2:2": {
       "avatarState": "speaking",
-      "text": "Ruang ko manimbang apakah ucapan nan disampaikan lah patuik manuruik raso jo pareso.",
+      "text": "Ruang ko manimbang apokoh kato nan disampaian lah patuik manuruik raso jo pareso.",
       "quickActions": [
         { "label": "Lihat X-Ray AI", "action": "OPEN_XRAY" },
         { "label": "Lanjut ke Bab 3", "action": "NAVIGATE", "target": "bab_3", "subPage": 1 }
@@ -83,7 +83,7 @@
     },
     "bab_2": {
       "avatarState": "speaking",
-      "text": "Bab kaduo ko mangkaji adab diri sarato empat tingkatan tutur Kato Nan Ampek.",
+      "text": "Bab kaduo ko mangkaji adab diri sarato ampek tingkatan tutua Kato Nan Ampek.",
       "quickActions": [
         { "label": "Buka Kamus 30 Istilah", "action": "OPEN_KAMUS" },
         { "label": "Lihat X-Ray AI", "action": "OPEN_XRAY" },
@@ -92,7 +92,7 @@
     },
     "bab_3:1": {
       "avatarState": "speaking",
-      "text": "Kisah bergambar ko manampakkan baa Sumbang Duo Baleh dijago di rumah, surau, jo sekolah.",
+      "text": "Carito bagamba ko manampakkan baa Sumbang Duo Baleh dijago di rumah, surau, jo sakolah.",
       "quickActions": [
         { "label": "Main Kuis Sumbang", "action": "NAVIGATE", "target": "bab_3", "subPage": 2 },
         { "label": "Lanjut ke Bab 4", "action": "NAVIGATE", "target": "bab_4", "subPage": 1 }
@@ -100,7 +100,7 @@
     },
     "bab_3:2": {
       "avatarState": "speaking",
-      "text": "Duo baleh ukuran sikap baik jo sumbang diuji di siko sabagai cermin budi sehari-hari.",
+      "text": "Duo baleh ukuaan laku elok jo sumbang diuji di siko sabagai camin budi saban hari.",
       "quickActions": [
         { "label": "Kembali ke Cerita Adegan", "action": "NAVIGATE", "target": "bab_3", "subPage": 1 },
         { "label": "Lanjut ke Bab 4", "action": "NAVIGATE", "target": "bab_4", "subPage": 1 }
@@ -108,7 +108,7 @@
     },
     "bab_3": {
       "avatarState": "speaking",
-      "text": "Bab katigo ko mamparihatkan batas sopan santun Sumbang Duo Baleh dalam pergaulan.",
+      "text": "Bab katigo ko mamparihatkan bateh sopan santun Sumbang Duo Baleh dalam bagaua.",
       "quickActions": [
         { "label": "Lanjut ke Bab 4 (Musik & Rapor)", "action": "NAVIGATE", "target": "bab_4" },
         { "label": "Kembali ke Daftar Isi", "action": "NAVIGATE", "target": "toc" }
@@ -116,28 +116,28 @@
     },
     "bab_4:1": {
       "avatarState": "speaking",
-      "text": "Talempong jo Tari Indang lahir dari kebersamaan surau sebagai warisan seni Minangkabau.",
+      "text": "Talempong jo Tari Indang lahia dari kabasamaan surau sabagai warihsan sani Minangkabau.",
       "quickActions": [
         { "label": "Lihat Jejak Bintang & Rapor", "action": "NAVIGATE", "target": "bab_4", "subPage": 2 }
       ]
     },
     "bab_4:2": {
       "avatarState": "happy",
-      "text": "Halaman ko manyimpan jejak belajar, lencana budaya, sarato catatan untuak orang tua di rumah.",
+      "text": "Halaman ko manyimpan jajak baraja, lencana budayo, sarato catatan untuak urang tuo di rumah.",
       "quickActions": [
         { "label": "Lihat Halaman Penutup", "action": "NAVIGATE", "target": "closing", "subPage": 1 }
       ]
     },
     "bab_4": {
       "avatarState": "speaking",
-      "text": "Bab kaampek ko manyatukan seni tradisi nagari jo cermin pencapaian budi nan lah dipalajari.",
+      "text": "Bab kaampek ko manyatukan sani tradisi nagari jo camin pencapaian budi nan lah dipalajari.",
       "quickActions": [
         { "label": "Lihat Halaman Penutup", "action": "NAVIGATE", "target": "closing" }
       ]
     },
     "closing": {
       "avatarState": "happy",
-      "text": "Ilmu adat baru bermakna bila dijago dalam laku jo tutur saban hari, bukan cuma di halaman buku.",
+      "text": "Ilmu adat baru bamakna kok dijago dalam laku jo tutua saban hari, bukan cuma di halaman buku.",
       "quickActions": [
         { "label": "Ulangi dari Daftar Isi", "action": "NAVIGATE", "target": "toc" }
       ]
@@ -149,49 +149,49 @@
       "target": "bab_1",
       "subPage": 3,
       "label": "Bab 1 · Game Susun Ranji",
-      "reply": "Pohon ranji manunjuakkan garis suku dari pihak ibu. Halaman tu lah dibuka, Nak."
+      "reply": "Pohon ranji manunjuakkan garih suku dari pihak amak. Halaman tu lah tabukak, Nak."
     },
     {
       "keywords": ["peta", "luhak", "4 daerah", "daerah"],
       "target": "bab_1",
       "subPage": 2,
       "label": "Bab 1 · Peta 4 Daerah",
-      "reply": "Peta ampek wilayah adat Minangkabau lah tampil. Perhatikan perbedaan budayo tiap daerahnyo, Nak."
+      "reply": "Peta ampek nagari adat Minangkabau lah tampil. Caliak pabedaan budayo tiap nagari, Nak."
     },
     {
       "keywords": ["bab 1", "bab satu", "halaman 1", "asal usul", "tambo", "rumah gadang"],
       "target": "bab_1",
       "subPage": 1,
       "label": "Bab 1 · Sejarah & Peta 4 Daerah",
-      "reply": "Bab partamo lah dibuka. Di siko tersimpan Tambo jo kisah Rumah Gadang."
+      "reply": "Bab partamo lah tabukak. Di siko tasimpan Tambo jo carito Rumah Gadang."
     },
     {
       "keywords": ["lab tutur", "latihan tutur", "praktik ai", "cek kalimat"],
       "target": "bab_2",
       "subPage": 2,
       "label": "Bab 2 · Lab Tutur AI PARESO",
-      "reply": "Ruang uji tutur lah dibuka. Timbang kata sabalum disampaikan, Nak."
+      "reply": "Ruang uji tutua lah tabukak. Timbang kato sabalun disampaian, Nak."
     },
     {
       "keywords": ["bab 2", "bab dua", "kato nan ampek", "adab diri", "mandaki", "malereng", "tutur"],
       "target": "bab_2",
       "subPage": 1,
       "label": "Bab 2 · Adab Diri & Kato Nan Ampek",
-      "reply": "Bab kaduo lah tampil. Adab tutur nan elok jadi ukuran budi urang Minang."
+      "reply": "Bab kaduo lah tampil. Adab tutua nan elok jadi ukuaan budi urang Minang."
     },
     {
       "keywords": ["kuis sumbang", "kuis", "quiz", "game sumbang"],
       "target": "bab_3",
       "subPage": 2,
       "label": "Bab 3 · Kuis Sumbang Duo Baleh",
-      "reply": "Uji pemahaman Sumbang Duo Baleh lah tampil. Jawab manuruik raso jo pareso, Nak."
+      "reply": "Uji paham Sumbang Duo Baleh lah tampil. Jawek manuruik raso jo pareso, Nak."
     },
     {
       "keywords": ["bab 3", "bab tiga", "sumbang", "duo baleh", "bagaua", "kurenah", "video"],
       "target": "bab_3",
       "subPage": 1,
       "label": "Bab 3 · Sumbang Duo Baleh & Kisah",
-      "reply": "Bab katigo lah dibuka. Di siko digambarkan batas laku Sumbang Duo Baleh."
+      "reply": "Bab katigo lah tabukak. Di siko digambakan bateh laku Sumbang Duo Baleh."
     },
     {
       "keywords": ["rapor", "orang tua", "kampuang", "pdf", "jejak bintang"],
@@ -205,7 +205,7 @@
       "target": "bab_4",
       "subPage": 1,
       "label": "Bab 4 · Seni Tradisi & Talempong",
-      "reply": "Bab kaampek lah dibuka. Seni surau seperti Talempong jo Tari Indang manjago kebersamaan."
+      "reply": "Bab kaampek lah tabukak. Sani surau sarupo Talempong jo Tari Indang manjago kabasamaan."
     },
     {
       "keywords": ["daftar isi", "isi buku", "beranda", "home"],
@@ -217,19 +217,19 @@
       "keywords": ["daftar gambar", "gambar", "ilustrasi", "foto"],
       "target": "images",
       "label": "Daftar Gambar Interaktif",
-      "reply": "Kumpulan ilustrasi jo peta dalam buku ko lah dibuka."
+      "reply": "Kumpulan gamba jo peta dalam buku ko lah tabukak."
     },
     {
       "keywords": ["daftar tabel", "tabel", "matriks"],
       "target": "tables",
       "label": "Daftar Tabel Hidup",
-      "reply": "Ringkasan tabel Kato Nan Ampek jo wilayah adat lah tampil."
+      "reply": "Ringkasan tabel Kato Nan Ampek jo nagari adat lah tampil."
     },
     {
       "keywords": ["penutup", "selesai", "tutup buku"],
       "target": "closing",
       "label": "Halaman Penutup Buku",
-      "reply": "Halaman penutup lah tampil. Nan tapantiang adolah mambao ilmu ko ka laku sehari-hari."
+      "reply": "Halaman panutuik lah tampil. Nan tapantiang iyolah mambao ilmu ko ka laku saban hari."
     }
   ],
   "city_intents": [

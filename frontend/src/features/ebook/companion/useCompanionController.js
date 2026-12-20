@@ -169,15 +169,15 @@ export function useCompanionController({
       const revisitLines = [
         {
           key: "ebook/revisit_1",
-          text: "Halaman ko paralu disimak elok-elok, sebab dasar adat indak cukup dibaco sakali.",
+          text: "Halaman ko paralu disimak elok-elok, sabab dasa adat indak cukuik dibaco sakali.",
         },
         {
           key: "ebook/revisit_2",
-          text: "Kembali ka halaman ko rancak, asal dipahami maknanyo bukan cuma dihafal.",
+          text: "Baliak ka halaman ko elok, asa dipahami maknanyo bukan cuma dihafal.",
         },
         {
           key: "ebook/revisit_3",
-          text: "Di siko ado nilai luhur nan patuik ditimbang ulang dengan pikiran janiah.",
+          text: "Di siko ado nilai luhua nan patuik ditimbang ulang jo pikia janiah.",
         },
       ];
 
@@ -189,7 +189,7 @@ export function useCompanionController({
         if (isRevisit) {
           if (pageKey === "cover") {
             rawText =
-              "Halaman muko buku ko kembali dibuka. Pegang niat elok sabalum manyimak isinyo.";
+              "Halaman muko buku ko tabukak baliak. Pagang niat elok sabalun manyimak isinyo.";
             if (isDefaultCall) autoAudioKey = "ebook/revisit_cover";
           } else {
             const pick = revisitLines[revisitIdxRef.current % revisitLines.length];

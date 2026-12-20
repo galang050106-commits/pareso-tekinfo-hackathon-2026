@@ -1,0 +1,177 @@
+{
+  "character_name": "Angku Pareso",
+  "expression_alias_map": {
+    "sapa": "idle",
+    "idle": "idle",
+    "dengar": "listening",
+    "listening": "listening",
+    "pikir": "thinking",
+    "thinking": "thinking",
+    "bicara": "speaking",
+    "speaking": "speaking",
+    "senang": "happy",
+    "happy": "happy",
+    "petunjuk": "confused",
+    "confused": "confused",
+    "rayakan": "celebrating",
+    "celebrating": "celebrating"
+  },
+  "chapter_greetings": {
+    "cover": "Assalamualaikum, Nak! Saya Angku Pareso. Yuk buka buku pintar Minangkabau ini bersama Ayah, Ibu, atau Guru!",
+    "toc": "Ini Daftar Isi, Gambar, dan Tabel buku kita, Nak. Klik mana saja yang mau kamu pelajari duluan!",
+    "bab_1": "Selamat datang di Bab 1, Nak! Kita akan belajar kisah Luhak Nan Tigo lalu menjelajahi Peta 4 Daerah Ranah Minang.",
+    "bab_2": "Sekarang kita di Bab 2: Adab Diri dan Lab Tutur Kato Nan Ampek! Klik tabel atau langsung coba bicara dengan Angku ya.",
+    "bab_3": "Di Bab 3 kita belajar Adab Kurenah dan Bagaua, lalu bermain Game Kuis Sumbang Duo Baleh!",
+    "bab_4": "Bab 4 paling seru, Nak! Ada lagu Kampuang Nan Jauah di Mato, permainan Mancik-mancik, dan video Tari Indang!",
+    "closing": "Rancak bana! Ini halaman Jejak Bintang belajarmu untuk dilihat bersama Orang Tua atau Ibu/Bapak Guru."
+  },
+  "navigation_intents": [
+    {
+      "target": { "kind": "cover" },
+      "keywords": ["sampul", "cover", "tutup buku", "depan", "awal buku"],
+      "reply": "Baik, Nak! Angku bawa kembali ke Sampul Depan buku PARESO ya.",
+      "state": "idle"
+    },
+    {
+      "target": { "kind": "toc", "tab": "isi" },
+      "keywords": ["daftar isi", "isi buku", "halaman daftar", "menu buku"],
+      "reply": "Ini Daftar Isi 4 Bab buku kita, Nak. Pilih bab mana yang ingin dibuka!",
+      "state": "speaking"
+    },
+    {
+      "target": { "kind": "toc", "tab": "gambar" },
+      "keywords": ["daftar gambar", "lihat gambar", "ilustrasi"],
+      "reply": "Ini Daftar Gambar di dalam buku, Nak. Klik salah satu untuk langsung melompat ke gambarnya!",
+      "state": "speaking"
+    },
+    {
+      "target": { "kind": "toc", "tab": "tabel" },
+      "keywords": ["daftar tabel", "lihat tabel", "tabel buku"],
+      "reply": "Ini Daftar Tabel belajar kita, Nak! Ada Tabel Kato Nan Ampek yang bisa diklik dan bersuara.",
+      "state": "speaking"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_1", "pageIndex": 2 },
+      "keywords": ["peta", "map", "jelajah daerah", "4 daerah", "empat daerah"],
+      "reply": "Ayo jelajahi Peta Ranah Minang, Nak! Klik Padang, Pariaman, Bukittinggi, atau Payakumbuh di peta!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "region", "regionId": "padang" },
+      "keywords": ["padang", "siti nurbaya", "adityawarman"],
+      "reply": "Siap, Nak! Kita terbang ke Kota Padang dan lihat cerita Museum Adityawarman!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "region", "regionId": "pariaman" },
+      "keywords": ["pariaman", "tabuik", "sala lauak"],
+      "reply": "Ayo ke Pantai Gandoriah di Pariaman, Nak! Ada cerita Hoyak Tabuik dan Sala Lauak!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "region", "regionId": "bukittinggi" },
+      "keywords": ["bukittinggi", "jam gadang", "nasi kapau", "ngarai"],
+      "reply": "Wah, ayo ke Kota Wisata Bukittinggi melihat menara Jam Gadang, Nak!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "region", "regionId": "payakumbuh" },
+      "keywords": ["payakumbuh", "harau", "kelok 9", "pacu itiak"],
+      "reply": "Ayo jalan-jalan ke Payakumbuh melihat Lembah Harau dan tradisi unik Pacu Itiak!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_1", "pageIndex": 0 },
+      "keywords": ["bab 1", "bab satu", "bab ciek", "asal usul", "tambo", "luhak", "manang kabau"],
+      "reply": "Siap, Nak! Angku bukakan Bab 1 tentang Asal Usul Minangkabau dan kisah Manang Kabau.",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_2", "pageIndex": 3 },
+      "keywords": ["lab tutur", "praktik ai", "kato nan ampek", "kato mandaki", "latihan bicara", "tutor"],
+      "reply": "Ayo ke Lab Praktik Tutur AI di Bab 2! Angku siap menyimak kalimat santunmu.",
+      "state": "speaking"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_2", "pageIndex": 0 },
+      "keywords": ["bab 2", "bab dua", "bab duo", "adab diri", "bapakaian", "bajalan", "batanyo"],
+      "reply": "Baik, Nak! Angku bukakan Bab 2 tentang Adab Diri dan Kato Nan Ampek.",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_3", "pageIndex": 2 },
+      "keywords": ["kuis", "quiz", "game", "main", "sumbang duo baleh", "tebak"],
+      "reply": "Asyik! Ayo main Game Kuis Sumbang Duo Baleh dan kumpulkan bintang bersama Angku!",
+      "state": "celebrating"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_3", "pageIndex": 0 },
+      "keywords": ["bab 3", "bab tiga", "bab tigo", "adab sosial", "kurenah", "bagaua"],
+      "reply": "Siap, Nak! Angku bukakan halaman Bab 3 tentang Adab Sosial dan Kurenah sekarang yo!",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_4", "pageIndex": 2 },
+      "keywords": ["video", "tari indang", "dindin badindin", "lagu", "mancik"],
+      "reply": "Ayo ke Bab 4 menonton Tari Indang dan mengenal lagu serta permainan anak nagari!",
+      "state": "celebrating"
+    },
+    {
+      "target": { "kind": "chapter", "chapterId": "bab_4", "pageIndex": 0 },
+      "keywords": ["bab 4", "bab empat", "bab ampek", "seni", "tradisi"],
+      "reply": "Baik, Nak! Ini Bab 4 tentang Seni dan Tradisi Minangkabau.",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "closing" },
+      "keywords": ["penutup", "bintang saya", "jejak bintang", "rapor", "orang tua"],
+      "reply": "Ini halaman Penutup dan Jejak Bintangmu, Nak! Bisa ditunjukkan ke Ayah, Ibu, atau Guru.",
+      "state": "happy"
+    },
+    {
+      "target": { "kind": "dictionary" },
+      "keywords": ["kamus", "kosakata", "arti kata", "istilah"],
+      "reply": "Ini Kamus Mini 30 Istilah Adat Minang. Klik kata mana saja untuk mendengar suaranya!",
+      "state": "speaking"
+    },
+    {
+      "target": { "kind": "guru_mode" },
+      "keywords": ["mode guru", "proyektor", "kktp", "pdf"],
+      "reply": "Baik, Angku bukakan Mode Proyektor Guru dan Rapor KKTP sekarang.",
+      "state": "idle"
+    }
+  ],
+  "qa_knowledge": [
+    {
+      "keywords": ["jam gadang", "bukittinggi"],
+      "answer": "Jam Gadang adalah menara jam ikonik di Bukittinggi setinggi 26 meter yang atapnya berbentuk gonjong Rumah Gadang. Mau Angku buka Peta Bukittinggi di Bab 1?"
+    },
+    {
+      "keywords": ["kato mandaki", "mandaki"],
+      "answer": "Kato Mandaki adalah adab bertutur sopan kepada orang yang lebih tua seperti Amak, Apak, Mamak, atau Guru. Pakai kata 'Ambo' dan panggilan hormat ya, Nak!"
+    },
+    {
+      "keywords": ["sumbang", "duo baleh"],
+      "answer": "Sumbang Duo Baleh adalah 12 perilaku kurang pantas yang harus kita hindari dalam adat Minangkabau, mulai dari cara duduk, berjalan, berbicara, hingga berpakaian."
+    },
+    {
+      "keywords": ["manang kabau", "tambo", "asal usul"],
+      "answer": "Dalam cerita Tambo, nama Minangkabau berasal dari kisah 'Manang Kabau' yang mengutamakan kecerdikan dan perdamaian daripada pertengkaran."
+    },
+    {
+      "keywords": ["tari indang", "dindin", "indang"],
+      "answer": "Tari Indang atau Dindin Badindin berawal dari kegiatan di surau Minangkabau dan mengajarkan kekompakan serta persatuan."
+    }
+  ],
+  "ambiguous_fallbacks": {
+    "bored_or_confused": {
+      "keywords": ["bingung", "bosen", "bosan", "ngapain", "apa ya", "gatau", "ndak tau", "tolong", "help"],
+      "reply": "Tenang, Nak, belajar pelan-pelan saja bersama Angku! Pilih salah satu tombol seru di bawah ini mau ke mana dulu?",
+      "state": "idle"
+    },
+    "gibberish_or_unclear": {
+      "reply": "Hmm, hurufnya belum terbaca jelas oleh Angku, Nak. Tidak apa-apa! Coba katakan 'Buka Bab 3' atau klik tombol bantuan di bawah ini ya.",
+      "state": "confused"
+    }
+  }
+}

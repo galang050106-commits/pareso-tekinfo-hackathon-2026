@@ -16,14 +16,14 @@ import { apiClient } from "./shared/apiClient";
 import TeacherProjectorView from "./features/guru/TeacherProjectorView";
 import XRayInspectorPanel from "./features/xray/XRayInspectorPanel";
 import BenchmarkModal from "./features/guru/BenchmarkModal";
-import StudentModeView from "./features/siswa/StudentModeView";
+import InteractiveBookReader from "./features/ebook/InteractiveBookReader";
 import "./dashboard.css";
 
 function App() {
   const [region, setRegion] = useState("padang");
   const [phase, setPhase] = useState("fase_a");
   const [offlineMode, setOfflineMode] = useState(false);
-  const [activeMode, setActiveMode] = useState("guru");
+  const [activeMode, setActiveMode] = useState("ebook");
   const [xrayOpen, setXrayOpen] = useState(false);
   const [benchmarkOpen, setBenchmarkOpen] = useState(false);
   const [latestEvaluation, setLatestEvaluation] = useState(null);
@@ -79,6 +79,44 @@ function App() {
   const regionInfo = REGIONS.find((item) => item.value === region);
   const phaseInfo = PHASES.find((item) => item.value === phase);
 
+  if (activeMode === "ebook") {
+    return (
+      <>
+        <InteractiveBookReader
+          key={resetToken}
+          region={region}
+          onRegionChange={setRegion}
+          phase={phase}
+          onPhaseChange={setPhase}
+          offlineMode={offlineMode}
+          sourceLabel={sourceLabel}
+          latestEvaluation={latestEvaluation}
+          onEvaluationResult={handleEvaluationResult}
+          onOpenTeacherMode={() => setActiveMode("guru")}
+          onOpenXRay={() => setXrayOpen(true)}
+          onOpenBenchmark={() => setBenchmarkOpen(true)}
+          onResetSession={handleReset}
+        />
+        <XRayInspectorPanel
+          isOpen={xrayOpen}
+          onClose={() => setXrayOpen(false)}
+          result={latestEvaluation}
+          offlineMode={offlineMode}
+          onOfflineModeChange={setOfflineMode}
+        />
+        <BenchmarkModal open={benchmarkOpen} onClose={() => setBenchmarkOpen(false)} />
+        {notice && (
+          <div className="toast" role="status">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice("")} aria-label="Tutup notifikasi">
+              <X size={16} />
+            </button>
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -122,6 +160,14 @@ function App() {
         </div>
 
         <div className="topbar-actions">
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setActiveMode("ebook")}
+          >
+            <BookOpen size={16} />
+            <span>Kembali ke E-Book</span>
+          </button>
           <span className={`connection-badge ${sourceIsMock ? "is-mock" : health ? "is-live" : "is-loading"}`}>
             {sourceIsMock ? <WifiOff size={15} /> : <Wifi size={15} />}
             {sourceLabel}
@@ -154,13 +200,13 @@ function App() {
           </button>
           <button
             type="button"
-            className={`nav-item ${activeMode === "siswa" ? "is-active" : ""}`}
-            onClick={() => setActiveMode("siswa")}
+            className={`nav-item ${activeMode === "ebook" ? "is-active" : ""}`}
+            onClick={() => setActiveMode("ebook")}
           >
             <BookOpen size={18} />
             <span>
-              <strong>Mode Siswa</strong>
-              <small>Belajar bersama Angku</small>
+              <strong>E-Book AI Siswa</strong>
+              <small>Buku &amp; Angku 2.5D</small>
             </span>
           </button>
 
@@ -218,8 +264,7 @@ function App() {
             </button>
           </div>
 
-          {activeMode === "guru" ? (
-            <TeacherProjectorView
+          <TeacherProjectorView
               key={resetToken}
               region={region}
               phase={phase}
@@ -228,14 +273,6 @@ function App() {
               onEvaluationResult={handleEvaluationResult}
               onOpenBenchmark={() => setBenchmarkOpen(true)}
             />
-          ) : (
-            <StudentModeView
-              region={region}
-              phase={phase}
-              offlineMode={offlineMode}
-              onEvaluationResult={handleEvaluationResult}
-            />
-          )}
 
           <footer className="main-footer">
             <span>

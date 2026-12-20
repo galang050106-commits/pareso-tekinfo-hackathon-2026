@@ -94,10 +94,10 @@ async def build_all() -> None:
 
     # 2b. Revisit greetings (matched verbatim to useCompanionController.js)
     revisit_clips = {
-        "revisit_cover": "Halaman muko buku ko kembali dibuka. Pegang niat elok sabalum manyimak isinyo.",
-        "revisit_1": "Halaman ko paralu disimak elok-elok, sebab dasar adat indak cukup dibaco sakali.",
-        "revisit_2": "Kembali ka halaman ko rancak, asal dipahami maknanyo bukan cuma dihafal.",
-        "revisit_3": "Di siko ado nilai luhur nan patuik ditimbang ulang dengan pikiran janiah.",
+        "revisit_cover": "Halaman muko buku ko tabukak baliak. Pagang niat elok sabalun manyimak isinyo.",
+        "revisit_1": "Halaman ko paralu disimak elok-elok, sabab dasa adat indak cukuik dibaco sakali.",
+        "revisit_2": "Baliak ka halaman ko elok, asa dipahami maknanyo bukan cuma dihafal.",
+        "revisit_3": "Di siko ado nilai luhua nan patuik ditimbang ulang jo pikia janiah.",
     }
     for key, text in revisit_clips.items():
         fname = f"{key}.mp3"
@@ -173,17 +173,17 @@ async def build_all() -> None:
         (
             "story_slide_1",
             "Siti dan Budi berpamitan mencium tangan Amak dan Apak sebelum ke sekolah. Saat melewati Mamak di surambi, keduanya membungkuk sambil berkata 'Tumpang lalu, Mak.'",
-            "story",
+            "angku",
         ),
         (
             "story_slide_2",
             "Di kelas, semua siswa menerapkan Sumbang Duduak dan Adab Batanyo: mengacungkan tangan dulu sebelum bertanya agar suasana belajar tertib dan nyaman.",
-            "story",
+            "angku",
         ),
         (
             "story_slide_3",
             "Saat istirahat, Budi mengajak teman sebaya bermain tanpa mengejek dan membantu adik kelas yang terjatuh dengan Kato Manurun yang lembut.",
-            "story",
+            "angku",
         ),
         (
             "ranji_win",

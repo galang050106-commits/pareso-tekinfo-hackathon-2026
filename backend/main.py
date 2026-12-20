@@ -240,17 +240,35 @@ def companion_chat(req: CompanionChatRequest) -> dict[str, Any]:
             user_call=req.user_call,
         )
         model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        gen_config = types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=0.52,
+            response_mime_type="application/json",
+            max_output_tokens=320,
+        )
         resp = client.models.generate_content(
             model=model_name,
             contents=user_message,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.68,
-                response_mime_type="application/json",
-                max_output_tokens=320,
-            ),
+            config=gen_config,
         )
-        parsed = companion_prompt.parse_companion_response(resp.text or "")
+        raw_out = resp.text or ""
+        # 1-pass automatic Minangkabau purity rewrite if Gemini leaked >=2 Indonesian words
+        leaks = companion_prompt.find_indonesian_leaks(raw_out)
+        if len(leaks) >= 2:
+            try:
+                rewrite_prompt = companion_prompt.build_minang_rewrite_prompt(
+                    raw_out, leaks, user_call=req.user_call
+                )
+                rw_resp = client.models.generate_content(
+                    model=model_name,
+                    contents=rewrite_prompt,
+                    config=gen_config,
+                )
+                if (rw_resp.text or "").strip():
+                    raw_out = rw_resp.text or raw_out
+            except Exception:
+                pass
+        parsed = companion_prompt.parse_companion_response(raw_out)
         return {
             "source": "gemini_cloud",
             "use_local_router": False,

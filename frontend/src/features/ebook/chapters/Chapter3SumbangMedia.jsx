@@ -152,7 +152,7 @@ export default function Chapter3SumbangMedia({
                     title: activeSlide.judul,
                     text: activeSlide.naskah,
                     audioKey: `ebook/story_slide_${slideIdx + 1}`,
-                    persona: "story",
+                    persona: "angku",
                     forceSpeak: true,
                   })
                 }
@@ -208,7 +208,7 @@ export default function Chapter3SumbangMedia({
                         companion?.explainElement({
                           title: clue.label,
                           explanation: clue.tip,
-                          persona: "story",
+                          persona: "angku",
                           forceSpeak: true,
                         });
                       }}
@@ -274,7 +274,7 @@ export default function Chapter3SumbangMedia({
                       title: sl.judul,
                       text: sl.naskah,
                       audioKey: `ebook/story_slide_${i + 1}`,
-                      persona: "story",
+                      persona: "angku",
                       forceSpeak: companion.autoSpeak,
                     });
                   }}
@@ -293,8 +293,18 @@ export default function Chapter3SumbangMedia({
                 type="button"
                 onClick={() => {
                   const nextIdx = (slideIdx + 1) % slides.length;
+                  const nextSlide = slides[nextIdx];
                   setSlideIdx(nextIdx);
                   setActiveClue(null);
+                  if (nextSlide) {
+                    companion?.tellStory({
+                      title: nextSlide.judul,
+                      text: nextSlide.naskah,
+                      audioKey: `ebook/story_slide_${nextIdx + 1}`,
+                      persona: "angku",
+                      forceSpeak: companion.autoSpeak,
+                    });
+                  }
                 }}
                 className="text-xs font-extrabold text-[#9E3325] hover:underline"
               >
@@ -537,13 +547,13 @@ export default function Chapter3SumbangMedia({
       }
       companion?.reactToScore({
         score: 96,
-        feedback: `Rancak bana! ${activeQuizItem.nama}: "${activeQuizItem.nasihat_santun}"`,
+        feedback: `Benar, Nak. ${activeQuizItem.nama}: "${activeQuizItem.nasihat_santun}"`,
         forceSpeak: companion.autoSpeak,
       });
     } else {
       companion?.reactToScore({
         score: 60,
-        feedback: `Alun tapek lai, Nak. Cubo cek pembanding "${activeQuizItem.contoh_pelanggaran_sd}" di sebelah kiri yo!`,
+        feedback: `Belum tepat, Nak. Timbang kembali sikap "${activeQuizItem.contoh_pelanggaran_sd}" dengan raso jo pareso.`,
         forceSpeak: companion.autoSpeak,
       });
     }

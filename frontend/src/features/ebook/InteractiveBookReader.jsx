@@ -286,7 +286,7 @@ export default function InteractiveBookReader({
     if (page !== "cover" || coverAutoSpokenRef.current) return undefined;
     coverAutoSpokenRef.current = true;
     const coverText =
-      "Warisan adat, tutur, jo budi Minangkabau tersimpan di buku ko. Elok disimak dengan hati nan tanang.";
+      "Pusako adat, tutua, jo budi Minangkabau tasimpan di buku ko. Elok disimak jo ati nan tanang.";
     const timer = window.setTimeout(() => {
       companion.greetPage("cover", 1, coverText, { isRevisit: false });
     }, 320);
@@ -510,7 +510,7 @@ export default function InteractiveBookReader({
                         } else {
                           companion.emitGesture?.("wave");
                           companion.speech.speakText(
-                            "Warisan adat, tutur, jo budi Minangkabau tersimpan di buku ko. Elok disimak dengan hati nan tanang.",
+                            "Pusako adat, tutua, jo budi Minangkabau tasimpan di buku ko. Elok disimak jo ati nan tanang.",
                             {
                               audioKey: "ebook/greet_cover",
                               persona: "angku",
@@ -531,7 +531,7 @@ export default function InteractiveBookReader({
                     </button>
                   </div>
                   <p className="text-xs sm:text-sm leading-relaxed text-[#2A211B]">
-                    &ldquo;Warisan adat, tutur, jo budi Minangkabau tersimpan di buku ko. Elok disimak dengan hati nan tanang.&rdquo;
+                    &ldquo;Pusako adat, tutua, jo budi Minangkabau tasimpan di buku ko. Elok disimak jo ati nan tanang.&rdquo;
                   </p>
                 </div>
               </div>

@@ -94,10 +94,10 @@ async def build_all() -> None:
 
     # 2b. Revisit greetings (matched verbatim to useCompanionController.js)
     revisit_clips = {
-        "revisit_cover": "Halaman muko buku ko kembali dibuka. Pegang niat elok sabalum manyimak isinyo.",
-        "revisit_1": "Halaman ko paralu disimak elok-elok, sebab dasar adat indak cukup dibaco sakali.",
-        "revisit_2": "Kembali ka halaman ko rancak, asal dipahami maknanyo bukan cuma dihafal.",
-        "revisit_3": "Di siko ado nilai luhur nan patuik ditimbang ulang dengan pikiran janiah.",
+        "revisit_cover": "Halaman muko buku ko tabukak baliak. Pagang niat elok sabalun manyimak isinyo.",
+        "revisit_1": "Halaman ko paralu disimak elok-elok, sabab dasa adat indak cukuik dibaco sakali.",
+        "revisit_2": "Baliak ka halaman ko elok, asa dipahami maknanyo bukan cuma dihafal.",
+        "revisit_3": "Di siko ado nilai luhua nan patuik ditimbang ulang jo pikia janiah.",
     }
     for key, text in revisit_clips.items():
         fname = f"{key}.mp3"

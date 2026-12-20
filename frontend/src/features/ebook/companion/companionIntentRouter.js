@@ -224,11 +224,11 @@ const JOKES_MINANG = [
 ];
 
 export function buildHoverPrompt(kind, title, personalize = (t) => t) {
-  const cleanTitle = String(title || "bagian iko").trim();
+  const cleanTitle = String(title || "bagian ko").trim();
   switch (kind) {
     case "map_pin":
       return personalize(
-        `Wilayah "${cleanTitle}" manyimpan sejarah jo karakter adat tersendiri.`
+        `Nagari "${cleanTitle}" manyimpan sajarah jo corak adat surang.`
       );
     case "hotspot":
       return personalize(
@@ -236,32 +236,32 @@ export function buildHoverPrompt(kind, title, personalize = (t) => t) {
       );
     case "text_block":
       return personalize(
-        `Perhatikan makna "${cleanTitle}" ko elok-elok, Nak.`
+        `Simak makno "${cleanTitle}" ko elok-elok, Nak.`
       );
     case "word":
     case "glossary":
       return personalize(
-        `Istilah "${cleanTitle}" punyo makna adat nan patuik dipahami.`
+        `Istilah "${cleanTitle}" punyo makno adat nan patuik dipahami.`
       );
     case "image":
       return personalize(
-        `Ilustrasi "${cleanTitle}" ko marakam nilai budi urang Minang.`
+        `Gamba "${cleanTitle}" ko marakam nilai budi urang Minang.`
       );
     case "pepatah":
       return personalize(
-        `Pepatah "${cleanTitle}" ko jadi pegangan hidup urang Minangkabau.`
+        `Pepatah "${cleanTitle}" ko jadi pagangan iduik urang Minangkabau.`
       );
     case "music":
       return personalize(
-        `Unsur seni "${cleanTitle}" ko lahir dari tradisi kebersamaan surau.`
+        `Sani "${cleanTitle}" ko lahia dari tradisi kabasamaan surau.`
       );
     case "chapter_card":
       return personalize(
-        `Bab "${cleanTitle}" ko mambahas pokok ajaran adat jo budi pekerti.`
+        `Bab "${cleanTitle}" ko mambahas pokok ajaran adat jo budi.`
       );
     default:
       return personalize(
-        `Bagian "${cleanTitle}" ko berkaitan jo nilai adat di halaman ko.`
+        `Bagian "${cleanTitle}" ko bakaikan jo nilai adat di halaman ko.`
       );
   }
 }
@@ -341,7 +341,7 @@ export function resolveCharacterAction({ input, context = {} }) {
       avatarState: "confused",
       gesture: "nod",
       reply: p(
-        "Maksud Nak alun jaleh. Sampaikan pertanyaan dengan tenang jo kalimat nan rapi supayo Angku dapek manjawek tepat."
+        "Maksud Nak alun jaleh. Sampaikan tanyo jo tanang jo kalimaik nan rapi supayo Angku dapek manjawek tapek."
       ),
       quickActions,
       needsCloud: false,
@@ -376,7 +376,7 @@ export function resolveCharacterAction({ input, context = {} }) {
       avatarState: "speaking",
       gesture: "nod",
       reply: p(
-        "Kamus adat Minangkabau lah dibuka. Pahami makna tiap kato, bukan sekadar dihafal."
+        "Kamus adat Minangkabau lah tabukak. Pahami makno tiok kato, bukan sekadar dihafal."
       ),
       quickActions,
       needsCloud: false,
@@ -434,7 +434,7 @@ export function resolveCharacterAction({ input, context = {} }) {
       avatarState: "idle",
       gesture: "wave",
       reply: p(
-        "Waalaikumsalam, Nak. Sampaikan apo nan nio dipahamai tantang adat atau isi halaman ko."
+        "Waalaikumsalam, Nak. Sampaikan apo nan nio dipahami tantang adat atau isi halaman ko."
       ),
       quickActions,
       needsCloud: false,
@@ -470,7 +470,7 @@ export function resolveCharacterAction({ input, context = {} }) {
       avatarState: "angry",
       gesture: "shake",
       reply: p(
-        `Jago lidah, Nak. Kato "${hit}" indak patuik diucapkan. Urang Minang manjago raso jo pareso—pakai "ambo" untuak diri jo sapaan hormat kapado nan tuo.`
+        `Jago lidah, Nak. Kato "${hit}" indak patuik diucap. Urang Minang manjago raso jo pareso—pakai "ambo" untuak diri jo sapaan hormat kapado nan tuo.`
       ),
       quickActions: [
         { label: "Latihan Tutur (Bab 2)", action: "NAVIGATE", target: "bab_2", subPage: 2 },
@@ -501,7 +501,7 @@ export function resolveCharacterAction({ input, context = {} }) {
       avatarState: "confused",
       gesture: "nod",
       reply: p(
-        "Indak baa kok alun jaleh, Nak. Tanyokan ciek-ciek bagian mano nan alun dipahami—sejarah nagari, Kato Nan Ampek, atau Sumbang Duo Baleh."
+        "Indak baa kok alun jaleh, Nak. Tanyokan ciek-ciek bagian mano nan alun mangarati—sajarah nagari, Kato Nan Ampek, atau Sumbang Duo Baleh."
       ),
       quickActions,
       needsCloud: false,

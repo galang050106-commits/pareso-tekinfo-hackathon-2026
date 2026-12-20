@@ -20,8 +20,9 @@ PERSONA_PROFILES: dict[str, dict[str, str]] = {
         "pitch": "-10Hz",
         "gemini_voice": "Charon",
         "gemini_style": (
-            "Bacakan dengan suara laki-laki tua Minangkabau bernada rendah, berat, dan dalam, "
-            "tempo bicara agak pelan dan tenang dengan jeda wibawa, tegas namun lembut seperti niniak mamak di surau"
+            "Bacokan jo logat Minangkabau Padang nan asli (vokal 'o' lamah di akhia kato, "
+            "bunyi 'ia'/'ua' alami, indak logat Jakarta/TV). Suaro niniak mamak gaek Minangkabau "
+            "nan randah, barek, dalam, tanang, agak lambek, tegas tapi lambuik"
         ),
     },
     "story": {
@@ -30,7 +31,7 @@ PERSONA_PROFILES: dict[str, dict[str, str]] = {
         "pitch": "+0Hz",
         "gemini_voice": "Kore",
         "gemini_style": (
-            "Bacakan dengan suara pendongeng Minangkabau yang tenang, agak pelan, jelas, hangat, dan santun"
+            "Bacokan jo logat Minangkabau Padang nan alami, tanang, agak lambek, jaleh, jo santun"
         ),
     },
     "celebrate": {
@@ -39,8 +40,8 @@ PERSONA_PROFILES: dict[str, dict[str, str]] = {
         "pitch": "-6Hz",
         "gemini_voice": "Charon",
         "gemini_style": (
-            "Bacakan dengan suara laki-laki tua Minangkabau bernada rendah, berat, tenang, "
-            "agak pelan, dan memberi apresiasi secukupnya"
+            "Bacokan jo logat Minangkabau Padang nan asli, suaro niniak mamak gaek nan randah, "
+            "barek, tanang, agak lambek, maagiah apresiasi sakadae"
         ),
     },
 }

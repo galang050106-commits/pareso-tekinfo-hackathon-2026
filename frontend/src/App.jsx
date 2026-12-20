@@ -3,7 +3,6 @@ import {
   BookOpen,
   ChevronDown,
   CircleHelp,
-  Monitor,
   RotateCcw,
   ShieldCheck,
   Sparkles,
@@ -21,7 +20,7 @@ import "./dashboard.css";
 
 function App() {
   const [region, setRegion] = useState("padang");
-  const [phase, setPhase] = useState("fase_a");
+  const [phase, setPhase] = useState("fase_b");
   const [offlineMode, setOfflineMode] = useState(false);
   const [activeMode, setActiveMode] = useState("ebook");
   const [xrayOpen, setXrayOpen] = useState(false);
@@ -118,7 +117,23 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <>
+      {activeMode === "ebook" ? (
+        <InteractiveBookReader
+          region={region}
+          onRegionChange={setRegion}
+          phase={phase}
+          onPhaseChange={setPhase}
+          offlineMode={offlineMode}
+          health={health}
+          latestEvaluation={latestEvaluation}
+          onEvaluationResult={handleEvaluationResult}
+          onOpenProjector={() => setActiveMode("guru")}
+          onOpenXray={() => setXrayOpen(true)}
+          onOpenBenchmark={() => setBenchmarkOpen(true)}
+        />
+      ) : (
+        <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#main" aria-label="PARESO beranda">
           <span className="brand-mark" aria-hidden="true">
@@ -189,13 +204,13 @@ function App() {
           <div className="sidebar-label">RUANG BELAJAR</div>
           <button
             type="button"
-            className={`nav-item ${activeMode === "guru" ? "is-active" : ""}`}
-            onClick={() => setActiveMode("guru")}
+            className="nav-item"
+            onClick={() => setActiveMode("ebook")}
           >
-            <Monitor size={18} />
+            <BookOpen size={18} />
             <span>
-              <strong>Mode Guru</strong>
-              <small>Ruang proyektor</small>
+              <strong>E-Book AI</strong>
+              <small>Kembali ke mode buku</small>
             </span>
           </button>
           <button
@@ -203,7 +218,7 @@ function App() {
             className={`nav-item ${activeMode === "ebook" ? "is-active" : ""}`}
             onClick={() => setActiveMode("ebook")}
           >
-            <BookOpen size={18} />
+            <Sparkles size={18} />
             <span>
               <strong>E-Book AI Siswa</strong>
               <small>Buku &amp; Angku 2.5D</small>
@@ -282,6 +297,8 @@ function App() {
           </footer>
         </main>
       </div>
+      </div>
+      )}
 
       <XRayInspectorPanel
         isOpen={xrayOpen}
@@ -299,7 +316,7 @@ function App() {
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }
 

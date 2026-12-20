@@ -237,7 +237,7 @@ class ParesoAIEngine:
         try:
             from google import genai  # type: ignore
 
-            client = genai.Client(api_key=api_key, http_options={"timeout": 4000})
+            client = genai.Client(api_key=api_key, http_options={"timeout": 15000})
             rag_context = "\n".join(f"- {s['citation']}: {s['summary']}" for s in rag_sources)
             regional_info = self.normalizer_cfg.get("regional_dialect_variants", {}).get(region, {})
             regional_label = regional_info.get("label", region)
@@ -250,7 +250,8 @@ class ParesoAIEngine:
                 "Berikan 2 kalimat umpan balik pedagogis yang hangat dalam campuran Indonesia-Minang santun "
                 "dan 1 contoh kalimat perbaikan yang sesuai rujukan RAG di atas."
             )
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+            model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+            resp = client.models.generate_content(model=model_name, contents=prompt)
             text = (resp.text or "").strip()
             return text or None
         except Exception:

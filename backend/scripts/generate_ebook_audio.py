@@ -173,17 +173,17 @@ async def build_all() -> None:
         (
             "story_slide_1",
             "Siti dan Budi berpamitan mencium tangan Amak dan Apak sebelum ke sekolah. Saat melewati Mamak di surambi, keduanya membungkuk sambil berkata 'Tumpang lalu, Mak.'",
-            "story",
+            "angku",
         ),
         (
             "story_slide_2",
             "Di kelas, semua siswa menerapkan Sumbang Duduak dan Adab Batanyo: mengacungkan tangan dulu sebelum bertanya agar suasana belajar tertib dan nyaman.",
-            "story",
+            "angku",
         ),
         (
             "story_slide_3",
             "Saat istirahat, Budi mengajak teman sebaya bermain tanpa mengejek dan membantu adik kelas yang terjatuh dengan Kato Manurun yang lembut.",
-            "story",
+            "angku",
         ),
         (
             "ranji_win",

@@ -18,50 +18,50 @@ export default function SevenStepStepper({
   return (
     <nav
       aria-label="Pola 7 Langkah Sesi Belajar"
-      className="rounded-2xl border border-[#e6dfd2] bg-[#fffdf8] px-3 py-3 sm:px-5"
+      className="rounded-2xl border border-[#e6e1d7] bg-[#fffefa] px-3 py-3 shadow-sm sm:px-5"
     >
-      <div className="flex items-center justify-between gap-1.5 overflow-x-auto pb-1">
+      <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1">
         {STEPS.map((step, index) => {
           const isCurrent = step.id === currentStep;
           const isDone = step.id < currentStep || step.id < maxVisitedStep;
           const isReachable = step.id <= Math.max(maxVisitedStep, currentStep);
 
           return (
-            <div key={step.id} className="flex flex-1 items-center min-w-[76px]">
+            <div key={step.id} className="flex flex-1 items-center min-w-[78px]">
               <button
                 type="button"
                 onClick={() => isReachable && onSelectStep?.(step.id)}
                 disabled={!isReachable}
-                className={`group flex w-full flex-col items-center gap-1.5 rounded-xl px-2 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c1c] ${
+                className={`group flex w-full flex-col items-center gap-1 rounded-xl px-1.5 py-1.5 transition ${
                   isCurrent
-                    ? "bg-[#fbf1ef]"
+                    ? "bg-[#fbf3f2]"
                     : isReachable
-                      ? "cursor-pointer hover:bg-[#f7f3ea]"
-                      : "cursor-not-allowed opacity-50"
+                      ? "hover:bg-[#f7f5f0]"
+                      : "opacity-55"
                 }`}
               >
                 <span
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition ${
                     isCurrent
-                      ? "bg-[#7a1c1c] text-white ring-4 ring-[#c59b27]/35"
+                      ? "bg-[#7a1c1c] text-white ring-4 ring-[#c59b27]/30"
                       : isDone
                         ? "bg-[#1d7b51] text-white"
-                        : "border border-[#d6cfc4] bg-[#f7f3ea] text-[#5e5750]"
+                        : "border border-[#d6cfc4] bg-[#f7f5f0] text-[#716b65]"
                   }`}
                 >
                   {isDone && !isCurrent ? (
-                    <Check size={16} aria-hidden="true" />
+                    <Check size={15} aria-hidden="true" />
                   ) : (
                     step.id
                   )}
                 </span>
                 <span
-                  className={`whitespace-nowrap text-xs font-bold ${
+                  className={`whitespace-nowrap text-[11px] font-semibold ${
                     isCurrent
                       ? "text-[#7a1c1c]"
                       : isDone
                         ? "text-[#1d7b51]"
-                        : "text-[#5e5750]"
+                        : "text-[#716b65]"
                   }`}
                 >
                   {step.short}

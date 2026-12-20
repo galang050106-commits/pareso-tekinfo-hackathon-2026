@@ -1,252 +1,384 @@
-/**
- * Data Peta Dinamis 4 Daerah Minangkabau + Tabel Hidup Kato Nan Ampek + Daftar Gambar/Tabel.
- * Menjadi pelengkap interaktif untuk Bab 1–4 E-Book PKBAM PARESO.
- */
+// Terverifikasi dari dokumen PDF Asal-Usul Minangkabau, Buku PKBAM SD Revisi 2023 (buku_pkbam_interaktif.json),
+// serta 07_BLUEPRINT_EBOOK_AI_PARESO.md (4 Daerah: Padang, Pariaman, Bukittinggi, Payakumbuh).
 
-export const MINANG_MAP_REGIONS = [
+export const EBOOK_REGIONS_4 = [
   {
     id: "padang",
     nama: "Kota Padang",
-    julukan: "Kota Bingkuang & Pesisir Rantau",
-    koordinat: { x: 24, y: 66 },
-    warna: "#7A1C1C",
+    julukan: "Kota Bingkuang & Pintu Gerbang Rantau Pesisir",
+    koordinat_peta: { x: 26, y: 74 },
+    tema_warna: "#14453D",
     sejarah:
-      "Kota Padang berkembang sebagai pelabuhan niaga penting di wilayah Rantau Barat Minangkabau sejak abad ke-16 hingga menjadi ibu kota Sumatera Barat.",
+      "Kota Padang berkembang sebagai bandar niaga utama di kawasan Rantau di Mudiak (pesisir barat Minangkabau). Masyarakat pesisir memadukan tradisi adat Minangkabau dengan keterbukaan pelabuhan sejak masa kesultanan hingga era modern.",
     budaya:
-      "Budaya pesisir yang terbuka, ramah, dan menjunjung musyawarah serta sopan santun bertutur di sekolah dan keluarga.",
+      "Budaya masyarakat Padang akrab dengan kebersamaan pantai, musyawarah nagari perkotaan, dan tata krama tutur yang lembut namun lugas.",
     tradisi:
-      "Serak Gulo (tradisi syukur warga pesisir) dan tradisi makan bajamba saat menyambut tamu atau acara nagari.",
-    adat: "Adat Basandi Syarak, Syarak Basandi Kitabullah (ABS-SBK) yang menjaga etika pergaulan di kota pelabuhan.",
-    senjata: "Karih (keris Minang) yang dipakai penghulu dalam pakaian adat sebagai lambang kehormatan, bukan untuk melukai.",
-    makanan_oleh_oleh: ["Randang Daging", "Balado Ikan", "Keripik Balado", "Es Tebak"],
+      "Serak Gulo dan tradisi Makan Bajamba saat perayaan besar keagamaan serta alek nagari.",
+    adat:
+      "Menjunjung tinggi Perwali Padang No. 6 Tahun 2024 tentang Mulok Keminangkabauan serta sopan santun Kato Mandaki kepada guru dan orang tua.",
+    senjata: "Karih (Keris Pusaka Minang) dan Ruduih",
+    makanan_oleh_oleh: ["Randang Padang", "Sate Padang", "Karupuak Balado", "Lamang Tapai"],
     lagu: {
-      judul: "Padang Kota Tercinta",
-      lirik_singkat: "Pantai Air Manis ombak berdebur, ramah masyarakatnya menjaga tutur.",
+      judul: "Dayuang Palinggam",
+      lirik_singkat: "Dayuang sampan ka pulau, hati sanang basamo kawan di tapian laut...",
     },
     bangunan_ikonik: {
-      nama: "Jembatan Siti Nurbaya & Museum Adityawarman",
+      nama: "Museum Adityawarman & Jembatan Siti Nurbaya",
       deskripsi:
-        "Museum Adityawarman berbentuk Rumah Gadang megah yang menyimpan sejarah dan benda adat Minangkabau.",
+        "Museum Adityawarman berbentuk Rumah Gadang Baganjong menyimpan benda sejarah Minangkabau dan Mentawai di jantung Kota Padang.",
     },
     storytelling_angku:
-      "Salamaik datang di Kota Padang, Nak! Dari Pantai Air Manis sampai Museum Adityawarman nan bagonjong megah, urang Padang terkenal ramah manyapo tamu jo kato santun.",
+      "Dari pesisir pantai barat Padang ko, kito caliak baa urang Minang manjago sopan santun jo keterbukaan di kota palabuahan.",
     mini_quiz: {
-      pertanyaan: "Apa nama museum berbentuk Rumah Gadang megah di Kota Padang?",
-      pilihan: ["Museum Adityawarman", "Jam Gadang", "Istano Basa"],
+      pertanyaan:
+        "Museum di Kota Padang yang bangunannya berbentuk Rumah Gadang Baganjong adalah?",
+      pilihan: ["Museum Adityawarman", "Jam Gadang", "Istano Basa Pagaruyung"],
       jawaban_benar: "Museum Adityawarman",
       penjelasan_angku:
-        "Rancak bana! Museum Adityawarman menyimpan banyak peninggalan sejarah dan adat Minangkabau.",
+        "Rancak bana! Museum Adityawarman menjadi pusat pelestarian sejarah Minangkabau di Kota Padang.",
     },
   },
   {
     id: "pariaman",
-    nama: "Pariaman",
-    julukan: "Kota Tabuik & Rantau Pasisia",
-    koordinat: { x: 20, y: 40 },
-    warna: "#B45309",
+    nama: "Pariaman & Padang Pariaman",
+    julukan: "Kota Tabuik & Rantau Pesisir Barat",
+    koordinat_peta: { x: 20, y: 54 },
+    tema_warna: "#8B2621",
     sejarah:
-      "Pariaman merupakan gerbang perdagangan maritim kuno di pesisir barat Sumatera yang mempertemukan pedagang Minang dari darat dan pelaut Nusantara.",
+      "Dalam catatan Tambo dan Hikayat Raja-raja Pasai, kawasan pesisir Periaman (Pariaman) merupakan gerbang maritim penting di barat Minangkabau dan dikenal erat dalam perjalanan budaya pesisir Sumatera Barat.",
     budaya:
-      "Masyarakat pesisir yang gemar bergotong royong membuat kerajinan kayu serta menjaga tradisi kesenian maritim.",
+      "Masyarakat Pariaman kuat memegang tradisi surau, gotong royong nelayan, serta kesenian gandang tasa yang semarak.",
     tradisi:
-      "Hoyak Tabuik — perayaan budaya tahunan masyarakat Pariaman yang menampilkan kerja sama seluruh warga mengarak menara hias penuh warna.",
-    adat: "Tradisi Bajapuik dalam adat pernikahan serta penghormatan tinggi kepada ninik mamak dan ulama.",
-    senjata: "Sumpitan & Ruduih, pusaka tradisional pesisir yang kini menjadi koleksi budaya dan pertunjukan silat.",
-    makanan_oleh_oleh: ["Sala Lauak", "Gulai Kepala Ikan", "Nasi Sek"],
+      "Hoyak Tabuik — perhelatan budaya tahunan setiap 1–10 Muharram yang ditutup dengan pelarungan Tabuik ke laut sambil diiringi tabuhan Gandang Tasa.",
+    adat:
+      "Kuatnya rasa basamo di kampuang jo rantau serta tradisi basapa dan pengajian surau di Ulakan.",
+    senjata: "Piarik dan Tombak Pesisir",
+    makanan_oleh_oleh: ["Sala Lauak", "Nasi Sek (Seratus)", "Gulai Kapalo Ikan", "Kipang Kacang"],
     lagu: {
-      judul: "Tak Tontong",
-      lirik_singkat: "Gandang tasa bertalu riang, anak nagari kompak bergotong royong.",
+      judul: "Oi Kampuang Pariaman / Gandang Tasa",
+      lirik_singkat: "Riak galombang di pantai Pariaman, tabuh gandang basahut-sahutan...",
     },
     bangunan_ikonik: {
       nama: "Pantai Gandoriah & Tugu Tabuik",
       deskripsi:
-        "Kawasan tepi pantai tempat masyarakat dan anak-anak berkumpul menyaksikan festival budaya Hoyak Tabuik.",
+        "Pantai bersejarah tempat puncak tradisi budaya Hoyak Tabuik dengan panorama gugusan pulau kecil yang indah.",
     },
     storytelling_angku:
-      "Wah, kito sampai di Pariaman, Nak! Di tepi Pantai Gandoriah ado tradisi Hoyak Tabuik jo makanan gurih banamo Sala Lauak. Hebatnyo, warga bikin Tabuik basamo-samo penuh gotong royong!",
+      "Iko Kota Pariaman, Nak! Di tapian lauik ko terkenal tradisi Hoyak Tabuik jo tabuhan Gandang Tasa sarato makanan khas Sala Lauak nan renyah.",
     mini_quiz: {
-      pertanyaan: "Apa nama jajanan gorengan ikan yang paling terkenal dari Pariaman?",
-      pilihan: ["Sala Lauak", "Nasi Kapau", "Bika Ambon"],
-      jawaban_benar: "Sala Lauak",
+      pertanyaan: "Tradisi budaya tahunan terkenal yang diiringi tabuhan Gandang Tasa di Pariaman adalah?",
+      pilihan: ["Hoyak Tabuik", "Pacu Jawi", "Tari Piring Lampu"],
+      jawaban_benar: "Hoyak Tabuik",
       penjelasan_angku:
-        "Batua, Nak! Sala Lauak berbentuk bulat keemasan dan dibuat dari tepung beras serta ikan yang gurih.",
+        "Batua! Hoyak Tabuik adolah warisan budaya pesisir Pariaman nan manunjuakan kekompakan warga.",
     },
   },
   {
     id: "bukittinggi",
-    nama: "Bukittinggi",
-    julukan: "Kota Jam Gadang & Luhak Agam",
-    koordinat: { x: 48, y: 34 },
-    warna: "#7A1C1C",
+    nama: "Kota Bukittinggi",
+    julukan: "Kota Jam Gadang & Kota Perjuangan (Darek Luhak Agam)",
+    koordinat_peta: { x: 47, y: 38 },
+    tema_warna: "#C48F28",
     sejarah:
-      "Berada di jantung Luhak Agam yang sejuk di dataran tinggi Darek. Kota ini pernah menjadi ibu kota sementara Indonesia (PDRI) dan tempat lahir tokoh bangsa seperti Bung Hatta.",
+      "Terletak di dataran tinggi Darek (Luhak Agam), Bukittinggi pernah menjadi pusat pemerintahan darurat Republik Indonesia (PDRI 1948) dan kota kelahiran tokoh proklamator Bung Hatta.",
     budaya:
-      "Kehidupan intelektual, kesenian randai, silat, serta tata krama berbicara halus sesuai buku PKBAM SD Bukittinggi.",
+      "Masyarakatnya menghormati adat salingka nagari di Luhak Agam, ramah menyambut tamu, dan cermat berdagang di Pasar Ateh.",
     tradisi:
-      "Makan Bajamba bersama di balai adat serta pertunjukan Tambua Tansa menyambut hari besar.",
-    adat: "Luhak Agam terkenal dengan semboyan 'Alam Takambang Jadi Guru' dan kehalusan tutur Kato Mandaki serta Kato Malereng.",
-    senjata: "Kurambik (kerambit), senjata beladiri silek Minang berukuran kecil yang hanya dipakai untuk mempertahankan diri.",
-    makanan_oleh_oleh: ["Nasi Kapau", "Karupuak Sanjai", "Bika Talago"],
+      "Tari Silek Agam, musik Saluang jo Bansi, serta Makan Bajamba di Kurai Limo Jorong.",
+    adat:
+      "Menerapkan pendidikan karakter PKBAM (Pendidikan Karakter Budaya Alam Minangkabau) di sekolah dasar dengan prinsip Kato Nan Ampek.",
+    senjata: "Kurambik (Kerambit) dan Sewah Minang",
+    makanan_oleh_oleh: ["Nasi Kapau", "Karupuak Sanjai Balado", "Bika Talago", "Karak Kaliang"],
     lagu: {
-      judul: "Kampuang Nan Jauah di Mato",
-      lirik_singkat: "Kampuang nan jauh di mato, gunuang sansai bakuliliang (Gunung Merapi & Singgalang).",
+      judul: "Kampuang Nan Jauah Di Mato",
+      lirik_singkat:
+        "Kampuang nan jauh di mato, gunuang sansai bakuliliang, nan suko bagotong-royong...",
     },
     bangunan_ikonik: {
       nama: "Jam Gadang & Ngarai Sianok",
       deskripsi:
-        "Menara jam bersejarah setinggi 26 meter dengan atap gonjong Rumah Gadang di pusat kota yang menghadap lembah hijau Ngarai Sianok.",
+        "Menara jam bersejarah dibangun tahun 1926 beratap gonjong yang menghadap gagahnya Gunung Singgalang dan Marapi.",
     },
     storytelling_angku:
-      "Salamaik datang di Kota Wisata Bukittinggi, Nak! Liat menara Jam Gadang nan beratap gonjong itu—di kota sejuk ko jugo lahir buku PKBAM SD yang sedang awak baco hari ko!",
+      "Bukittinggi di dataran tinggi sajuak ko manyimpan jejak sejarah Jam Gadang, jasa Bung Hatta, jo keindahan Ngarai Sianok.",
     mini_quiz: {
-      pertanyaan: "Berbentuk apakah atap puncak menara Jam Gadang di Bukittinggi?",
-      pilihan: ["Gonjong Rumah Gadang", "Kubah Bawang", "Limas Jawa"],
-      jawaban_benar: "Gonjong Rumah Gadang",
+      pertanyaan:
+        "Apa nama menara jam bersejarah beratap gonjong di tengah Kota Bukittinggi?",
+      pilihan: ["Jam Gadang", "Tugu Pahlawan", "Menara Siger"],
+      jawaban_benar: "Jam Gadang",
       penjelasan_angku:
-        "Elok bana! Atap gonjong Rumah Gadang melambangkan kebanggaan budaya Minangkabau.",
+        "Hebat! Jam Gadang dibangun tahun 1926 dan beratap gonjong sebagai identitas adat Minangkabau.",
     },
   },
   {
     id: "payakumbuh",
-    nama: "Payakumbuh",
-    julukan: "Luhak Limo Puluah Koto & Lembah Harau",
-    koordinat: { x: 74, y: 38 },
-    warna: "#1D7B51",
+    nama: "Payakumbuh & Lima Puluh Kota",
+    julukan: "Luhak Nan Bungsu & Kota Randang",
+    koordinat_peta: { x: 69, y: 31 },
+    tema_warna: "#1D7B51",
     sejarah:
-      "Wilayah timur dari Luhak Nan Tigo (Luhak Limo Puluah Koto) yang menyimpan peninggalan batu megalitik kuno di Nagari Mahat sekaligus sentra ekonomi pertanian Minangkabau.",
+      "Kawasan Lima Puluh Kota dan Payakumbuh adalah Luhak Nan Bungsu dalam Tambo. Bukti arkeologis di Nagari Mahat (Suliki Gunung Mas) menemukan peninggalan megalitikum menhir berusia ribuan tahun di sepanjang aliran sungai menuju pesisir timur.",
     budaya:
-      "Masyarakatnya rukun, lembut tutur bahasanya, tekun bertani dan memasak kuliner tradisional Minang.",
+      "Terkenal dalam pepatah Tambo 'Buminya sejuk, airnya jernih, ikannya jinak' yang mencerminkan kerukunan, ketenangan, dan kegemaran bergotong royong.",
     tradisi:
-      "Pacu Itiak (lomba itik terbang tradisional yang unik) dan Alek Nagari memanen hasil bumi bersama.",
-    adat: "Luhak Limo Puluah Koto dikenal dengan pepatah ketenangan, kekompakan kaum, dan keramahan menerima tamu.",
-    senjata: "Piarit & Tuai (alat tradisi adat dan pertanian), serta pusaka keris penghulu.",
-    makanan_oleh_oleh: ["Batiah", "Galamai", "Randang Tumbuk / Telur"],
+      "Pacu Itiak (lomba itik terbang khas Payakumbuh), tradisi batagak pangulu, dan mengolah aneka randang kampung.",
+    adat:
+      "Menjaga musyawarah mufakat ('Bulek aia dek pambuluah, bulek kato dek mufakaik') dan penghormatan pada jejak sejarah nenek moyang di Mahat.",
+    senjata: "Ladiang dan Keris Nagari",
+    makanan_oleh_oleh: ["Randang Telur", "Galamai", "Batiah", "Martabak Kubang"],
     lagu: {
-      judul: "Barek Samo Dipikua",
-      lirik_singkat: "Lembah Harau tebing menjulang, warga bersatu menjaga alam.",
+      judul: "Bareh Solok & Kelok Sembilan",
+      lirik_singkat: "Lembah Harau tabiangnyo tinggi, aia tajun janiah mananangkan hati...",
     },
     bangunan_ikonik: {
-      nama: "Lembah Harau & Jembatan Kelok Sembilan",
+      nama: "Lembah Harau & Jembatan Layang Kelok Sembilan",
       deskripsi:
-        "Tebing batu granit raksasa yang asri di Lembah Harau serta jembatan layang indah Kelok Sembilan di perbatasan Luhak Limo Puluah.",
+        "Lembah diapit tebing batu raksasa yang asri dan situs cagar budaya Menhir Mahat dari masa prasejarah.",
     },
     storytelling_angku:
-      "Ayo jalan-jalan ka Payakumbuh jo Luhak Limo Puluah Koto, Nak! Di siko ado tebing tinggi Lembah Harau, jembatan Kelok Sambilan, jo jajanan manis banamo Galamai.",
+      "Iko Payakumbuh jo Lima Puluh Kota, Nak! Di Nagari Mahat ado batu menhir kuno bukti niniak muyang kito lahia di Luhak Nan Bungsu nan janiah aianyo.",
     mini_quiz: {
-      pertanyaan: "Tradisi lomba hewan unik yang hanya ada di Payakumbuh dan Lima Puluh Kota adalah...",
-      pilihan: ["Pacu Itiak", "Hoyak Tabuik", "Lomba Perahu Naga"],
+      pertanyaan:
+        "Permainan tradisi unik khas Payakumbuh yang terkenal dan penuh keceriaan adalah?",
+      pilihan: ["Pacu Itiak", "Karapan Sapi", "Lompat Batu"],
       jawaban_benar: "Pacu Itiak",
       penjelasan_angku:
-        "Batua bana! Pacu Itiak adalah tradisi unik anak nagari melatih itik terbang menuju garis finis.",
+        "Batua bana! Pacu Itiak adolah tradisi unik Payakumbuh nan maajak warga bakumpua jo basorak rami!",
     },
   },
 ];
 
-export const KATO_LIVE_TABLE = [
+// Ringkasan Sejarah Terkurasi dari PDF 356591093-Asal-Usul-Minangkabau.pdf
+export const ASAL_USUL_TIMELINE = [
   {
-    id: "kato_mandaki",
-    nama: "Kato Mandaki",
-    untuk_siapa: "Orang lebih tua (Amak, Apak, Mamak, Guru, Niniak)",
-    ciri_tutur: "Suara lembut, pakai 'Ambo' & panggilan hormat ('Mak', 'Bu'), tidak memerintah.",
-    contoh_minang: "Tumpang lalu Mak, ambo izin pai mangaji ka surau.",
-    contoh_indonesia: "Permisi Paman, saya izin pergi mengaji ke surau.",
-    audio_key: "kato_mandaki.mp3",
+    id: "kedatangan",
+    era: "2.500–2.000 Tahun Lalu & Megalitikum",
+    judul: "Rute Sungai & Menhir Nagari Mahat",
+    ringkas:
+      "Nenek moyang Melayu Muda berlayar menyusuri Sungai Kampar, Siak, dan Inderagiri hingga menetap di dataran tinggi Darek (Lima Puluh Kota, Agam, Tanah Datar). Peninggalan menhir di Nagari Mahat membuktikan peradaban tua tersebut.",
   },
   {
-    id: "kato_manurun",
-    nama: "Kato Manurun",
-    untuk_siapa: "Adik atau anak yang lebih kecil (Adiak, Kamanakan)",
-    ciri_tutur: "Nada menyayangi, membimbing sabar, tidak membentak atau mengejek.",
-    contoh_minang: "Ndak baa do Diak, hati-hati yo, mari kito lap basamo.",
-    contoh_indonesia: "Tidak apa-apa Dik, hati-hati ya, mari kita bersihkan bersama.",
-    audio_key: "kato_manurun.mp3",
+    id: "luhak_rantau",
+    era: "Luhak Nan Tigo & Rantau Nan Duo",
+    judul: "Wilayah Inti (Darek) dan Daerah Pintu Gerbang (Rantau)",
+    ringkas:
+      "Konfederasi Luhak Nan Tigo terdiri atas Tanah Datar (Luhak Nan Tuo), Agam (Luhak Nan Tangah), dan Lima Puluh Kota (Luhak Nan Bungsu), sedangkan wilayah perluasan perdagangan disebut Rantau di Hilia (timur) dan Rantau di Mudiak (barat: Tiku, Pariaman, Padang, Painan).",
   },
   {
-    id: "kato_mandata",
-    nama: "Kato Mandata",
-    untuk_siapa: "Teman sebaya (Kawan Sabayo, Sanak)",
-    ciri_tutur: "Akrab namun tetap sopan, pakai 'Awak'/'Sanak', hindari kata kasar 'waang'.",
-    contoh_minang: "Sanak, awak baco carito Luhak Nan Tigo basamo-samo yuk!",
-    contoh_indonesia: "Teman, kita baca cerita Luhak Nan Tigo bersama-sama yuk!",
-    audio_key: "kato_mandata.mp3",
-  },
-  {
-    id: "kato_malereng",
-    nama: "Kato Malereng",
-    untuk_siapa: "Orang disegani / hubungan kerabat khusus (Urang Sumando, Bundo Kanduang, Datuak)",
-    ciri_tutur: "Halus berkias, tidak menyinggung, mengajak dengan sopan dan penuh tenggang rasa.",
-    contoh_minang: "Maaf Uda Sumando, kok ado wakatu lapang, elok kito manyusun tampek acara.",
-    contoh_indonesia: "Maaf Uda Sumando, jika ada waktu luang, mari kita menata tempat acara.",
-    audio_key: "kato_malereng.mp3",
+    id: "manang_kabau",
+    era: "Tambo & Prasasti Sejarah",
+    judul: "Asal Nama 'Minangkabau' (682 M – 1405 M)",
+    ringkas:
+      "Menurut Tambo, nama Minangkabau berasal dari ucapan 'Manang Kabau' saat adu kerbau cerdik menghindari peperangan. Catatan sejarah juga menyebut 'Minānga' di Prasasti Kedukan Bukit (682 M), 'Minangkabwa' di Nagarakretagama (1365), dan 'Mi-nang-ge-bu' dalam Tawarikh Ming (1405).",
   },
 ];
 
-export const EBOOK_FIGURES = [
+// Materi Terkurasi dari buku_pkbam_interaktif.json (PKBAM SD Revisi 2023 Kota Bukittinggi)
+export const PKBAM_CHAPTERS = [
   {
-    id: "fig-1",
-    nomor: "Gambar 1.1",
-    judul: "Peta Interaktif 4 Daerah Ranah Minang (Darek & Rantau)",
-    bab: "Bab 1 · Halaman 3",
-    targetStep: { kind: "chapter", chapterId: "bab_1", pageIndex: 2 },
-    deskripsi: "Peta interaktif Padang, Pariaman, Bukittinggi, dan Payakumbuh beserta ikon budaya.",
+    id: "bab_1",
+    nomor: 1,
+    judul: "Asal Usul Minangkabau",
+    subjudul: "Cerita Sejarah, Tambo, & Peta 4 Daerah",
+    sumber: "PDF Asal Usul Minangkabau & Buku PKBAM 2023",
+    ekspresi_awal: "idle",
   },
   {
-    id: "fig-2",
-    nomor: "Gambar 1.2",
-    judul: "Ilustrasi Luhak Nan Tigo & Kisah Damai Manang Kabau",
-    bab: "Bab 1 · Halaman 1–2",
-    targetStep: { kind: "chapter", chapterId: "bab_1", pageIndex: 0 },
-    deskripsi: "Visual perjalanan nenek moyang dari Darek menuju Rantau Nan Duo.",
+    id: "bab_2",
+    nomor: 2,
+    judul: "Adab Diri & Kato Nan Ampek",
+    subjudul: "Adab Batanyo, Bapakaian, Bajalan + Lab AI PARESO",
+    sumber: "PKBAM SD Revisi 2023 (Materi 1, 2, 4) + Kato Nan Ampek",
+    ekspresi_awal: "confused",
+    materi_pkbam: [
+      {
+        kode: "Materi 1",
+        judul: "Adab Batanyo jo Manjawek",
+        teks_minang:
+          "Kok batanyo ka urang tuo atau guru, gunoan suaro nan lambuik jo kato 'Ambo' atau 'Maaf'. Jan batanyo untuak manyingguang parasaan urang lain.",
+        teks_indonesia:
+          "Saat bertanya atau menjawab, gunakan suara yang lembut dan sopan. Hindari pertanyaan yang menyinggung dan jawablah dengan tepat serta jujur.",
+        aturan_inti: [
+          "Bertanya dengan bahasa sopan dan tidak bermaksud menguji orang lain.",
+          "Menghindari pertanyaan yang dapat menyinggung perasaan.",
+          "Menjawab pertanyaan dengan santun, tepat, dan seperlunya.",
+        ],
+        pepatah: {
+          minang: "Nan elok samo dipakai, nan buruak samo dibuang.",
+          makna: "Kebiasaan baik bersama diamalkan, sedangkan kebiasaan buruk ditinggalkan.",
+        },
+        audio_key: "kato_mandaki.mp3",
+      },
+      {
+        kode: "Materi 2",
+        judul: "Adab Bapakaian",
+        teks_minang:
+          "Pakaian manunjuakan budi jo kasopanan anak Minang. Bapakaianlah nan barasiah, rapi, indak ketat, sasuai tampek ka sakolah atau ka surau.",
+        teks_indonesia:
+          "Berpakaian bersih, rapi, tidak ketat, dan menutup aurat menjaga kehormatan diri (selaras Sumbang Pakai) sesuai tempatnya tanpa sifat sombong.",
+        aturan_inti: [
+          "Menutup aurat, bersih, rapi, dan sesuai umur.",
+          "Tidak ketat dan tidak dipakai untuk berbangga/sombong.",
+          "Sesuai tempat (sekolah, surau, maupun di rumah).",
+        ],
+        pepatah: {
+          minang: "Adaik dipakai baru, jikok kain dipakai usang.",
+          makna: "Kain lama-lama usang, tetapi adat sopan santun terus bernilai sepanjang masa.",
+        },
+        audio_key: "surau.mp3",
+      },
+      {
+        kode: "Materi 4",
+        judul: "Adab Bajalan",
+        teks_minang:
+          "Kalau bajalan di sabalah kida jo langkah nan tanang. Kok nio malampaui urang nan labiah tuo, ucapkanlah 'Tumpang lalu, Mak' sambia agak manunduak.",
+        teks_indonesia:
+          "Berjalanlah di sebelah kiri dengan tenang, tidak makan/minum sambil berjalan atau menutupi jalan, dan ucapkan 'Tumpang lalu' bila melewati orang yang lebih tua.",
+        aturan_inti: [
+          "Berjalan di sebelah kiri dengan langkah tenang.",
+          "Ucapkan 'Tumpang lalu' bila melewati orang tua/guru.",
+          "Tidak bercanda berlebihan atau menutupi jalan umum.",
+        ],
+        pepatah: {
+          minang: "Bajalan paliharo kaki, bakato paliharo lidah.",
+          makna: "Hati-hati melangkah di jalan dan menjaga ucapan agar tidak menyakiti.",
+        },
+        audio_key: "tumpang_lalu.mp3",
+      },
+    ],
   },
   {
-    id: "fig-3",
-    nomor: "Gambar 2.1",
-    judul: "7 Ekspresi Pendamping Angku Pareso",
-    bab: "Bab 2 · Lab Tutur AI",
-    targetStep: { kind: "chapter", chapterId: "bab_2", pageIndex: 3 },
-    deskripsi: "Pose menyapa, mendengar, berpikir, berbicara, senang, petunjuk, dan merayakan.",
+    id: "bab_3",
+    nomor: 3,
+    judul: "Sumbang Duo Baleh & Adab Sosial",
+    subjudul: "Adab Kurenah, Bagaua, Video Cerita & Game Kuis",
+    sumber: "PKBAM SD Revisi 2023 (Materi 3 & 5) + Sumbang Duo Baleh",
+    ekspresi_awal: "happy",
+    materi_pkbam: [
+      {
+        kode: "Materi 3",
+        judul: "Adab Kurenah (Perilaku Sehari-hari)",
+        teks_minang:
+          "Kurenah artinyo tingkah laku kito sahari-hari. Anak nan elok laku bapamitan ka urang tuo sabalum sakolah, suko manolong, jo capek minta maaf kok salah.",
+        teks_indonesia:
+          "Anak berbudi baik selalu berpamitan sebelum sekolah, suka berbagi, segera meminta maaf jika salah, serta tidak menyontek atau mengganggu adik.",
+        aturan_inti: [
+          "Berpamitan kepada Amak dan Apak sebelum berangkat sekolah.",
+          "Jujur (tidak menyontek) dan segera meminta maaf bila salah.",
+          "Menghormati yang tua dan menyayangi yang lebih kecil.",
+        ],
+        pepatah: {
+          minang: "Nan tuo dihormati, nan ketek disayangi; Samo gadang baok bakawan.",
+          makna: "Hormati yang tua, sayangi yang kecil, dan berkawan baik dengan sebaya.",
+        },
+        audio_key: "elok_laku.mp3",
+      },
+      {
+        kode: "Materi 5",
+        judul: "Adab Bagaua (Pergaulan Sebaya)",
+        teks_minang:
+          "Dalam bagaua jo kawan, kito musti saling maingekan dalam kabaikan, saling manolong, jo mangecek nan elok tanpa mengejek.",
+        teks_indonesia:
+          "Dalam bergaul, anak menjaga batasan sopan santun pergaulan, memakai Kato Mandata yang lembut kepada teman sebaya, dan saling menolong.",
+        aturan_inti: [
+          "Saling menolong dan mengingatkan dalam kebaikan.",
+          "Menggunakan Kato Mandata yang santun tanpa mengejek.",
+          "Menjaga batasan pergaulan sesuai nilai adat ABS-SBK.",
+        ],
+        pepatah: {
+          minang: "Nan baiak inyolah budi, nan indah inyolah baso.",
+          makna: "Harta yang paling mulia dari seseorang adalah budi pekerti dan tutur kata halus.",
+        },
+        audio_key: "kato_mandata.mp3",
+      },
+    ],
+    cerita_offline_slides: [
+      {
+        judul: "Adegan 1 • Pamit Pagi di Rumah Gadang",
+        naskah:
+          "Siti dan Budi berpamitan mencium tangan Amak dan Apak sebelum ke sekolah. Saat melewati Mamak di surambi, keduanya membungkuk sambil berkata 'Tumpang lalu, Mak.'",
+        nilai: "Adab Bajalan & Kato Mandaki",
+        audio_key: "tumpang_lalu.mp3",
+      },
+      {
+        judul: "Adegan 2 • Duduk Rapi Saat Musyawarah Kelas",
+        naskah:
+          "Di kelas, semua siswa menerapkan Sumbang Duduak dan Adab Batanyo: mengacungkan tangan dulu sebelum bertanya agar suasana belajar tertib dan nyaman.",
+        nilai: "Sumbang Duduak & Adab Batanyo",
+        audio_key: "sumbang_duo_baleh.mp3",
+      },
+      {
+        judul: "Adegan 3 • Mengajak Teman Bermain dengan Jujur",
+        naskah:
+          "Saat istirahat, Budi mengajak teman sebaya bermain tanpa mengejek dan membantu adik kelas yang terjatuh dengan Kato Manurun yang lembut.",
+        nilai: "Adab Bagaua & Kato Manurun",
+        audio_key: "elok_laku.mp3",
+      },
+    ],
   },
   {
-    id: "fig-4",
-    nomor: "Gambar 4.1",
-    judul: "Formasi Duduk Kompak Tari Indang (Dindin Badindin)",
-    bab: "Bab 4 · Halaman 3",
-    targetStep: { kind: "chapter", chapterId: "bab_4", pageIndex: 2 },
-    deskripsi: "Pemutar video edukasi Tari Indang & panduan gerakan kompak tanpa internet.",
+    id: "bab_4",
+    nomor: 4,
+    judul: "Seni Tradisi, Jejak Bintang & Orang Tua",
+    subjudul: "Kampuang Nan Jauah di Mato, Mancik-mancik, Tari Indang & Rapor",
+    sumber: "PKBAM SD Revisi 2023 (Materi 6, 7, 8) + Kartu Obrolan Kampuang",
+    ekspresi_awal: "celebrating",
+    materi_pkbam: [
+      {
+        kode: "Materi 6",
+        judul: "Lagu Kampuang Nan Jauah di Mato",
+        teks_minang:
+          "Lagu ciptaan Oslan Husein ko mancaritokan rindu parantau ka kampuang halaman sarato kawan lamo nan suko bagotong-royong.",
+        teks_indonesia:
+          "Mengajarkan rasa cinta kampung halaman, persaudaraan, dan kerukunan saling membantu saat senang maupun susah.",
+        lirik: [
+          "Kampuang nan jauh di mato, gunuang sansai bakuliliang",
+          "Den takana jo kawan-kawan nan lamo, sangkek den basuliang-suliang",
+          "Panduduaknyo nan elok, nan suko bagotong-royong",
+        ],
+        pepatah: {
+          minang: "Satinggi-tinggi tabang bangau, baliak nyo ka kubangan juo.",
+          makna: "Sejauh-jauhnya pergi merantau, pada akhirnya selalu ingat kampung halaman.",
+        },
+        audio_key: "nagari.mp3",
+      },
+      {
+        kode: "Materi 7",
+        judul: "Permainan Tradisional Mancik-mancik",
+        teks_minang:
+          "Mancik-mancik dimainkan minimal 3 urang. Anak-anak baraja taliti, jujur, sabar menunggu giliran, jo kompak di halaman tanpa gawai.",
+        teks_indonesia:
+          "Satu anak menjadi penjaga sementara teman bersembunyi; saat ditemukan, keduanya berlomba menyentuh patokan sambil berseru 'mancik-mancik' dengan sportif.",
+        aturan_inti: [
+          "Minimal 3 pemain: 1 penjaga dan 2 pemain bersembunyi.",
+          "Berlomba menyentuh patokan sambil menyebut nama + 'mancik-mancik'.",
+          "Melatih kejujuran, kerja sama, dan sportivitas tanpa gawai.",
+        ],
+        pepatah: {
+          minang: "Baraja ka nan manang, mancontoh ka nan sudah.",
+          makna: "Belajar dari keberhasilan dan memperbaiki diri dari pengalaman sebelumnya.",
+        },
+        audio_key: "kato_mandata.mp3",
+      },
+      {
+        kode: "Materi 8",
+        judul: "Tari Indang (Tari Dindin Badindin)",
+        teks_minang:
+          "Tari Indang bamulo dari surau. Kito duduak basamo, menepuk kompak ikuti irama, manyebarkan nilai agamo jo persatuan.",
+        teks_indonesia:
+          "'Indang' berarti rebana kecil. Tari ini dilakukan berkelompok dengan duduk rapi dan gerakan tangan kompak sebagai lambang persatuan ABS-SBK.",
+        aturan_inti: [
+          "Duduk bersila berbaris rapi bersama teman-teman.",
+          "Menepuk tangan dan ketuk lantai serentak mengikuti irama Dindin Badindin.",
+          "Mengayunkan tangan kiri-kanan secara kompak.",
+        ],
+        pepatah: {
+          minang: "Barek samo dipikua, ringan samo dijinjiang.",
+          makna: "Pekerjaan berat menjadi ringan apabila dikerjakan bersama dengan kompak.",
+        },
+        audio_key: "abs_sbk.mp3",
+      },
+    ],
   },
 ];
 
-export const EBOOK_TABLES = [
-  {
-    id: "tbl-1",
-    nomor: "Tabel 1.1",
-    judul: "Matriks Budaya 4 Daerah Terkenal Minangkabau",
-    bab: "Bab 1 · Halaman 3",
-    targetStep: { kind: "chapter", chapterId: "bab_1", pageIndex: 2 },
-    ringkasan: "Perbandingan makanan, bangunan ikonik, senjata, tradisi, dan lagu 4 kota.",
-  },
-  {
-    id: "tbl-2",
-    nomor: "Tabel 2.1",
-    judul: "Tabel Hidup Kato Nan Ampek (4 Tingkatan Adab Tutur)",
-    bab: "Bab 2 · Lab Interaktif",
-    targetStep: { kind: "chapter", chapterId: "bab_2", pageIndex: 3 },
-    ringkasan: "Klik setiap baris untuk mendengar suara Angku Pareso dan contoh kalimatnya.",
-  },
-  {
-    id: "tbl-3",
-    nomor: "Tabel 3.1",
-    judul: "Kamus Mini 30 Istilah Adat & Tutur Minangkabau",
-    bab: "Bab 2 · Kamus Suara",
-    targetStep: { kind: "dictionary" },
-    ringkasan: "30 kosakata Minang–Indonesia lengkap dengan pelafalan dan pemutar suara.",
-  },
-  {
-    id: "tbl-4",
-    nomor: "Tabel 4.1",
-    judul: "Ringkasan Sumbang Duo Baleh & Skor Kuis Anak",
-    bab: "Bab 3 · Game Quiz",
-    targetStep: { kind: "chapter", chapterId: "bab_3", pageIndex: 2 },
-    ringkasan: "12 tata krama adab pergaulan Minangkabau dalam bentuk permainan interaktif.",
-  },
-];

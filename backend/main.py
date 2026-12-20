@@ -11,17 +11,26 @@ from typing import Any
 from dotenv import load_dotenv
 from fastapi import FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from backend.schemas import (
     AnalyticsSummaryRequest,
+    CompanionChatRequest,
     EvaluateRequest,
     HealthResponse,
     KktpPdfRequest,
     ParentCardRequest,
+    TtsRequest,
 )
-from backend.services import curriculum_service, db_service, pdf_service
+from backend.services import (
+    companion_prompt,
+    curriculum_service,
+    db_service,
+    pdf_service,
+    tts_service,
+)
 from models.pareso_engine import ParesoAIEngine
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
@@ -200,3 +209,162 @@ def analytics_summary(req: AnalyticsSummaryRequest) -> dict[str, Any]:
         "jumlah_pelanggaran": violations,
         "persentase_pelanggaran": violation_percentages,
     }
+
+
+@app.post("/api/companion/chat")
+def companion_chat(req: CompanionChatRequest) -> dict[str, Any]:
+    """Hybrid optional Gemini companion endpoint with instant local_fallback signal."""
+    msg = (req.message or "").strip()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if req.offline_mode or not msg or not api_key or api_key.startswith("isi_"):
+        return {
+            "source": "local_fallback",
+            "use_local_router": True,
+            "reply": "",
+            "avatar_state": "idle",
+        }
+
+    try:
+        from google import genai  # type: ignore
+        from google.genai import types  # type: ignore
+
+        client = genai.Client(api_key=api_key, http_options={"timeout": 15000})
+        system_instruction = companion_prompt.build_companion_system_instruction(
+            user_call=req.user_call
+        )
+        user_message = companion_prompt.build_companion_user_message(
+            message=msg,
+            current_chapter=req.current_chapter,
+            current_region=req.current_region,
+            phase=req.phase,
+            user_call=req.user_call,
+        )
+        model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        gen_config = types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=0.52,
+            response_mime_type="application/json",
+            max_output_tokens=320,
+        )
+        resp = client.models.generate_content(
+            model=model_name,
+            contents=user_message,
+            config=gen_config,
+        )
+        raw_out = resp.text or ""
+        # 1-pass automatic Minangkabau purity rewrite if Gemini leaked >=2 Indonesian words
+        leaks = companion_prompt.find_indonesian_leaks(raw_out)
+        if len(leaks) >= 2:
+            try:
+                rewrite_prompt = companion_prompt.build_minang_rewrite_prompt(
+                    raw_out, leaks, user_call=req.user_call
+                )
+                rw_resp = client.models.generate_content(
+                    model=model_name,
+                    contents=rewrite_prompt,
+                    config=gen_config,
+                )
+                if (rw_resp.text or "").strip():
+                    raw_out = rw_resp.text or raw_out
+            except Exception:
+                pass
+        parsed = companion_prompt.parse_companion_response(raw_out)
+        return {
+            "source": "gemini_cloud",
+            "use_local_router": False,
+            "intent": parsed["intent"],
+            "reply": parsed["reply"],
+            "avatar_state": parsed["avatar_state"],
+            "segments": parsed["segments"],
+            "suggestions": parsed["suggestions"],
+        }
+    except Exception:
+        return {
+            "source": "local_fallback",
+            "use_local_router": True,
+            "reply": "",
+            "avatar_state": "idle",
+        }
+
+
+@app.post("/api/tts")
+async def synthesize_tts(req: TtsRequest) -> Response:
+    """Sintesis suara neural (Gemini TTS v1beta / fallback edge-tts) dengan cache lokal permanen."""
+    audio_bytes, media_type, provider, cache_status = await tts_service.synthesize_speech_with_meta(
+        text=req.text,
+        persona=req.persona,
+        offline_mode=req.offline_mode,
+    )
+    if not audio_bytes:
+        return Response(status_code=204)
+    return Response(
+        content=audio_bytes,
+        media_type=media_type,
+        headers={
+            "Cache-Control": "public, max-age=86400",
+            "X-TTS-Provider": provider,
+            "X-TTS-Cache": cache_status,
+        },
+    )
+
+
+@app.get("/api/tts/stream")
+async def stream_tts(
+    text: str = Query(..., min_length=1, max_length=600),
+    persona: str = Query(default="angku"),
+    offline_mode: bool = Query(default=False),
+) -> Response:
+    """Utamakan cache disk (0 token, ~15ms), lalu Gemini TTS (WAV) atau streaming edge-tts (MP3)."""
+    hit = tts_service.get_cached_speech(text=text, persona=persona)
+    if hit:
+        cached_bytes, media_type, provider = hit
+        return Response(
+            content=cached_bytes,
+            media_type=media_type,
+            headers={
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Provider": provider,
+                "X-TTS-Cache": "HIT",
+            },
+        )
+    if offline_mode:
+        return Response(status_code=204)
+    if os.getenv("TTS_PROVIDER", "gemini").strip().lower() == "gemini" and tts_service._has_gemini_tts():
+        audio_bytes, media_type, provider, cache_status = await tts_service.synthesize_speech_with_meta(
+            text=text,
+            persona=persona,
+            offline_mode=offline_mode,
+        )
+        if not audio_bytes:
+            return Response(status_code=204)
+        return Response(
+            content=audio_bytes,
+            media_type=media_type,
+            headers={
+                "Cache-Control": "public, max-age=86400",
+                "X-TTS-Provider": provider,
+                "X-TTS-Cache": cache_status,
+            },
+        )
+    if not tts_service.has_neural_tts():
+        return Response(status_code=204)
+    return StreamingResponse(
+        tts_service.stream_speech_chunks(
+            text=text,
+            persona=persona,
+            offline_mode=offline_mode,
+        ),
+        media_type="audio/mpeg",
+        headers={
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-TTS-Provider": "edge",
+            "X-TTS-Cache": "STREAM",
+        },
+    )
+
+
+@app.get("/api/tts/cache")
+def tts_cache_stats() -> dict[str, Any]:
+    """Ringkasan cache audio lokal dan provider TTS aktif."""
+    return tts_service.get_cache_stats()

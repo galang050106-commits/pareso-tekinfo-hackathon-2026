@@ -1,0 +1,255 @@
+{
+  "chapter_greetings": {
+    "cover": {
+      "avatarState": "idle",
+      "text": "Pusako adat, tutua, jo budi Minangkabau tasimpan di buku ko. Elok disimak jo ati nan tanang.",
+      "quickActions": [
+        { "label": "Buka Daftar Isi", "action": "NAVIGATE", "target": "toc" },
+        { "label": "Langsung ke Peta Sumbar", "action": "NAVIGATE", "target": "bab_1" }
+      ]
+    },
+    "toc": {
+      "avatarState": "idle",
+      "text": "Di siko tasusun ampek bab adat Minangkabau: sajarah nagari, tutua santun, adab bagaua, jo sani tradisi.",
+      "quickActions": [
+        { "label": "Mulai Bab 1 · Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1" },
+        { "label": "Coba Lab AI (Bab 2)", "action": "NAVIGATE", "target": "bab_2" },
+        { "label": "Lihat Daftar Tabel", "action": "NAVIGATE", "target": "tables" }
+      ]
+    },
+    "images": {
+      "avatarState": "speaking",
+      "text": "Kumpulan gamba jo peta dalam buku ko marakam jajak nagari sarato budi urang Minang.",
+      "quickActions": [
+        { "label": "Buka Peta Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
+        { "label": "Lihat Daftar Tabel", "action": "NAVIGATE", "target": "tables" }
+      ]
+    },
+    "tables": {
+      "avatarState": "speaking",
+      "text": "Ringkasan Kato Nan Ampek jo wilayah adat tasusun rapi di siko sabagai pagangan tutua.",
+      "quickActions": [
+        { "label": "Latihan Tutur (Bab 2)", "action": "NAVIGATE", "target": "bab_2" },
+        { "label": "Mainkan Kuis (Bab 3)", "action": "NAVIGATE", "target": "bab_3" }
+      ]
+    },
+    "bab_1:1": {
+      "avatarState": "speaking",
+      "text": "Carito asa usua Minangkabau bamulo dari Tambo, parjalanan niniak muyang, jo kearifan Rumah Gadang.",
+      "quickActions": [
+        { "label": "Buka Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1", "subPage": 2 },
+        { "label": "Main Susun Ranji", "action": "NAVIGATE", "target": "bab_1", "subPage": 3 }
+      ]
+    },
+    "bab_1:2": {
+      "avatarState": "speaking",
+      "text": "Ampek nagari—Padang, Pariaman, Bukittinggi, jo Payakumbuh—mambao corak adat nan babeda.",
+      "quickActions": [
+        { "label": "Jelajahi Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
+        { "label": "Main Susun Ranji", "action": "NAVIGATE", "target": "bab_1", "subPage": 3 }
+      ]
+    },
+    "bab_1:3": {
+      "avatarState": "speaking",
+      "text": "Pohon ranji ko manunjuakkan garih katurunan matrilineal, tampek suku diwarihkan dari amak.",
+      "quickActions": [
+        { "label": "Kembali ke Peta 4 Daerah", "action": "NAVIGATE", "target": "bab_1", "subPage": 2 },
+        { "label": "Lanjut ke Bab 2", "action": "NAVIGATE", "target": "bab_2", "subPage": 1 }
+      ]
+    },
+    "bab_1": {
+      "avatarState": "speaking",
+      "text": "Bab partamo ko mambukak sajarah nagari, asa namo Minangkabau, jo corak wilayah adatnyo.",
+      "quickActions": [
+        { "label": "Jelajahi Bukittinggi", "action": "NAVIGATE_REGION", "regionId": "bukittinggi", "target": "bab_1" },
+        { "label": "Lanjut ke Bab 2", "action": "NAVIGATE", "target": "bab_2" }
+      ]
+    },
+    "bab_2:1": {
+      "avatarState": "speaking",
+      "text": "Kato Nan Ampek maatua tinggi randahnyo tutua, sasuai sia nan sadang diajak mangecek.",
+      "quickActions": [
+        { "label": "Masuk Lab Tutur AI", "action": "NAVIGATE", "target": "bab_2", "subPage": 2 },
+        { "label": "Buka Kamus 30 Istilah", "action": "OPEN_KAMUS" }
+      ]
+    },
+    "bab_2:2": {
+      "avatarState": "speaking",
+      "text": "Ruang ko manimbang apokoh kato nan disampaian lah patuik manuruik raso jo pareso.",
+      "quickActions": [
+        { "label": "Lihat X-Ray AI", "action": "OPEN_XRAY" },
+        { "label": "Lanjut ke Bab 3", "action": "NAVIGATE", "target": "bab_3", "subPage": 1 }
+      ]
+    },
+    "bab_2": {
+      "avatarState": "speaking",
+      "text": "Bab kaduo ko mangkaji adab diri sarato ampek tingkatan tutua Kato Nan Ampek.",
+      "quickActions": [
+        { "label": "Buka Kamus 30 Istilah", "action": "OPEN_KAMUS" },
+        { "label": "Lihat X-Ray AI", "action": "OPEN_XRAY" },
+        { "label": "Lanjut ke Bab 3", "action": "NAVIGATE", "target": "bab_3" }
+      ]
+    },
+    "bab_3:1": {
+      "avatarState": "speaking",
+      "text": "Carito bagamba ko manampakkan baa Sumbang Duo Baleh dijago di rumah, surau, jo sakolah.",
+      "quickActions": [
+        { "label": "Main Kuis Sumbang", "action": "NAVIGATE", "target": "bab_3", "subPage": 2 },
+        { "label": "Lanjut ke Bab 4", "action": "NAVIGATE", "target": "bab_4", "subPage": 1 }
+      ]
+    },
+    "bab_3:2": {
+      "avatarState": "speaking",
+      "text": "Duo baleh ukuaan laku elok jo sumbang diuji di siko sabagai camin budi saban hari.",
+      "quickActions": [
+        { "label": "Kembali ke Cerita Adegan", "action": "NAVIGATE", "target": "bab_3", "subPage": 1 },
+        { "label": "Lanjut ke Bab 4", "action": "NAVIGATE", "target": "bab_4", "subPage": 1 }
+      ]
+    },
+    "bab_3": {
+      "avatarState": "speaking",
+      "text": "Bab katigo ko mamparihatkan bateh sopan santun Sumbang Duo Baleh dalam bagaua.",
+      "quickActions": [
+        { "label": "Lanjut ke Bab 4 (Musik & Rapor)", "action": "NAVIGATE", "target": "bab_4" },
+        { "label": "Kembali ke Daftar Isi", "action": "NAVIGATE", "target": "toc" }
+      ]
+    },
+    "bab_4:1": {
+      "avatarState": "speaking",
+      "text": "Talempong jo Tari Indang lahia dari kabasamaan surau sabagai warihsan sani Minangkabau.",
+      "quickActions": [
+        { "label": "Lihat Jejak Bintang & Rapor", "action": "NAVIGATE", "target": "bab_4", "subPage": 2 }
+      ]
+    },
+    "bab_4:2": {
+      "avatarState": "happy",
+      "text": "Halaman ko manyimpan jajak baraja, lencana budayo, sarato catatan untuak urang tuo di rumah.",
+      "quickActions": [
+        { "label": "Lihat Halaman Penutup", "action": "NAVIGATE", "target": "closing", "subPage": 1 }
+      ]
+    },
+    "bab_4": {
+      "avatarState": "speaking",
+      "text": "Bab kaampek ko manyatukan sani tradisi nagari jo camin pencapaian budi nan lah dipalajari.",
+      "quickActions": [
+        { "label": "Lihat Halaman Penutup", "action": "NAVIGATE", "target": "closing" }
+      ]
+    },
+    "closing": {
+      "avatarState": "happy",
+      "text": "Ilmu adat baru bamakna kok dijago dalam laku jo tutua saban hari, bukan cuma di halaman buku.",
+      "quickActions": [
+        { "label": "Ulangi dari Daftar Isi", "action": "NAVIGATE", "target": "toc" }
+      ]
+    }
+  },
+  "navigation_intents": [
+    {
+      "keywords": ["ranji", "susun ranji", "silsilah", "matrilineal"],
+      "target": "bab_1",
+      "subPage": 3,
+      "label": "Bab 1 · Game Susun Ranji",
+      "reply": "Pohon ranji manunjuakkan garih suku dari pihak amak. Halaman tu lah tabukak, Nak."
+    },
+    {
+      "keywords": ["peta", "luhak", "4 daerah", "daerah"],
+      "target": "bab_1",
+      "subPage": 2,
+      "label": "Bab 1 · Peta 4 Daerah",
+      "reply": "Peta ampek nagari adat Minangkabau lah tampil. Caliak pabedaan budayo tiap nagari, Nak."
+    },
+    {
+      "keywords": ["bab 1", "bab satu", "halaman 1", "asal usul", "tambo", "rumah gadang"],
+      "target": "bab_1",
+      "subPage": 1,
+      "label": "Bab 1 · Sejarah & Peta 4 Daerah",
+      "reply": "Bab partamo lah tabukak. Di siko tasimpan Tambo jo carito Rumah Gadang."
+    },
+    {
+      "keywords": ["lab tutur", "latihan tutur", "praktik ai", "cek kalimat"],
+      "target": "bab_2",
+      "subPage": 2,
+      "label": "Bab 2 · Lab Tutur AI PARESO",
+      "reply": "Ruang uji tutua lah tabukak. Timbang kato sabalun disampaian, Nak."
+    },
+    {
+      "keywords": ["bab 2", "bab dua", "kato nan ampek", "adab diri", "mandaki", "malereng", "tutur"],
+      "target": "bab_2",
+      "subPage": 1,
+      "label": "Bab 2 · Adab Diri & Kato Nan Ampek",
+      "reply": "Bab kaduo lah tampil. Adab tutua nan elok jadi ukuaan budi urang Minang."
+    },
+    {
+      "keywords": ["kuis sumbang", "kuis", "quiz", "game sumbang"],
+      "target": "bab_3",
+      "subPage": 2,
+      "label": "Bab 3 · Kuis Sumbang Duo Baleh",
+      "reply": "Uji paham Sumbang Duo Baleh lah tampil. Jawek manuruik raso jo pareso, Nak."
+    },
+    {
+      "keywords": ["bab 3", "bab tiga", "sumbang", "duo baleh", "bagaua", "kurenah", "video"],
+      "target": "bab_3",
+      "subPage": 1,
+      "label": "Bab 3 · Sumbang Duo Baleh & Kisah",
+      "reply": "Bab katigo lah tabukak. Di siko digambakan bateh laku Sumbang Duo Baleh."
+    },
+    {
+      "keywords": ["rapor", "orang tua", "kampuang", "pdf", "jejak bintang"],
+      "target": "bab_4",
+      "subPage": 2,
+      "label": "Bab 4 · Jejak Bintang & Orang Tua",
+      "reply": "Catatan pencapaian jo bahan obrolan rumah lah tampil di Bab kaampek."
+    },
+    {
+      "keywords": ["bab 4", "bab empat", "tari indang", "mancik", "talempong", "musik"],
+      "target": "bab_4",
+      "subPage": 1,
+      "label": "Bab 4 · Seni Tradisi & Talempong",
+      "reply": "Bab kaampek lah tabukak. Sani surau sarupo Talempong jo Tari Indang manjago kabasamaan."
+    },
+    {
+      "keywords": ["daftar isi", "isi buku", "beranda", "home"],
+      "target": "toc",
+      "label": "Daftar Isi Buku",
+      "reply": "Daftar isi lah tampil. Susunan ampek bab adat ado di siko, Nak."
+    },
+    {
+      "keywords": ["daftar gambar", "gambar", "ilustrasi", "foto"],
+      "target": "images",
+      "label": "Daftar Gambar Interaktif",
+      "reply": "Kumpulan gamba jo peta dalam buku ko lah tabukak."
+    },
+    {
+      "keywords": ["daftar tabel", "tabel", "matriks"],
+      "target": "tables",
+      "label": "Daftar Tabel Hidup",
+      "reply": "Ringkasan tabel Kato Nan Ampek jo nagari adat lah tampil."
+    },
+    {
+      "keywords": ["penutup", "selesai", "tutup buku"],
+      "target": "closing",
+      "label": "Halaman Penutup Buku",
+      "reply": "Halaman panutuik lah tampil. Nan tapantiang iyolah mambao ilmu ko ka laku saban hari."
+    }
+  ],
+  "city_intents": [
+    { "regionId": "padang", "keywords": ["padang", "adityawarman", "bingkuang"], "nama": "Kota Padang" },
+    { "regionId": "pariaman", "keywords": ["pariaman", "tabuik", "gandoriah", "sala lauak"], "nama": "Pariaman" },
+    { "regionId": "bukittinggi", "keywords": ["bukittinggi", "jam gadang", "ngarai", "sianok", "nasi kapau"], "nama": "Bukittinggi" },
+    { "regionId": "payakumbuh", "keywords": ["payakumbuh", "harau", "kelok", "mahat", "pacu itiak", "limo puluah", "lima puluh"], "nama": "Payakumbuh" }
+  ],
+  "explainable_items": {
+    "tambo": "Tambo adalah kisah sejarah dan asal-usul adat Minangkabau yang diwariskan secara lisan antar generasi, mengajarkan penyelesaian masalah dengan cerdik dan damai seperti kisah 'Manang Kabau'.",
+    "luhak": "Luhak Nan Tigo adalah tiga wilayah inti dataran tinggi (Darek) Minangkabau: Tanah Datar (Nan Tuo), Agam (Nan Tangah), dan Lima Puluh Kota (Nan Bungsu).",
+    "rantau": "Rantau Nan Duo adalah wilayah perluasan perdagangan dan pintu gerbang Minangkabau: Rantau di Hilia (timur) dan Rantau di Mudiak (pesisir barat seperti Pariaman dan Padang).",
+    "kato_mandaki": "Kato Mandaki adalah ragam bicara hormat dari anak/murid kepada orang yang lebih tua seperti Mamak, Amak, Apak, atau Ibu Guru.",
+    "kato_malereng": "Kato Malereng menggunakan bahasa halus berkias untuk menjaga kehormatan Urang Sumando atau tokoh adat.",
+    "kato_manurun": "Kato Manurun adalah bahasa lembut dan sabar saat berbicara dengan adik atau anak yang lebih kecil.",
+    "kato_mandata": "Kato Mandata dipakai antar teman sebaya dengan akrab, tetap jujur dan saling menghargai.",
+    "sumbang_duo_baleh": "Sumbang Duo Baleh adalah 12 aturan tata krama Minangkabau—mulai dari cara duduk, berdiri, berjalan, berkata, makan, hingga bergaul—agar anak menjaga kehormatan.",
+    "abs_sbk": "ABS-SBK berarti Adat Basandi Syarak, Syarak Basandi Kitabullah: adat Minangkabau bersumber dari nilai agama dan akhlak mulia.",
+    "tari_indang": "Tari Indang (Tari Dindin Badindin) bermula dari surau sebagai sarana dakwah dan kebersamaan, ditarikan duduk berbaris secara kompak."
+  },
+  "confused_keywords": ["bingung", "bosen", "bosan", "gak ngerti", "tidak mengerti", "nda ngarati", "bantu", "tolong", "ngapain", "apa ini", "menu"]
+}
+

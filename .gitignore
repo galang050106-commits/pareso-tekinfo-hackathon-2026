@@ -6,6 +6,7 @@ __pycache__/
 venv/
 env/
 .pytest_cache/
+backend/.tts_cache/
 
 # Database runtime SQLite (dibuat otomatis oleh database/db.py)
 *.db
@@ -44,4 +45,10 @@ Surat Pernyataan Keaslian Karya.pdf
 Ringkasan Konsep PARESO*.pdf
 Konsep Final PARESO*.pdf
 WhatsApp Image*.jpeg
+356591093-Asal-Usul-Minangkabau.pdf
+853344594-2-Buku-PKBAM-2-SD-Revisi-2023-1.pdf
+07_BLUEPRINT_EBOOK_AI_PARESO.md
+buku_pkbam_interaktif.json
+character_implementation_plan.md
+implementation_plan.md
 

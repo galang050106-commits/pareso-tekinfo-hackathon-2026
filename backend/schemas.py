@@ -55,6 +55,24 @@ class AnalyticsSummaryRequest(BaseModel):
     siswa: list[KktpStudentRow] = Field(default_factory=list)
 
 
+class CompanionChatRequest(BaseModel):
+    message: str = Field(..., description="Pertanyaan atau perintah bebas siswa kepada Angku Pareso.")
+    current_chapter: str = Field(default="cover", description="Halaman/bab aktif di E-Book.")
+    current_region: str = Field(default="padang", description="Kota/daerah aktif pada peta atau profil.")
+    phase: str = Field(default="fase_b", description="Jenjang kelas SD: fase_a, fase_b, fase_c.")
+    user_call: str = Field(default="nak", description="Panggilan singkat user (nak, cu, atau akhiran nama custom).")
+    offline_mode: bool = Field(default=False, description="Aktifkan mode luring tanpa pemanggilan cloud.")
+
+
+class TtsRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=1200, description="Naskah yang akan disuarakan.")
+    persona: str = Field(
+        default="angku",
+        description="Gaya intonasi suara: angku (hangat/tenang), story (Ibu Guru/cerita), celebrate (bangga).",
+    )
+    offline_mode: bool = Field(default=False, description="Jika True, lewati sintesis neural daring.")
+
+
 class HealthResponse(BaseModel):
     status: str
     model_version: str

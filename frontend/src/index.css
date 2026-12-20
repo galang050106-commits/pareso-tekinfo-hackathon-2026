@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #242323;
-  background: #f7f5f0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1b1815;
+  background-color: #e4d8c3;
+  line-height: 1.55;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,18 +12,100 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --marun: #7a1c1c;
-  --marun-dark: #5a1315;
-  --emas: #c59b27;
-  --emas-light: #ead9a6;
-  --ink: #242323;
-  --muted: #716b65;
-  --canvas: #f7f5f0;
-  --surface: #fffefa;
-  --line: #e6e1d7;
-  --green: #1d7b51;
-  --red: #a53d36;
-  --shadow-card: 0 12px 32px rgba(49, 37, 26, 0.055);
+  /* Authentic Warm Sunlit Heritage Storybook Palette (Ivory · Walnut · Terracotta · Sage) */
+  --pine: #255246;
+  --pine-dark: #1B3D34;
+  --pine-soft: color-mix(in oklab, #255246, #fbf7ee 90%);
+  --marun: #9E3325;
+  --marun-dark: #6E2117;
+  --emas: #C98D2B;
+  --emas-deep: #9E6C18;
+  --emas-light: #F3DFB0;
+  --ink: #2A211B;
+  --muted: #665A4E;
+  --canvas: #FFFCF6;
+  --surface: #FFFDF8;
+  --line: #E0D3BC;
+  --green: #236B48;
+  --red: #A33327;
+  --shadow-editorial:
+    0 2px 6px rgba(48, 33, 20, 0.06),
+    0 16px 34px -14px rgba(48, 33, 20, 0.14),
+    0 28px 54px -22px rgba(92, 58, 34, 0.14);
+}
+
+.font-editorial {
+  font-family: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+.reading-copy {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* Warm Pandai Sikek Textured Reading Highlight Surface */
+.ukiran-frame {
+  background-color: #faf3e4;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(201, 141, 43, 0.07) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.6) 0%, rgba(247, 237, 216, 0.45) 100%);
+}
+
+/* Subtle Woven Songket Pandai Sikek Spine Band */
+.songket-weave-band {
+  background-color: #7a291f;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(243, 223, 176, 0.18) 0 2px,
+      transparent 2px 8px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 141, 43, 0.16) 0 2px,
+      transparent 2px 8px
+    );
+}
+
+/* Quiet Heritage Tricolor Accent Rule */
+.marawa-ribbon-line {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #3a2b20 0%,
+    #9e3325 50%,
+    #c98d2b 100%
+  );
+}
+
+/* Warm Sunlit Wooden Study Table Linen Backdrop */
+.ebook-linen-backdrop {
+  background-color: #ebe2d2;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 251, 242, 0.65) 0%, transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(102, 74, 48, 0.018) 0 1px,
+      transparent 1px 6px
+    );
+}
+
+.ebook-folio-shadow {
+  box-shadow: var(--shadow-editorial);
+}
+
+.songket-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 155, 42, 0.65) 18%,
+    rgba(140, 34, 31, 0.55) 50%,
+    rgba(18, 61, 54, 0.6) 82%,
+    transparent 100%
+  );
 }
 
 * {
@@ -33,6 +116,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  text-align: start;
 }
 
 button,
@@ -55,7 +139,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(197, 155, 39, 0.65);
+  outline: 3px solid rgba(212, 155, 42, 0.75);
   outline-offset: 2px;
 }
 
@@ -65,12 +149,7 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

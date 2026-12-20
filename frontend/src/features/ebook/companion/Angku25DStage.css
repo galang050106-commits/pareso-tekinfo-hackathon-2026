@@ -1,0 +1,463 @@
+/* Pure GPU-Composited Physical Book Materials, Smooth 3D Sheet Turn & Living Storybook Motions */
+
+.angku-eq-bar {
+  transform-origin: bottom;
+}
+
+@keyframes angkuWavePulse {
+  0%, 100% { transform: scaleY(0.36); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .angku-eq-bar {
+    animation: angkuWavePulse 0.6s ease-in-out infinite;
+  }
+  .angku-eq-bar:nth-child(2) { animation-delay: 0.14s; }
+  .angku-eq-bar:nth-child(3) { animation-delay: 0.28s; }
+  .angku-eq-bar:nth-child(4) { animation-delay: 0.42s; }
+}
+
+/* ===================================================================== */
+/* HEIRLOOM CLOSED HARDCOVER BOOK (ZERO-JANK GPU TILT & FOIL SHEEN)      */
+/* ===================================================================== */
+.ebook-cover-perspective {
+  perspective: 2600px;
+}
+
+.ebook-hardcover-wrap {
+  transform-style: preserve-3d;
+  --cover-rx: 1.4deg;
+  --cover-ry: -4.5deg;
+  transform: rotateY(var(--cover-ry)) rotateX(var(--cover-rx));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ebook-front-cover {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  background-color: #6b291e;
+  background-image:
+    radial-gradient(circle at 30% 18%, rgba(245, 219, 162, 0.1) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 52%, rgba(24, 10, 6, 0.28) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.025) 0 1px,
+      transparent 1px 3px
+    );
+}
+
+/* Subtle light gleam sweeping across cloth cover on hover */
+.ebook-front-cover::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 244, 218, 0.07) 48%,
+    rgba(255, 248, 228, 0.13) 50%,
+    rgba(255, 244, 218, 0.04) 54%,
+    transparent 62%
+  );
+  transform: translateX(-68%);
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ebook-hardcover-wrap:hover:not(.is-opening) .ebook-front-cover::after {
+  transform: translateX(48%);
+}
+
+.ebook-spine-groove {
+  background: linear-gradient(
+    90deg,
+    #2f140e 0%,
+    #522118 32%,
+    #c69135 52%,
+    #4c1d15 66%,
+    #35150f 84%,
+    #62251b 100%
+  );
+}
+
+.ebook-page-block-edge {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f8f1e2 0px,
+      #eadfc7 1px,
+      #fbf7ee 2px,
+      #dfd0b2 3px
+    );
+}
+
+.ebook-hardcover-wrap.is-opening {
+  transform: translateX(-8%) rotateY(0deg) scale(1.015);
+}
+
+.ebook-hardcover-wrap.is-opening .ebook-front-cover {
+  transform: rotateY(-165deg);
+}
+
+/* ===================================================================== */
+/* AUTHENTIC WALNUT BOOKCLOTH CASING & THICK LAYERED CREAM PAPER SPREAD  */
+/* ===================================================================== */
+.book-leather-casing {
+  background:
+    linear-gradient(180deg, #68442a 0%, #52331d 55%, #412614 100%);
+  box-shadow:
+    0 28px 60px -16px rgba(34, 22, 12, 0.42),
+    0 10px 22px -8px rgba(34, 22, 12, 0.24),
+    inset 0 1px 0 rgba(255, 236, 200, 0.28),
+    inset 0 -2px 0 rgba(24, 14, 7, 0.45),
+    inset 0 0 0 1px rgba(42, 24, 12, 0.6);
+}
+
+.book-paper-stack {
+  background-color: #faf4e6;
+  box-shadow:
+    inset 0 0 0 1px #d9ccb2,
+    -4px 2px 0 -1px #efe6d2,
+    -8px 4px 0 -2px #dfd0b4,
+    4px 2px 0 -1px #efe6d2,
+    8px 4px 0 -2px #dfd0b4,
+    0 4px 0 -1px #e7dac0,
+    0 8px 0 -2px #d7c7a8;
+}
+
+.book-page-left {
+  background:
+    linear-gradient(
+      90deg,
+      #fffdf7 0%,
+      #fcf8ee 88%,
+      #f2e9d5 97%,
+      #dfd1b5 100%
+    );
+}
+
+.book-page-right {
+  background:
+    linear-gradient(
+      270deg,
+      #fffdf7 0%,
+      #fcf8ee 88%,
+      #f2e9d5 97%,
+      #dfd1b5 100%
+    );
+}
+
+.book-center-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(92, 66, 38, 0.12) 0%,
+    rgba(92, 66, 38, 0.25) 42%,
+    rgba(255, 250, 238, 0.72) 50%,
+    rgba(92, 66, 38, 0.24) 58%,
+    rgba(92, 66, 38, 0.08) 100%
+  );
+}
+
+.silk-bookmark-tab {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 -2px 6px rgba(40, 26, 14, 0.08);
+}
+
+.silk-bookmark-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.book-page-scroll {
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+}
+
+.book-page-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.book-page-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-page-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 160, 120, 0.45);
+  border-radius: 999px;
+}
+
+/* ===================================================================== */
+/* PURE COMPOSITOR 60FPS DOUBLE-SIDED PAGE TURN (ZERO MID-FLIP STALL)    */
+/* ===================================================================== */
+.book-turn-stage {
+  perspective: 2200px;
+  perspective-origin: center center;
+}
+
+.book-turning-sheet {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-turning-face {
+  backface-visibility: hidden;
+  background: linear-gradient(
+    90deg,
+    #e5d6b7 0%,
+    #f7efdc 5%,
+    #fffdf7 48%,
+    #f7eed8 96%,
+    #ebdec2 100%
+  );
+  transform: translateZ(1px);
+}
+
+.book-turning-back {
+  backface-visibility: hidden;
+  background: linear-gradient(
+    270deg,
+    #e5d6b7 0%,
+    #f7efdc 5%,
+    #fffdf7 48%,
+    #f7eed8 96%,
+    #ebdec2 100%
+  );
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Single continuous 0 -> +-180deg sweep: peak speed across center spine, zero mid-pause */
+@keyframes sheetTurnForward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes sheetTurnBackward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes sheetStageOpacity {
+  0% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gutterShadowPulse {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bookContentReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-turn-stage {
+    animation: sheetStageOpacity 0.46s ease-out forwards;
+    will-change: opacity;
+  }
+  .book-sheet-forward {
+    transform-origin: left center;
+    animation: sheetTurnForward 0.46s cubic-bezier(0.45, 0.05, 0.28, 1) forwards;
+  }
+  .book-sheet-backward {
+    transform-origin: right center;
+    animation: sheetTurnBackward 0.46s cubic-bezier(0.45, 0.05, 0.28, 1) forwards;
+  }
+  .book-turn-shadow {
+    animation: gutterShadowPulse 0.46s ease-in-out forwards;
+    will-change: opacity;
+  }
+  .book-reveal-leading,
+  .book-reveal-trailing {
+    animation: bookContentReveal 0.2s ease-out both;
+    will-change: opacity;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .book-reveal-leading {
+    animation: bookContentReveal 0.24s ease-out 0.16s both;
+  }
+  .book-reveal-trailing {
+    animation: bookContentReveal 0.22s ease-out 0.24s both;
+  }
+}
+
+.book-page-curl {
+  background: linear-gradient(135deg, transparent 48%, #e4d6b8 50%, #fdf8ec 76%, #d9c8a3 100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+/* ===================================================================== */
+/* LIVING STORYBOOK ANIMATIONS & BRONZE TALEMPONG RIPPLES                */
+/* ===================================================================== */
+@keyframes livingCloudDrift {
+  0%, 100% { transform: translate3d(0px, 0, 0); }
+  50% { transform: translate3d(14px, 0, 0); }
+}
+
+@keyframes livingGentleSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes livingFloatBob {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes livingPulseGlow {
+  0%, 100% { opacity: 0.68; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes livingPathFlow {
+  to { stroke-dashoffset: -36; }
+}
+
+@keyframes talempongRipple {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes subtleDeskGlow {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 0.84; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-cloud {
+    animation: livingCloudDrift 9s ease-in-out infinite;
+    will-change: transform;
+  }
+  .anim-sway {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: livingGentleSway 4.2s ease-in-out infinite;
+  }
+  .anim-bob {
+    animation: livingFloatBob 3.4s ease-in-out infinite;
+  }
+  .anim-beacon {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: livingPulseGlow 2.4s ease-in-out infinite;
+  }
+  .anim-trail {
+    animation: livingPathFlow 2.6s linear infinite;
+  }
+  .talempong-ripple-ring {
+    animation: talempongRipple 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-desk-glow {
+    animation: subtleDeskGlow 5s ease-in-out infinite;
+    will-change: opacity;
+  }
+}
+
+.ebook-motion-paused *,
+.ebook-motion-paused .anim-cloud,
+.ebook-motion-paused .anim-sway,
+.ebook-motion-paused .anim-bob,
+.ebook-motion-paused .anim-beacon,
+.ebook-motion-paused .anim-trail {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ebook-hardcover-wrap,
+  .ebook-front-cover,
+  .book-turn-stage,
+  .book-sheet-forward,
+  .book-sheet-backward,
+  .book-turn-shadow,
+  .book-reveal-leading,
+  .book-reveal-trailing {
+    animation: none !important;
+    transition-duration: 0.05s !important;
+  }
+}
+
+/* Genuine Bronze Talempong Pacik Dome Styling */
+.talempong-gong {
+  background: radial-gradient(
+    circle at 38% 32%,
+    #fce69d 0%,
+    #d49b2a 42%,
+    #9f6d17 82%,
+    #70490b 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(255, 250, 224, 0.68),
+    inset 0 -4px 8px rgba(72, 42, 4, 0.42),
+    0 10px 20px -8px rgba(112, 73, 11, 0.45);
+}
+
+.talempong-gong.is-active {
+  background: radial-gradient(
+    circle at 42% 35%,
+    #fff4c2 0%,
+    #e5ad3c 44%,
+    #b67b16 84%,
+    #865609 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 240, 0.85),
+    0 0 0 4px rgba(212, 155, 42, 0.4),
+    0 14px 24px -8px rgba(212, 155, 42, 0.55);
+}
+
+.ebook-drawer-enter {
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  .ebook-drawer-enter {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}

@@ -190,3 +190,32 @@ def test_sqlite_fallback_when_db_engine_sqlite(monkeypatch: pytest.MonkeyPatch) 
     # Restore auto mode after test
     monkeypatch.delenv("DB_ENGINE", raising=False)
     db_service.init_active_db(seed_demo=True)
+
+
+def test_companion_chat_offline_fallback(client: TestClient) -> None:
+    resp = client.post(
+        "/api/companion/chat",
+        json={
+            "message": "Angku ceritakan sejarah Bukittinggi",
+            "current_chapter": "bab_1",
+            "current_region": "bukittinggi",
+            "phase": "fase_b",
+            "offline_mode": True,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["source"] == "local_fallback"
+    assert data["use_local_router"] is True
+
+
+def test_tts_endpoint_offline_graceful(client: TestClient) -> None:
+    resp = client.post(
+        "/api/tts",
+        json={
+            "text": "Salamaik datang, Nak! Mari balaja Kato Nan Ampek.",
+            "persona": "angku",
+            "offline_mode": True,
+        },
+    )
+    assert resp.status_code in {200, 204}
